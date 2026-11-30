@@ -531,19 +531,19 @@
             <button type="button" onclick="toggleAccordion('acc-delivery-pos-body', 'acc-delivery-pos-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-emerald-50 transition">
               <span class="text-xs sm:text-sm font-extrabold text-emerald-900 flex items-center gap-2">
                 <i class="fa-solid fa-circle-plus text-emerald-600"></i>
-                <span>Positive Strengths &amp; Highlights (<span id="count-delivery-pos">2</span> selected)</span>
+                <span>Positive Strengths &amp; Highlights (<span id="count-delivery-pos">0</span> selected)</span>
               </span>
               <i id="acc-delivery-pos-icon" class="fa-solid fa-chevron-down text-emerald-700 text-xs transition-transform"></i>
             </button>
             <div id="acc-delivery-pos-body" class="hidden px-4 pb-4 pt-2 border-t border-emerald-200/60">
               <ul class="space-y-2" id="delivery-pos-chips">
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="pos" data-phrase="demonstrated thorough command of both NATED Business Studies and ICT syllabi and arrived consistently well-prepared for lectures" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="pos" data-phrase="demonstrated thorough command of both NATED Business Studies and ICT syllabi and arrived consistently well-prepared for lectures" class="chip-btn pos w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-check mr-2"></i>Deep curriculum mastery and thorough lecture preparation
                   </button>
                 </li>
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="pos" data-phrase="translated complex accounting, business calculation, and networking concepts into clear, practical examples for students" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="pos" data-phrase="translated complex accounting, business calculation, and networking concepts into clear, practical examples for students" class="chip-btn pos w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-check mr-2"></i>Simplified complex calculations and ICT concepts effectively
                   </button>
                 </li>
@@ -566,14 +566,14 @@
             <button type="button" onclick="toggleAccordion('acc-delivery-neu-body', 'acc-delivery-neu-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-blue-50 transition">
               <span class="text-xs sm:text-sm font-extrabold text-blue-900 flex items-center gap-2">
                 <i class="fa-solid fa-circle-dot text-blue-600"></i>
-                <span>Neutral Operational Observations (<span id="count-delivery-neu">0</span> selected)</span>
+                <span>Neutral Operational Observations (<span id="count-delivery-neu">1</span> selected)</span>
               </span>
               <i id="acc-delivery-neu-icon" class="fa-solid fa-chevron-down text-blue-700 text-xs transition-transform"></i>
             </button>
             <div id="acc-delivery-neu-body" class="hidden px-4 pb-4 pt-2 border-t border-blue-200/60">
               <ul class="space-y-2" id="delivery-neu-chips">
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="neu" data-phrase="followed the prescribed DHET/MTBS semester pacing schedule and standard textbook curriculum across assigned classes" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="neu" data-phrase="followed the prescribed DHET/MTBS semester pacing schedule and standard textbook curriculum across assigned classes" class="chip-btn neu selected w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-minus mr-2"></i>Followed standard prescribed DHET and MTBS syllabus pacing
                   </button>
                 </li>
@@ -615,6 +615,11 @@
                 <li>
                   <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="neg" data-phrase="experienced occasional challenges balancing the heavy cross-departmental load between Business NATED and practical ICT labs" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-exclamation mr-2"></i>Stretched across heavy Business NATED and practical ICT lab workloads
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="neg" data-phrase="occasionally relied on rapid lecture-slide progression without verifying individual learner mastery during practical exercises" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Occasionally progressed through slides without verifying individual mastery
                   </button>
                 </li>
               </ul>
@@ -718,19 +723,19 @@
             <button type="button" onclick="toggleAccordion('acc-materials-pos-body', 'acc-materials-pos-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-emerald-50 transition">
               <span class="text-xs sm:text-sm font-extrabold text-emerald-900 flex items-center gap-2">
                 <i class="fa-solid fa-circle-plus text-emerald-600"></i>
-                <span>Positive Material Quality Prompts (<span id="count-materials-pos">2</span> selected)</span>
+                <span>Positive Material Quality Prompts (<span id="count-materials-pos">0</span> selected)</span>
               </span>
               <i id="acc-materials-pos-icon" class="fa-solid fa-chevron-down text-emerald-700 text-xs transition-transform"></i>
             </button>
             <div id="acc-materials-pos-body" class="hidden px-4 pb-4 pt-2 border-t border-emerald-200/60">
               <ul class="space-y-2" id="materials-pos-chips">
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="pos" data-phrase="developed original, interactive teaching artefacts—including calculation guides, slide decks, and live ICT lab exercises—tailored to MTBS learners" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="pos" data-phrase="developed original, interactive teaching artefacts—including calculation guides, slide decks, and live ICT lab exercises—tailored to MTBS learners" class="chip-btn pos w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-check mr-2"></i>Original, interactive teaching artefacts tailored to MTBS students
                   </button>
                 </li>
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="pos" data-phrase="aligned all supplementary handouts, practical labs, and revision guides accurately with DHET/NATED and vendor syllabus outcomes" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="pos" data-phrase="aligned all supplementary handouts, practical labs, and revision guides accurately with DHET/NATED and vendor syllabus outcomes" class="chip-btn pos w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-check mr-2"></i>100% aligned with DHET/NATED and vendor syllabus outcomes
                   </button>
                 </li>
@@ -742,20 +747,25 @@
             <button type="button" onclick="toggleAccordion('acc-materials-neu-body', 'acc-materials-neu-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-blue-50 transition">
               <span class="text-xs sm:text-sm font-extrabold text-blue-900 flex items-center gap-2">
                 <i class="fa-solid fa-circle-dot text-blue-600"></i>
-                <span>Neutral Material Prompts (<span id="count-materials-neu">0</span> selected)</span>
+                <span>Neutral Material Prompts (<span id="count-materials-neu">1</span> selected)</span>
               </span>
               <i id="acc-materials-neu-icon" class="fa-solid fa-chevron-down text-blue-700 text-xs transition-transform"></i>
             </button>
             <div id="acc-materials-neu-body" class="hidden px-4 pb-4 pt-2 border-t border-blue-200/60">
               <ul class="space-y-2" id="materials-neu-chips">
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="neu" data-phrase="supplemented standard prescribed textbooks with targeted topic summaries and past-paper practice sets" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="neu" data-phrase="supplemented standard prescribed textbooks with targeted topic summaries and past-paper practice sets" class="chip-btn neu selected w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-minus mr-2"></i>Supplemented standard textbooks with targeted topic summaries
                   </button>
                 </li>
                 <li>
                   <button type="button" onclick="toggleChip(this, 'materials')" data-tone="neu" data-phrase="formatted resources for both classroom projection and printed student revision packs" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-minus mr-2"></i>Formatted resources for classroom projection and print revision packs
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="neu" data-phrase="utilized prescribed DHET past examination papers and standard marking memoranda for class revision" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Utilized prescribed DHET past papers and standard marking memoranda
                   </button>
                 </li>
               </ul>
@@ -780,6 +790,11 @@
                 <li>
                   <button type="button" onclick="toggleChip(this, 'materials')" data-tone="neg" data-phrase="would enhance departmental handover by archiving all custom templates in a shared campus repository" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-exclamation mr-2"></i>Central campus repository archiving of custom templates would aid handover
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="neg" data-phrase="needed closer proofreading on certain supplementary handouts to eliminate minor typographic or mark-allocation discrepancies prior to printing" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Some handouts needed closer proofreading of mark allocations before printing
                   </button>
                 </li>
               </ul>
@@ -825,25 +840,35 @@
           </span>
         </div>
 
-        <!-- EdTech Value-Add Assessment Selector -->
+        <!-- EdTech Value-Add Assessment Selector (Defaults to Neutral Standard Integration) -->
         <div class="bg-blue-50/60 border border-blue-200 rounded-2xl p-4 space-y-2.5">
           <label class="block text-xs font-extrabold uppercase tracking-wider text-mtbs-navy">
             <i class="fa-solid fa-rocket text-amber-600 mr-1.5"></i>How much value did their use of Educational Technology add to MTBS?
           </label>
           <ul class="space-y-2" id="edtech-value-options">
             <li>
-              <button type="button" onclick="selectEdtechValue(this, 'demonstrated forward-thinking EdTech leadership that significantly modernized lesson delivery, student engagement, and digital readiness')" class="edtech-val-btn selected w-full text-left border-2 border-mtbs-navy bg-white p-3 rounded-xl text-xs sm:text-sm font-semibold text-mtbs-navy transition">
-                <i class="fa-solid fa-star text-amber-500 mr-2"></i>High Value-Add — Forward-thinking EdTech integration that modernized student learning
+              <button type="button" onclick="selectEdtechValue(this, 'utilized standard institutional computing software and digital projectors as required for module delivery')" class="edtech-val-btn selected w-full text-left border-2 border-mtbs-navy bg-white p-3 rounded-xl text-xs sm:text-sm font-semibold text-mtbs-navy transition">
+                <i class="fa-solid fa-minus text-blue-600 mr-2"></i>[Neutral] Standard Integration — Utilized baseline institutional software and projectors
               </button>
             </li>
             <li>
               <button type="button" onclick="selectEdtechValue(this, 'effectively leveraged practical digital tools and interactive demonstrations to reinforce core syllabus outcomes')" class="edtech-val-btn w-full text-left border border-slate-200 bg-white hover:bg-slate-50 p-3 rounded-xl text-xs sm:text-sm font-medium text-slate-700 transition">
-                <i class="fa-solid fa-check text-emerald-600 mr-2"></i>Solid Value-Add — Effectively leveraged digital tools to reinforce syllabus outcomes
+                <i class="fa-solid fa-check text-emerald-600 mr-2"></i>[Positive] Solid Value-Add — Effectively leveraged digital tools to reinforce syllabus outcomes
               </button>
             </li>
             <li>
-              <button type="button" onclick="selectEdtechValue(this, 'utilized standard institutional computing software and digital projectors as required for module delivery')" class="edtech-val-btn w-full text-left border border-slate-200 bg-white hover:bg-slate-50 p-3 rounded-xl text-xs sm:text-sm font-medium text-slate-700 transition">
-                <i class="fa-solid fa-minus text-blue-600 mr-2"></i>Standard Integration — Utilized baseline institutional software and projectors
+              <button type="button" onclick="selectEdtechValue(this, 'demonstrated forward-thinking EdTech leadership that significantly modernized lesson delivery, student engagement, and digital readiness')" class="edtech-val-btn w-full text-left border border-slate-200 bg-white hover:bg-slate-50 p-3 rounded-xl text-xs sm:text-sm font-medium text-slate-700 transition">
+                <i class="fa-solid fa-star text-amber-500 mr-2"></i>[Positive] High Value-Add — Forward-thinking EdTech integration that modernized student learning
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="selectEdtechValue(this, 'made limited use of digital tools beyond basic projection and required support to maintain digital class records')" class="edtech-val-btn w-full text-left border border-slate-200 bg-white hover:bg-slate-50 p-3 rounded-xl text-xs sm:text-sm font-medium text-slate-700 transition">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600 mr-2"></i>[Constructive] Limited Value-Add — Minimal digital tool adoption beyond basic projection
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="selectEdtechValue(this, 'occasionally relied on unverified or overly complex digital tools without offline fallbacks, causing pacing delays during practical sessions')" class="edtech-val-btn w-full text-left border border-slate-200 bg-white hover:bg-slate-50 p-3 rounded-xl text-xs sm:text-sm font-medium text-slate-700 transition">
+                <i class="fa-solid fa-circle-exclamation text-rose-600 mr-2"></i>[Negative / Critical] Unreliable EdTech Usage — Digital tools occasionally disrupted lesson flow
               </button>
             </li>
           </ul>
@@ -855,19 +880,19 @@
             <button type="button" onclick="toggleAccordion('acc-edtech-pos-body', 'acc-edtech-pos-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-emerald-50 transition">
               <span class="text-xs sm:text-sm font-extrabold text-emerald-900 flex items-center gap-2">
                 <i class="fa-solid fa-circle-plus text-emerald-600"></i>
-                <span>Positive EdTech &amp; Innovation Strengths (<span id="count-edtech-pos">2</span> selected)</span>
+                <span>Positive EdTech &amp; Innovation Strengths (<span id="count-edtech-pos">0</span> selected)</span>
               </span>
               <i id="acc-edtech-pos-icon" class="fa-solid fa-chevron-down text-emerald-700 text-xs transition-transform"></i>
             </button>
             <div id="acc-edtech-pos-body" class="hidden px-4 pb-4 pt-2 border-t border-emerald-200/60">
               <ul class="space-y-2" id="edtech-pos-chips">
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="pos" data-phrase="built custom interactive web tools, browser-based coding sandboxes, and visual calculation simulators to make abstract concepts tangible" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="pos" data-phrase="built custom interactive web tools, browser-based coding sandboxes, and visual calculation simulators to make abstract concepts tangible" class="chip-btn pos w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-check mr-2"></i>Built interactive web tools, coding sandboxes, and visual calculation simulators
                   </button>
                 </li>
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="pos" data-phrase="leveraged digital workflow automation, structured rubrics, and cloud resources to streamline assessment tracking and student feedback" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="pos" data-phrase="leveraged digital workflow automation, structured rubrics, and cloud resources to streamline assessment tracking and student feedback" class="chip-btn pos w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-check mr-2"></i>Leveraged digital automation and cloud tools to streamline feedback and tracking
                   </button>
                 </li>
@@ -884,15 +909,25 @@
             <button type="button" onclick="toggleAccordion('acc-edtech-neu-body', 'acc-edtech-neu-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-blue-50 transition">
               <span class="text-xs sm:text-sm font-extrabold text-blue-900 flex items-center gap-2">
                 <i class="fa-solid fa-circle-dot text-blue-600"></i>
-                <span>Neutral EdTech Observations (<span id="count-edtech-neu">0</span> selected)</span>
+                <span>Neutral EdTech Observations (<span id="count-edtech-neu">1</span> selected)</span>
               </span>
               <i id="acc-edtech-neu-icon" class="fa-solid fa-chevron-down text-blue-700 text-xs transition-transform"></i>
             </button>
             <div id="acc-edtech-neu-body" class="hidden px-4 pb-4 pt-2 border-t border-blue-200/60">
               <ul class="space-y-2" id="edtech-neu-chips">
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="neu" data-phrase="operated within campus computer lab hardware and internet bandwidth parameters while maintaining lesson continuity" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="neu" data-phrase="operated within campus computer lab hardware and internet bandwidth parameters while maintaining lesson continuity" class="chip-btn neu selected w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-minus mr-2"></i>Adapted digital lessons smoothly within campus lab hardware and connectivity limits
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="neu" data-phrase="used standard MS Office spreadsheets and projector slides for routine classroom demonstrations" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Used standard MS Office spreadsheets and projector slides for routine demonstrations
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="neu" data-phrase="maintained digital mark sheets and attendance registers in the prescribed institutional format" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Maintained digital mark sheets and attendance registers in standard format
                   </button>
                 </li>
               </ul>
@@ -912,6 +947,16 @@
                 <li>
                   <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="neg" data-phrase="could ensure offline fallback versions of web-based tools are always pre-loaded for students with limited home data access" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-exclamation mr-2"></i>Could ensure offline fallback copies are always bundled for low-data learners
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="neg" data-phrase="occasionally spent excessive lecture time troubleshooting live web tools or projector configurations during practical sessions" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Occasionally lost lecture time troubleshooting live web tools or lab setup
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="neg" data-phrase="some custom digital interfaces were initially complex for foundational learners without accompanying printed step-by-step guides" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Some digital tools required simpler printed step-by-step guides for N4 learners
                   </button>
                 </li>
               </ul>
@@ -962,24 +1007,24 @@
             <button type="button" onclick="toggleAccordion('acc-conduct-pos-body', 'acc-conduct-pos-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-emerald-50 transition">
               <span class="text-xs sm:text-sm font-extrabold text-emerald-900 flex items-center gap-2">
                 <i class="fa-solid fa-circle-plus text-emerald-600"></i>
-                <span>Positive Conduct &amp; Reliability Prompts (<span id="count-conduct-pos">3</span> selected)</span>
+                <span>Positive Conduct &amp; Reliability Prompts (<span id="count-conduct-pos">0</span> selected)</span>
               </span>
               <i id="acc-conduct-pos-icon" class="fa-solid fa-chevron-down text-emerald-700 text-xs transition-transform"></i>
             </button>
             <div id="acc-conduct-pos-body" class="hidden px-4 pb-4 pt-2 border-t border-emerald-200/60">
               <ul class="space-y-2" id="conduct-pos-chips">
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="pos" data-phrase="upheld exemplary punctuality, attendance reliability, and professional ethics throughout the 2026 academic year" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="pos" data-phrase="upheld exemplary punctuality, attendance reliability, and professional ethics throughout the 2026 academic year" class="chip-btn pos w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-check mr-2"></i>Upheld exemplary punctuality, attendance reliability, and ethics
                   </button>
                 </li>
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="pos" data-phrase="completed script marking, internal subject moderation, and PoE administration accurately and on schedule" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="pos" data-phrase="completed script marking, internal subject moderation, and PoE administration accurately and on schedule" class="chip-btn pos w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-check mr-2"></i>Completed script marking, internal moderation, and PoE files on schedule
                   </button>
                 </li>
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="pos" data-phrase="collaborated constructively with colleagues and campus leadership across both Business and ICT departments" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="pos" data-phrase="collaborated constructively with colleagues and campus leadership across both Business and ICT departments" class="chip-btn pos w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-check mr-2"></i>Collaborated constructively across Business and ICT departments
                   </button>
                 </li>
@@ -991,20 +1036,25 @@
             <button type="button" onclick="toggleAccordion('acc-conduct-neu-body', 'acc-conduct-neu-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-blue-50 transition">
               <span class="text-xs sm:text-sm font-extrabold text-blue-900 flex items-center gap-2">
                 <i class="fa-solid fa-circle-dot text-blue-600"></i>
-                <span>Neutral Administrative Prompts (<span id="count-conduct-neu">0</span> selected)</span>
+                <span>Neutral Administrative Prompts (<span id="count-conduct-neu">1</span> selected)</span>
               </span>
               <i id="acc-conduct-neu-icon" class="fa-solid fa-chevron-down text-blue-700 text-xs transition-transform"></i>
             </button>
             <div id="acc-conduct-neu-body" class="hidden px-4 pb-4 pt-2 border-t border-blue-200/60">
               <ul class="space-y-2" id="conduct-neu-chips">
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="neu" data-phrase="adhered to standard institutional reporting lines and departmental meeting schedules" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="neu" data-phrase="adhered to standard institutional reporting lines and departmental meeting schedules" class="chip-btn neu selected w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-minus mr-2"></i>Adhered to standard reporting lines and departmental meetings
                   </button>
                 </li>
                 <li>
                   <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="neu" data-phrase="fulfilled assigned semester lecturing and moderation allocations within contractual scope" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-minus mr-2"></i>Fulfilled assigned semester lecturing and moderation allocations
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="neu" data-phrase="maintained standard professional communication with academic administration and examination invigilators" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Maintained standard communication with academic administration
                   </button>
                 </li>
               </ul>
@@ -1031,27 +1081,47 @@
                     <i class="fa-solid fa-exclamation mr-2"></i>Could communicate schedule adjustments earlier during overlapping tasks
                   </button>
                 </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="neg" data-phrase="recorded occasional lateness or attendance variances that required verbal follow-up from campus management" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Recorded occasional attendance or punctuality variances requiring follow-up
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="neg" data-phrase="occasionally delayed implementing internal moderation feedback on PoA/PoE files until final submission deadlines" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Occasionally delayed implementing moderation revisions on PoA/PoE files
+                  </button>
+                </li>
               </ul>
             </div>
           </div>
         </div>
 
         <div>
-          <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">Overall Recommendation for Future Teaching Opportunities:</p>
+          <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">Overall Recommendation for Future Teaching Opportunities (Unbiased 5-Level Scale):</p>
           <ul class="space-y-2" id="endorsement-options">
             <li>
-              <button type="button" onclick="selectEndorsement(this, 'Enthusiastically recommend without reservation for any lecturing, facilitation, or academic moderation role.')" class="endorse-btn selected w-full border-2 border-mtbs-navy bg-blue-50/70 p-3 rounded-xl text-left transition">
-                <span class="text-xs sm:text-sm font-extrabold text-mtbs-navy"><i class="fa-solid fa-award text-amber-500 mr-2"></i>Highest Endorsement — Enthusiastically recommend without reservation</span>
+              <button type="button" onclick="selectEndorsement(this, 'Confirm completion of the stated 2026 lecturing and moderation allocation as a factual record of service.')" class="endorse-btn selected w-full border-2 border-mtbs-navy bg-blue-50/70 p-3 rounded-xl text-left transition">
+                <span class="text-xs sm:text-sm font-extrabold text-mtbs-navy"><i class="fa-solid fa-minus text-blue-600 mr-2"></i>[Neutral Default] Factual Service Confirmation — Confirm tenure and duties without specific endorsement</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="selectEndorsement(this, 'Recommend with noted constructive development areas and structured academic supervision as a facilitator/lecturer.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition">
+                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-2"></i>[Constructive] Conditional Endorsement — Recommend with noted development areas &amp; supervision</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="selectEndorsement(this, 'Do not recommend for re-appointment or senior academic moderation at this stage due to the performance or administrative concerns noted above.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition">
+                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-circle-xmark text-rose-600 mr-2"></i>[Negative / Critical] Not Recommended — Do not recommend for re-appointment at this stage</span>
               </button>
             </li>
             <li>
               <button type="button" onclick="selectEndorsement(this, 'Strongly recommend for future lecturing, facilitation, and subject moderation positions.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition">
-                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-thumbs-up text-mtbs-blue mr-2"></i>Strong Endorsement — Strongly recommend for future teaching roles</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-thumbs-up text-mtbs-blue mr-2"></i>[Positive] Strong Endorsement — Strongly recommend for future teaching roles</span>
               </button>
             </li>
             <li>
-              <button type="button" onclick="selectEndorsement(this, 'Recommend with noted constructive development areas as a capable facilitator/lecturer.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition">
-                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Balanced Endorsement — Recommend with noted development areas</span>
+              <button type="button" onclick="selectEndorsement(this, 'Enthusiastically recommend without reservation for any lecturing, facilitation, or academic moderation role.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition">
+                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-award text-amber-500 mr-2"></i>[Positive] Highest Endorsement — Enthusiastically recommend without reservation</span>
               </button>
             </li>
           </ul>
@@ -1426,8 +1496,8 @@
     ];
 
     let currentArtefactIndex = 0;
-    let selectedEdtechValueText = "demonstrated forward-thinking EdTech leadership that significantly modernized lesson delivery, student engagement, and digital readiness";
-    let selectedEndorsementText = "Enthusiastically recommend without reservation for any lecturing, facilitation, or academic moderation role.";
+    let selectedEdtechValueText = "utilized standard institutional computing software and digital projectors as required for module delivery";
+    let selectedEndorsementText = "Confirm completion of the stated 2026 lecturing and moderation allocation as a factual record of service.";
     let isCompleted = false;
     let pendingPreviewSection = null;
     let pendingNextStep = null;
@@ -1999,8 +2069,8 @@
       `).join("");
     }
 
-    // Initialize Page on Load
-    window.onload = function() {
+    // Initialize Page Immediately on DOM Parse
+    function initWelkomPortal() {
       initSubjectMarksRows();
       renderCurrentArtefact();
       refreshAccordionGlows();
@@ -2009,7 +2079,8 @@
       regenerateNarrative("edtech");
       regenerateNarrative("conduct");
       renderFullArtefactsTab();
-    };
+    }
+    initWelkomPortal();
   </script>
 </body>
 </html>

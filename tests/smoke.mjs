@@ -192,13 +192,17 @@ try {
   await page.screenshot({ path: path.join(ARTIFACT_DIR, 'careerbud_mobile_390.png'), fullPage: false });
   await page.setViewport({ width: 1440, height: 900 });
 
-  // 6. Reference Portal (A4 Even-Page Edition)
-  console.log('Test 6: Verifying /reference-portal (A4 Even-Page Edition)...');
+  // 6. Reference Portal (A4 Even-Page Edition) — Verify unbiased neutral baseline + Constructive/Negative feedback
+  console.log('Test 6: Verifying /reference-portal (A4 Even-Page Edition — Unbiased Baseline & Constructive Mode)...');
   await page.goto(baseUrl + '/reference-portal', { waitUntil: 'domcontentloaded' });
   const portalCheck = await page.evaluate(() => {
     const bodyText = document.body.innerText;
     const hasMokoenaBefore = bodyText.includes('Mokoena');
+    const defaultLetterText = document.getElementById('a4DocumentSheet').innerText;
+    const hasUnpromptedSuperlatives = /without reservation|Exemplary \(5\/5\)|100% Audit-Ready/i.test(defaultLetterText);
     const sigDefault = document.getElementById('outSignatoryName').textContent;
+
+    // Test facilitator name sync
     const input = document.getElementById('facilitatorName');
     input.value = 'Ms. Zanele Khumalo';
     input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -207,30 +211,70 @@ try {
       ...Array.from(document.querySelectorAll('.outFacilitatorInline')).map(e => e.textContent),
       ...Array.from(document.querySelectorAll('.filler-facilitator')).map(e => e.textContent)
     ];
+
+    // Test selecting Constructive / Negative feedback chip & Conditional / Not Recommended endorsement
+    const negChipBtn = document.querySelector('[data-chip-id="neg_pacing"]');
+    if (negChipBtn) negChipBtn.click();
+    const endorseSel = document.getElementById('endorsementSelect');
+    endorseSel.value = 'conditional';
+    endorseSel.dispatchEvent(new Event('change', { bubbles: true }));
+    const updatedNarrative = document.getElementById('outNarrativeBody').textContent;
+    const updatedEndorsement = document.getElementById('outEndorsementLine').textContent;
+
     const robots = document.querySelector('meta[name="robots"]')?.content || '';
-    return { hasMokoenaBefore, sigDefault, allNames, robots };
+    return {
+      hasMokoenaBefore,
+      hasUnpromptedSuperlatives,
+      sigDefault,
+      allNames,
+      updatedNarrative,
+      updatedEndorsement,
+      robots
+    };
   });
   assert.equal(portalCheck.hasMokoenaBefore, false, 'A4 portal must not contain hard-coded Mokoena name');
+  assert.equal(portalCheck.hasUnpromptedSuperlatives, false, 'A4 portal must default to an unbiased neutral baseline without unprompted superlatives');
   assert.equal(portalCheck.sigDefault, '[Authorised Signatory]', 'Signatory should default to neutral placeholder');
   assert.ok(portalCheck.allNames.every(n => n === 'Ms. Zanele Khumalo'), 'Every facilitator name instance must update in lockstep');
+  assert.ok(/constructive performance and development perspective/i.test(portalCheck.updatedNarrative), 'Constructive/negative chip must appear in letter narrative');
+  assert.ok(/subject to structured academic supervision/i.test(portalCheck.updatedEndorsement), 'Conditional endorsement must update letter conclusion');
   assert.ok(portalCheck.robots.includes('noindex'), 'Reference portal must have noindex meta tag');
   await page.screenshot({ path: path.join(ARTIFACT_DIR, 'reference_portal_a4.png'), fullPage: false });
-  console.log('  ✓ Reference portal A4 edition verified');
+  console.log('  ✓ Reference portal A4 edition verified (neutral baseline + positive/neutral/constructive support)');
 
-  // 7. Reference Portal (Welkom 2026 Edition)
-  console.log('Test 7: Verifying /reference-portal/welkom-2026...');
+  // 7. Reference Portal (Welkom 2026 Edition) — Verify unbiased neutral baseline + Constructive/Negative feedback
+  console.log('Test 7: Verifying /reference-portal/welkom-2026 (Unbiased Baseline & Constructive Mode)...');
   await page.goto(baseUrl + '/reference-portal/welkom-2026', { waitUntil: 'domcontentloaded' });
   const welkomCheck = await page.evaluate(() => {
     const extBtnHidden = document.getElementById('btn-external-url').classList.contains('hidden');
     const urlText = document.getElementById('cycler-url-display').textContent;
+    const posSelectedOnLoad = document.querySelectorAll('.chip-btn.pos.selected').length;
+    const neuSelectedOnLoad = document.querySelectorAll('.chip-btn.neu.selected').length;
+    const defaultConductText = document.getElementById('text-conduct').value;
+    // Toggle a constructive/negative chip on delivery
+    const negChip = document.querySelector('#delivery-neg-chips .chip-btn.neg');
+    if (negChip) negChip.click();
+    const deliveryWithNeg = document.getElementById('text-delivery').value;
     const robots = document.querySelector('meta[name="robots"]')?.content || '';
-    return { extBtnHidden, urlText, robots };
+    return {
+      extBtnHidden,
+      urlText,
+      posSelectedOnLoad,
+      neuSelectedOnLoad,
+      defaultConductText,
+      deliveryWithNeg,
+      robots
+    };
   });
   assert.equal(welkomCheck.extBtnHidden, true, 'Dead external artefact URL button must be hidden when ARTEFACTS_PUBLISHED = false');
   assert.equal(welkomCheck.urlText, 'Hosted copy available on request');
+  assert.equal(welkomCheck.posSelectedOnLoad, 0, 'Welkom portal must not pre-select positive chips by default');
+  assert.equal(welkomCheck.neuSelectedOnLoad, 4, 'Welkom portal should start with 1 neutral baseline observation per section');
+  assert.ok(!/without reservation/i.test(welkomCheck.defaultConductText), 'Welkom portal default conclusion must be neutral factual confirmation, not highest endorsement');
+  assert.ok(/constructive development perspective/i.test(welkomCheck.deliveryWithNeg), 'Selecting a constructive/negative chip must populate the generated narrative');
   assert.ok(welkomCheck.robots.includes('noindex'), 'Welkom portal must have noindex meta tag');
   await page.screenshot({ path: path.join(ARTIFACT_DIR, 'reference_portal_welkom.png'), fullPage: false });
-  console.log('  ✓ Welkom 2026 portal verified');
+  console.log('  ✓ Welkom 2026 portal verified (neutral baseline + positive/neutral/constructive support)');
 
   assert.deepEqual(consoleErrors, [], `Console/page errors detected: ${consoleErrors.join('; ')}`);
   assert.deepEqual(failedSameOrigin, [], `Failed same-origin requests: ${failedSameOrigin.join(', ')}`);
