@@ -299,10 +299,11 @@
         </div>
       </section>
 
-      <!-- Section 3: Evaluation Selectors -->
+      <!-- Section 3: Unbiased 5-Point Evaluation Selectors -->
       <section class="space-y-3">
         <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">3. Performance &amp; Compliance Ratings</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">3. Performance &amp; Compliance Ratings (1–5 Scale)</h2>
+          <span class="text-[10px] font-semibold text-slate-500">Positive / Neutral / Constructive</span>
         </div>
 
         <div class="space-y-2.5" id="evaluationSelectorsContainer">
@@ -310,10 +311,56 @@
         </div>
       </section>
 
-      <!-- Section 4: Section Preview Toggles & Signatory -->
+      <!-- Section 3B: Positive, Neutral & Constructive/Critical Narrative Builder -->
       <section class="space-y-3">
         <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">4. Document Sections &amp; Signatory</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">4. Narrative Feedback &amp; Recommendation Tone</h2>
+          <div class="flex items-center gap-1">
+            <button type="button" id="btnPresetNeutral" class="text-[10px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-2 py-0.5 rounded cursor-pointer" title="Reset to unbiased neutral baseline">Neutral Baseline</button>
+            <button type="button" id="btnClearChips" class="text-[10px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 px-2 py-0.5 rounded cursor-pointer" title="Clear all selected feedback chips">Clear</button>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-500 leading-snug">
+          Combine <strong>Positive</strong>, <strong>Neutral</strong>, and <strong>Constructive / Negative</strong> observations below, or edit the generated letter text directly.
+        </p>
+
+        <!-- Overall Recommendation Selector -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Overall Institutional Recommendation Level</label>
+          <select id="endorsementSelect" class="w-full text-xs border border-slate-300 rounded px-2.5 py-1.5 bg-white focus:outline-none focus:border-slate-800">
+            <option value="neutral" selected>[Neutral] Factual Service Confirmation Only (No Specific Endorsement)</option>
+            <option value="conditional">[Constructive] Conditional Recommendation (With Noted Development Areas &amp; Supervision)</option>
+            <option value="not_recommended">[Negative / Critical] Not Recommended for Re-Appointment at This Stage</option>
+            <option value="recommended">[Positive] Recommended for Lecturing, Facilitation &amp; Moderation Roles</option>
+            <option value="highest">[Positive] Recommended Without Reservation (Highest Endorsement)</option>
+          </select>
+        </div>
+
+        <!-- Multi-Tone Feedback Chip Selectors -->
+        <div class="space-y-2" id="feedbackChipsContainer">
+          <!-- Populated via JS: Positive, Neutral, Constructive/Negative -->
+        </div>
+
+        <!-- Editable Narrative Overrides -->
+        <div class="space-y-2 pt-1">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="customGovernanceInput" class="text-[11px] font-semibold text-slate-700">Section 3 Narrative (Governance &amp; ICASS / PoE):</label>
+              <button type="button" id="btnRebuildNarratives" class="text-[10px] font-semibold text-amber-700 hover:underline cursor-pointer">Rebuild from Selections</button>
+            </div>
+            <textarea id="customGovernanceInput" rows="3" class="w-full text-[11px] leading-snug border border-slate-300 rounded p-2 bg-white focus:outline-none focus:border-slate-800"></textarea>
+          </div>
+          <div>
+            <label for="customNarrativeInput" class="block text-[11px] font-semibold text-slate-700 mb-1">Section 5 Narrative (Delivery, Conduct, Strengths &amp; Constructive Areas):</label>
+            <textarea id="customNarrativeInput" rows="4" class="w-full text-[11px] leading-snug border border-slate-300 rounded p-2 bg-white focus:outline-none focus:border-slate-800"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Section Preview Toggles & Signatory -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">5. Document Sections &amp; Signatory</h2>
         </div>
 
         <div class="space-y-2 text-xs">
@@ -386,7 +433,7 @@
         <section class="mb-4 text-justify">
           <p class="mb-2.5"><strong>TO WHOM IT MAY CONCERN</strong></p>
           <p>
-            This serves to formally confirm that <strong id="outFacilitatorName">Mr. Ntula Otto Thoso</strong> served as a Senior TVET NATED Lecturer, Internal Assessor, and Subject Moderator at <strong>Multitech Business School (MTBS)</strong> for the period <strong id="outTenurePeriod">January 2022 – November 2026</strong>. Throughout this tenure, the facilitator demonstrated exemplary command of National Certificate (N4–N6) syllabi, practical laboratory instruction, and national examination readiness protocols.
+            This serves to formally confirm that <strong id="outFacilitatorName">Mr. Ntula Otto Thoso</strong> served as a TVET NATED Lecturer, Internal Assessor, and Subject Moderator at <strong>Multitech Business School (MTBS)</strong> for the period <strong id="outTenurePeriod">January 2022 – November 2026</strong>. <span id="outOpeningSummary">During this tenure, the facilitator was responsible for delivering National Certificate (N4–N6) coursework, practical laboratory instruction, and internal assessment administration across the modules detailed below.</span>
           </p>
         </section>
 
@@ -425,8 +472,8 @@
           <h3 class="section-heading text-xs font-bold uppercase tracking-wider border-b border-gray-800 pb-1 mb-2">
             3. Curriculum Governance, ICASS &amp; Assessment Integrity
           </h3>
-          <p class="text-justify">
-            Multitech Business School recommends <strong class="outFacilitatorInline">Mr. Ntula Otto Thoso</strong> without reservation for senior lecturing, academic moderation, or curriculum leadership appointments within any TVET college, private higher education institution, or corporate training academy.
+          <p class="text-justify" id="outGovernanceText">
+            In relation to internal continuous assessment (ICASS), Portfolio of Assessment (PoA), and Portfolio of Evidence (PoE) administration, <strong class="outFacilitatorInline">Mr. Ntula Otto Thoso</strong> maintained compliance with standard DHET and institutional moderation schedules.
           </p>
         </section>
 
@@ -439,32 +486,32 @@
             <thead>
               <tr class="bg-gray-100">
                 <th class="border border-gray-800 px-2 py-1 text-left">Assessment Cycle</th>
-                <th class="border border-gray-800 px-2 py-1 text-center">ICASS Moderation</th>
+                <th class="border border-gray-800 px-2 py-1 text-center">ICASS Moderation Status</th>
                 <th class="border border-gray-800 px-2 py-1 text-center">National Exam Pass %</th>
-                <th class="border border-gray-800 px-2 py-1 text-center">Distinctions Achieved</th>
+                <th class="border border-gray-800 px-2 py-1 text-center">Cohort Outcome Band</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td class="border border-gray-800 px-2 py-1">Trimester / Semester Cohorts (N4–N6)</td>
-                <td class="border border-gray-800 px-2 py-1 text-center">100% Compliant</td>
+                <td class="border border-gray-800 px-2 py-1 text-center" id="outTableIcassStatus">Standard Compliance</td>
                 <td class="border border-gray-800 px-2 py-1 text-center" id="outOverallPassRate">88.4%</td>
-                <td class="border border-gray-800 px-2 py-1 text-center">Consistent Top-Decile</td>
+                <td class="border border-gray-800 px-2 py-1 text-center" id="outTableOutcomeBand">Consistent with TVET Average</td>
               </tr>
             </tbody>
           </table>
         </section>
 
-        <!-- SECTION E: EXTENDED NARRATIVE (OPTIONAL TOGGLE TO TEST MULTI-PAGE FLOW) -->
+        <!-- SECTION E: EXTENDED NARRATIVE (DELIVERY, CONDUCT, STRENGTHS & DEVELOPMENT AREAS) -->
         <section class="mb-4" id="sectionExtendedNarrative">
           <h3 class="section-heading text-xs font-bold uppercase tracking-wider border-b border-gray-800 pb-1 mb-2">
-            5. Pedagogical Leadership &amp; Digital Readiness
+            5. Instructional Delivery, Professional Conduct &amp; Institutional Recommendation
           </h3>
-          <p class="text-justify mb-2">
-            Beyond classroom delivery, the facilitator spearheaded structured remedial workshops for at-risk candidates, mentored junior lecturing staff on rubric calibration, and modernized practical laboratory workflows across office administration and financial computing modules. Students repeatedly commended the clarity of structured revision packs and exam-technique coaching.
+          <p class="text-justify mb-2" id="outNarrativeBody">
+            In day-to-day classroom and laboratory operations, the facilitator followed the prescribed DHET and MTBS semester pacing schedule and fulfilled assigned lecturing and moderation allocations.
           </p>
-          <p class="text-justify">
-            Multitech Business School recommends <strong class="outFacilitatorInline">Mr. Ntula Otto Thoso</strong> without reservation for senior lecturing, academic moderation, or curriculum leadership appointments within any TVET college, private higher education institution, or corporate training academy.
+          <p class="text-justify" id="outEndorsementLine">
+            Multitech Business School confirms the tenure and duties of <strong class="outFacilitatorInline">Mr. Ntula Otto Thoso</strong> as recorded above.
           </p>
         </section>
 
@@ -577,37 +624,88 @@
         { id: 'ma_n5', code: '04020035', name: 'Management Communication N4', role: 'Moderator', passRate: '90%', checked: false, isEditing: false }
       ];
 
-      // 2. PERFORMANCE & COMPLIANCE EVALUATION DATASET
+      // 2. UNBIASED 5-POINT PERFORMANCE & COMPLIANCE EVALUATION DATASET (Defaults to Neutral 3/5)
       const evaluationMetrics = [
         {
           id: 'eval_pedagogy',
           label: 'Syllabus Delivery & Practical Lab Instruction',
-          value: 'Exemplary (5/5)',
-          options: ['Exemplary (5/5)', 'Exceeds Expectations (4/5)', 'Meets Institutional Standards (3/5)']
+          value: 'Meets Institutional Standards (3/5)',
+          options: [
+            'Meets Institutional Standards (3/5)',
+            'Exceeds Expectations (4/5)',
+            'Exemplary / Distinguished (5/5)',
+            'Developing — Requires Pacing / Practical Support (2/5)',
+            'Unsatisfactory — Below Required Syllabus Standard (1/5)'
+          ]
         },
         {
           id: 'eval_icass',
           label: 'ICASS, PoA & PoE Moderation Compliance',
-          value: '100% Audit-Ready',
-          options: ['100% Audit-Ready', 'Fully Compliant (DHET Verified)', 'Compliant with Minor Revisions']
+          value: 'Compliant with Standard DHET / ICASS Schedules (3/5)',
+          options: [
+            'Compliant with Standard DHET / ICASS Schedules (3/5)',
+            'Fully Compliant Ahead of Deadlines (4/5)',
+            '100% Audit-Ready & Exemplary Moderation (5/5)',
+            'Compliant After Follow-Up Revisions / Reminders (2/5)',
+            'Non-Compliant / Incomplete PoA or PoE Records (1/5)'
+          ]
         },
         {
           id: 'eval_attendance',
           label: 'Punctuality, Professionalism & Student Support',
-          value: 'Distinguished Conduct',
-          options: ['Distinguished Conduct', 'Highly Reliable & Dedicated', 'Satisfactory Professional Conduct']
+          value: 'Satisfactory Professional Conduct & Attendance (3/5)',
+          options: [
+            'Satisfactory Professional Conduct & Attendance (3/5)',
+            'Highly Reliable & Dedicated (4/5)',
+            'Distinguished Conduct & Student Mentorship (5/5)',
+            'Inconsistent Punctuality / Required Admin Reminders (2/5)',
+            'Unsatisfactory Conduct / Attendance Concerns Recorded (1/5)'
+          ]
         },
         {
           id: 'eval_exam',
           label: 'National Examination Readiness & Throughput',
-          value: 'Top-Decile Cohort Outcomes',
-          options: ['Top-Decile Cohort Outcomes', 'Above National TVET Average', 'Consistent Pass Performance']
+          value: 'Consistent with National TVET Pass Average (3/5)',
+          options: [
+            'Consistent with National TVET Pass Average (3/5)',
+            'Above National TVET Average (4/5)',
+            'Top-Decile Cohort Outcomes & Distinctions (5/5)',
+            'Mixed Cohort Outcomes — Remedial Intervention Needed (2/5)',
+            'Below Target Throughput / High Failure Rate (1/5)'
+          ]
         }
+      ];
+
+      // 2B. MULTI-TONE FEEDBACK CHIPS (Positive, Neutral, Constructive / Negative)
+      const feedbackChips = [
+        // Neutral / Factual (2 pre-selected by default for an unbiased baseline)
+        { id: 'neu_pacing', tone: 'neu', selected: true, label: 'Followed prescribed DHET/MTBS syllabus pacing', phrase: 'followed the prescribed DHET and MTBS semester pacing schedule across assigned classes' },
+        { id: 'neu_alloc', tone: 'neu', selected: true, label: 'Fulfilled contractual lecturing & moderation allocation', phrase: 'fulfilled assigned lecturing, invigilation, and internal moderation allocations within contractual scope' },
+        { id: 'neu_methods', tone: 'neu', selected: false, label: 'Utilised standard lecture, textbook & lab demonstration methods', phrase: 'utilised standard lecture, prescribed textbook, and practical computer-lab demonstration methods' },
+        { id: 'neu_cohorts', tone: 'neu', selected: false, label: 'Managed mixed-readiness semester cohorts', phrase: 'managed multi-level student cohorts with varying foundational readiness across Semester 1 and Semester 2' },
+
+        // Positive Strengths (0 pre-selected by default; evaluator opts in)
+        { id: 'pos_mastery', tone: 'pos', selected: false, label: 'Thorough syllabus mastery & practical concept clarity', phrase: 'demonstrated thorough command of NATED Business and ICT syllabi, translating complex accounting and computing concepts into clear practical examples' },
+        { id: 'pos_remedial', tone: 'pos', selected: false, label: 'Spearheaded remedial workshops & exam-technique packs', phrase: 'spearheaded structured remedial workshops for at-risk learners and compiled targeted exam-readiness revision packs' },
+        { id: 'pos_edtech', tone: 'pos', selected: false, label: 'Modernised practical labs with interactive digital tools', phrase: 'modernised practical laboratory workflows with interactive digital study tools and structured calculation templates' },
+        { id: 'pos_poe', tone: 'pos', selected: false, label: 'Punctual script marking & audit-ready PoE/PoA moderation', phrase: 'completed script marking, internal subject moderation, and PoE/PoA files accurately and ahead of institutional deadlines' },
+
+        // Constructive / Critical / Negative Feedback (evaluator opts in freely)
+        { id: 'neg_pacing', tone: 'neg', selected: false, label: 'Pacing occasionally too fast on dense calculation modules', phrase: 'occasionally progressed through dense calculation and practical modules too quickly for slower-paced learners' },
+        { id: 'neg_formative', tone: 'neg', selected: false, label: 'Needed earlier formative check-ins for struggling students', phrase: 'required more frequent early-semester formative check-ins to identify and support underperforming students before final examinations' },
+        { id: 'neg_deadlines', tone: 'neg', selected: false, label: 'Required follow-up reminders during peak mark/PoE submission', phrase: 'occasionally required administrative follow-up reminders to finalise mark sheets and PoE moderation files during peak end-of-semester deadlines' },
+        { id: 'neg_workload', tone: 'neg', selected: false, label: 'Stretched balancing dual Business NATED & ICT lab loads', phrase: 'experienced periodic challenges balancing overlapping cross-departmental workloads between Business Studies theory and practical ICT laboratories' },
+        { id: 'neg_handover', tone: 'neg', selected: false, label: 'Custom teaching materials not consistently archived centrally', phrase: 'needed to archive custom handouts and assessment templates more consistently in the shared departmental repository for peer handover' },
+        { id: 'neg_punctuality', tone: 'neg', selected: false, label: 'Recorded attendance / punctuality or schedule notice concerns', phrase: 'recorded occasional punctuality variances and needed to communicate schedule adjustments earlier to academic management' }
       ];
 
       // 3. DOM REFERENCES
       const subjectChecklistContainer = document.getElementById('subjectChecklistContainer');
       const evaluationSelectorsContainer = document.getElementById('evaluationSelectorsContainer');
+      const feedbackChipsContainer = document.getElementById('feedbackChipsContainer');
+      const endorsementSelect = document.getElementById('endorsementSelect');
+      const customGovernanceInput = document.getElementById('customGovernanceInput');
+      const customNarrativeInput = document.getElementById('customNarrativeInput');
       const outSubjectsTableBody = document.getElementById('outSubjectsTableBody');
       const outEvaluationGrid = document.getElementById('outEvaluationGrid');
       const a4DocumentSheet = document.getElementById('a4DocumentSheet');
@@ -736,9 +834,95 @@
           sel.addEventListener('change', (e) => {
             const index = parseInt(e.target.dataset.evalIdx, 10);
             evaluationMetrics[index].value = e.target.value;
+            rebuildNarrativesFromState();
             updateDocument();
           });
         });
+      }
+
+      function joinNatural(arr) {
+        if (!arr.length) return '';
+        if (arr.length === 1) return arr[0];
+        if (arr.length === 2) return `${arr[0]} and ${arr[1]}`;
+        return `${arr.slice(0, -1).join(', ')}, and ${arr[arr.length - 1]}`;
+      }
+
+      function renderFeedbackChips() {
+        feedbackChipsContainer.innerHTML = '';
+        const groups = [
+          { tone: 'neu', title: 'Neutral / Factual Observations', border: 'border-blue-200', bg: 'bg-blue-50/50', activeCls: 'bg-blue-900 text-white border-blue-900', idleCls: 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50' },
+          { tone: 'pos', title: 'Positive Strengths & Commendations', border: 'border-emerald-200', bg: 'bg-emerald-50/50', activeCls: 'bg-emerald-800 text-white border-emerald-800', idleCls: 'bg-white text-slate-700 border-slate-300 hover:bg-emerald-50' },
+          { tone: 'neg', title: 'Constructive & Critical / Negative Feedback', border: 'border-amber-300', bg: 'bg-amber-50/60', activeCls: 'bg-amber-900 text-white border-amber-900', idleCls: 'bg-white text-slate-800 border-amber-300 hover:bg-amber-50' }
+        ];
+
+        groups.forEach(g => {
+          const items = feedbackChips.filter(c => c.tone === g.tone);
+          const selectedCount = items.filter(c => c.selected).length;
+          const box = document.createElement('div');
+          box.className = `rounded-lg border ${g.border} ${g.bg} p-2 space-y-1.5`;
+          box.innerHTML = `
+            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-700">
+              <span>${g.title}</span>
+              <span class="px-1.5 py-0.2 rounded bg-white border border-slate-200">${selectedCount} selected</span>
+            </div>
+            <div class="space-y-1">
+              ${items.map(item => `
+                <button
+                  type="button"
+                  data-chip-id="${item.id}"
+                  class="feedback-chip-btn w-full text-left text-[11px] leading-snug px-2 py-1 rounded border transition cursor-pointer ${item.selected ? g.activeCls : g.idleCls}"
+                >
+                  ${item.selected ? '✓ ' : '+ '}${item.label}
+                </button>
+              `).join('')}
+            </div>
+          `;
+          feedbackChipsContainer.appendChild(box);
+        });
+
+        document.querySelectorAll('.feedback-chip-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = e.currentTarget.dataset.chipId;
+            const chip = feedbackChips.find(c => c.id === id);
+            if (chip) {
+              chip.selected = !chip.selected;
+              renderFeedbackChips();
+              rebuildNarrativesFromState();
+              updateDocument();
+            }
+          });
+        });
+      }
+
+      function rebuildNarrativesFromState() {
+        const facilitator = document.getElementById('facilitatorName').value.trim() || 'Mr. Ntula Otto Thoso';
+        const icassVal = evaluationMetrics.find(m => m.id === 'eval_icass')?.value || '';
+
+        // Build Section 3 Governance narrative from ICASS rating
+        let govText = '';
+        if (icassVal.includes('1/5') || icassVal.includes('Non-Compliant')) {
+          govText = `In relation to internal continuous assessment (ICASS), Portfolio of Assessment (PoA), and Portfolio of Evidence (PoE) administration, ${facilitator} experienced material compliance gaps, with incomplete or late moderation records requiring formal academic intervention.`;
+        } else if (icassVal.includes('2/5') || icassVal.includes('Follow-Up')) {
+          govText = `In relation to internal continuous assessment (ICASS), Portfolio of Assessment (PoA), and Portfolio of Evidence (PoE) administration, ${facilitator} achieved baseline compliance only after follow-up reminders and post-moderation revisions requested by the internal moderator.`;
+        } else if (icassVal.includes('5/5') || icassVal.includes('4/5')) {
+          govText = `In relation to internal continuous assessment (ICASS), Portfolio of Assessment (PoA), and Portfolio of Evidence (PoE) administration, ${facilitator} maintained exemplary, audit-ready assessment records and marking rubrics that satisfied internal and external DHET verification standards ahead of schedule.`;
+        } else {
+          govText = `In relation to internal continuous assessment (ICASS), Portfolio of Assessment (PoA), and Portfolio of Evidence (PoE) administration, ${facilitator} maintained compliance with standard DHET and institutional moderation schedules across assigned subjects.`;
+        }
+        customGovernanceInput.value = govText;
+
+        // Build Section 5 Extended Narrative from selected Positive, Neutral & Constructive/Negative chips
+        const pos = feedbackChips.filter(c => c.tone === 'pos' && c.selected).map(c => c.phrase);
+        const neu = feedbackChips.filter(c => c.tone === 'neu' && c.selected).map(c => c.phrase);
+        const neg = feedbackChips.filter(c => c.tone === 'neg' && c.selected).map(c => c.phrase);
+        const parts = [];
+        if (pos.length) parts.push(`Key strengths noted during the tenure include that the facilitator ${joinNatural(pos)}.`);
+        if (neu.length) parts.push(`In day-to-day academic operations, the facilitator ${joinNatural(neu)}.`);
+        if (neg.length) parts.push(`From a constructive performance and development perspective, it was noted that the facilitator ${joinNatural(neg)}.`);
+        if (!parts.length) {
+          parts.push(`During the review period, the facilitator carried out assigned lecturing and assessment duties in accordance with standard institutional procedures.`);
+        }
+        customNarrativeInput.value = parts.join(' ');
       }
 
       // Update Rendered A4 Content & Recalculate Page Parity
@@ -749,10 +933,48 @@
         const issueDate = document.getElementById('issueDate').value.trim() || getFormattedToday();
         const sigName = document.getElementById('signatoryName').value.trim();
         const sigTitle = document.getElementById('signatoryTitle').value.trim();
+        const endorseMode = endorsementSelect.value;
 
         document.getElementById('outFacilitatorName').textContent = facilitator;
         document.querySelectorAll('.outFacilitatorInline').forEach(el => el.textContent = facilitator);
         document.querySelectorAll('.filler-facilitator').forEach(el => el.textContent = facilitator);
+
+        // Dynamic Opening Summary aligned with Pedagogical Rating
+        const pedVal = evaluationMetrics.find(m => m.id === 'eval_pedagogy')?.value || '';
+        const icassVal = evaluationMetrics.find(m => m.id === 'eval_icass')?.value || '';
+        const examVal = evaluationMetrics.find(m => m.id === 'eval_exam')?.value || '';
+        const openingEl = document.getElementById('outOpeningSummary');
+        if (pedVal.includes('1/5') || endorseMode === 'not_recommended') {
+          openingEl.textContent = 'During this period, the facilitator was assigned to National Certificate (N4–N6) coursework and practical laboratory instruction, with performance and compliance observations documented below.';
+        } else if (pedVal.includes('2/5') || endorseMode === 'conditional') {
+          openingEl.textContent = 'During this period, the facilitator delivered National Certificate (N4–N6) coursework and practical instruction, demonstrating foundational subject knowledge alongside specific areas requiring structured development and supervision.';
+        } else if (pedVal.includes('5/5') || pedVal.includes('4/5')) {
+          openingEl.textContent = 'Throughout this tenure, the facilitator demonstrated strong command of National Certificate (N4–N6) syllabi, practical laboratory instruction, and national examination readiness protocols.';
+        } else {
+          openingEl.textContent = 'During this tenure, the facilitator was responsible for delivering National Certificate (N4–N6) coursework, practical laboratory instruction, and internal assessment administration across the modules detailed below.';
+        }
+
+        // Sync Section 4 Table ICASS & Outcome Band cells dynamically from selected ratings
+        const outTableIcass = document.getElementById('outTableIcassStatus');
+        const outTableBand = document.getElementById('outTableOutcomeBand');
+        if (outTableIcass) outTableIcass.textContent = icassVal.replace(/\s*\(\d\/5\)/, '');
+        if (outTableBand) outTableBand.textContent = examVal.replace(/\s*\(\d\/5\)/, '');
+
+        // Sync Section 3 Governance & Section 5 Narrative from editable textareas
+        document.getElementById('outGovernanceText').textContent =
+          customGovernanceInput.value.trim() || `In relation to ICASS, PoA, and PoE administration, ${facilitator} maintained standard compliance.`;
+        document.getElementById('outNarrativeBody').textContent =
+          customNarrativeInput.value.trim() || `The facilitator fulfilled assigned lecturing and assessment duties during the stated tenure.`;
+
+        // Sync Overall Recommendation / Endorsement Sentence
+        const endorseMap = {
+          neutral: `Multitech Business School confirms the tenure, subject allocation, and performance record of ${facilitator} as documented above.`,
+          conditional: `Multitech Business School recommends ${facilitator} for lecturing or facilitation appointments subject to structured academic supervision and attention to the constructive development areas noted above.`,
+          not_recommended: `Based on the performance and compliance observations recorded above, Multitech Business School is unable to recommend ${facilitator} for re-appointment or senior academic moderation roles at this stage.`,
+          recommended: `Multitech Business School recommends ${facilitator} for lecturing, facilitation, and internal moderation roles within a TVET college or private education institution.`,
+          highest: `Multitech Business School recommends ${facilitator} without reservation for senior lecturing, academic moderation, or curriculum leadership appointments within any TVET college, private higher education institution, or corporate training academy.`
+        };
+        document.getElementById('outEndorsementLine').textContent = endorseMap[endorseMode] || endorseMap.neutral;
 
         const outRefEl = document.getElementById('outRefNumber');
         if (refNum) {
@@ -888,7 +1110,39 @@
 
       // 5. EVENT BINDINGS
       ['facilitatorName', 'refNumber', 'tenurePeriod', 'issueDate', 'signatoryName', 'signatoryTitle'].forEach(id => {
-        document.getElementById(id).addEventListener('input', updateDocument);
+        document.getElementById(id).addEventListener('input', () => {
+          if (id === 'facilitatorName') rebuildNarrativesFromState();
+          updateDocument();
+        });
+      });
+
+      endorsementSelect.addEventListener('change', updateDocument);
+      customGovernanceInput.addEventListener('input', updateDocument);
+      customNarrativeInput.addEventListener('input', updateDocument);
+
+      document.getElementById('btnRebuildNarratives').addEventListener('click', () => {
+        rebuildNarrativesFromState();
+        updateDocument();
+      });
+
+      document.getElementById('btnPresetNeutral').addEventListener('click', () => {
+        evaluationMetrics[0].value = evaluationMetrics[0].options[0];
+        evaluationMetrics[1].value = evaluationMetrics[1].options[0];
+        evaluationMetrics[2].value = evaluationMetrics[2].options[0];
+        evaluationMetrics[3].value = evaluationMetrics[3].options[0];
+        endorsementSelect.value = 'neutral';
+        feedbackChips.forEach(c => { c.selected = (c.id === 'neu_pacing' || c.id === 'neu_alloc'); });
+        renderEvaluationControls();
+        renderFeedbackChips();
+        rebuildNarrativesFromState();
+        updateDocument();
+      });
+
+      document.getElementById('btnClearChips').addEventListener('click', () => {
+        feedbackChips.forEach(c => { c.selected = false; });
+        renderFeedbackChips();
+        rebuildNarrativesFromState();
+        updateDocument();
       });
 
       ['includeGovernanceBlock', 'includeMetricsTable', 'includeDetailedNarrative'].forEach(id => {
@@ -915,6 +1169,8 @@
       // Initialize Portal
       renderSubjectControls();
       renderEvaluationControls();
+      renderFeedbackChips();
+      rebuildNarrativesFromState();
       updateDocument();
     })();
   </script>
