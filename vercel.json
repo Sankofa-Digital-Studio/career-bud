@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/career_legal_aibuilder", "destination": "/", "permanent": true },
+    { "source": "/career_legal_aibuilder.html", "destination": "/", "permanent": true },
+    { "source": "/mtbs_facilitator_reference_portal_1", "destination": "/reference-portal", "permanent": true },
+    { "source": "/mtbs_facilitator_reference_portal_1.html", "destination": "/reference-portal", "permanent": true },
+    { "source": "/mtbs_welkom_2026_facilitator_reference_portal_1", "destination": "/reference-portal/welkom-2026", "permanent": true },
+    { "source": "/mtbs_welkom_2026_facilitator_reference_portal_1.html", "destination": "/reference-portal/welkom-2026", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), geolocation=(), payment=()" }
+      ]
+    },
+    {
+      "source": "/reference-portal/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/reference-portal",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
+  ]
+}

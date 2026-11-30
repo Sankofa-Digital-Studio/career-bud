@@ -1,0 +1,9 @@
+.vercel/
+_archive/
+node_modules/
+tests/node_modules/
+tests/artifacts/
+.env*
+
+.vercel
+.env*

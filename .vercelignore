@@ -1,0 +1,5 @@
+tests/
+_archive/
+README.md
+*.md
+.env*

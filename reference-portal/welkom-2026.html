@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multitech Business School (Welkom) — 2026 Facilitator Reference Portal</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+          colors: {
+            mtbs: {
+              navy: '#0B2545',
+              blue: '#134074',
+              gold: '#D97706',
+              light: '#F8FAFC'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth transitions and custom scrollbar */
+    html { scroll-behavior: smooth; }
+    .chip-btn {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    /* Positive chip selected state */
+    .chip-btn.pos.selected {
+      background-color: #065F46;
+      color: #ffffff;
+      border-color: #065F46;
+      box-shadow: 0 4px 10px rgba(6, 95, 70, 0.2);
+    }
+    /* Neutral chip selected state */
+    .chip-btn.neu.selected {
+      background-color: #1E3A8A;
+      color: #ffffff;
+      border-color: #1E3A8A;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+    }
+    /* Constructive / Negative chip selected state */
+    .chip-btn.neg.selected {
+      background-color: #9A3412;
+      color: #ffffff;
+      border-color: #9A3412;
+      box-shadow: 0 4px 10px rgba(154, 52, 18, 0.2);
+    }
+    .chip-btn.selected i {
+      color: #FDE68A;
+    }
+
+    /* Accordion Data-Presence Glow Effect */
+    .accordion-card {
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .accordion-card.has-data {
+      border-color: #F59E0B;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28), 0 6px 18px -2px rgba(245, 158, 11, 0.22);
+    }
+    .accordion-card.has-data-emerald {
+      border-color: #10B981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25), 0 6px 18px -2px rgba(16, 185, 129, 0.2);
+    }
+    .accordion-card.has-data-blue {
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25), 0 6px 18px -2px rgba(59, 130, 246, 0.2);
+    }
+
+    /* Print Styling so only the Official Reference Letter prints cleanly */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-letter-area, #printable-letter-area * {
+        visibility: visible;
+      }
+      #printable-letter-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Non-blocking Toast / Message Box Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none no-print"></div>
+
+  <!-- ======================================================================= -->
+  <!-- SECTION PREVIEW & CONFIRMATION MODAL (BEFORE SAVING EACH SCREEN)        -->
+  <!-- ======================================================================= -->
+  <div id="section-preview-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 flex flex-col max-h-[90vh]">
+      <div class="bg-mtbs-navy text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-eye text-amber-400 text-lg"></i>
+          <h3 id="preview-modal-title" class="font-bold text-sm sm:text-base">Section Preview</h3>
+        </div>
+        <button onclick="closeSectionPreview()" class="text-slate-300 hover:text-white p-1" aria-label="Close Preview">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
+        <p class="text-xs text-slate-500">
+          Please review how this section will appear on your official Multitech Business School (Welkom) reference record before confirming and saving:
+        </p>
+        <div id="preview-modal-body" class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 font-serif text-sm text-slate-800 leading-relaxed space-y-3"></div>
+      </div>
+
+      <div class="bg-slate-50 border-t border-slate-200 px-5 py-4 flex flex-wrap items-center justify-end gap-3 shrink-0">
+        <button type="button" onclick="closeSectionPreview()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-pen"></i><span>Cancel &amp; Keep Editing</span>
+        </button>
+        <button type="button" id="preview-confirm-btn" onclick="confirmAndSaveSection()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-2">
+          <i class="fa-solid fa-check"></i><span>Confirm &amp; Save Section</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- SIMULATED 09:00 AM COMPUTER & EMAIL NOTIFICATION POP-UP MODAL           -->
+  <!-- ======================================================================= -->
+  <div id="reminder-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+      <div class="bg-mtbs-navy text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-amber-400 animate-ping"></span>
+          <h3 class="font-bold text-sm sm:text-base tracking-wide">09:00 AM Automated Reminder Preview</h3>
+        </div>
+        <button onclick="closeReminderModal()" class="text-slate-300 hover:text-white p-1" aria-label="Close">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl text-xs sm:text-sm text-amber-950">
+          <strong>Schedule Rule Active:</strong> Sent to Employer's Computer &amp; Email at <strong>09:00 AM (Mon–Sat)</strong> from <strong>Day 4 to Day 7</strong>. Automatically skips <strong>Sundays</strong> and stops immediately upon completion.
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between text-slate-500 border-b border-slate-200 pb-2">
+            <span><strong>To:</strong> Academic Head / Campus Manager (MTBS Welkom)</span>
+            <span class="font-mono text-amber-700 font-semibold" id="modal-day-badge">Day 4 of 7</span>
+          </div>
+          <p class="font-semibold text-slate-900 pt-1">Subject: [Action Required] MTBS 2026 Facilitator Reference Log — 3 Days Remaining</p>
+          <p class="text-slate-600 leading-relaxed">
+            Good morning, this is your scheduled 09:00 AM reminder to complete the 2026 Facilitator Performance &amp; Reference Log for Multitech Business School (Welkom). Once printed, please apply the <strong>College / School Stamp</strong> and signature (printing costs are fully reimbursed).
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button onclick="triggerDesktopPushDemo()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+            <i class="fa-solid fa-bell"></i> Test Computer Pop-Up
+          </button>
+          <button onclick="closeReminderModal()" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl transition">
+            Got It
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- TOP INSTITUTIONAL HEADER & 7-DAY COUNTDOWN BANNER (GOOGLE SITE STYLE)   -->
+  <!-- ======================================================================= -->
+  <header class="bg-mtbs-navy text-white shadow-md sticky top-0 z-40 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500 text-mtbs-navy font-extrabold flex items-center justify-center text-lg shadow-inner shrink-0">
+          MTBS
+        </div>
+        <div>
+          <div class="font-bold text-sm sm:text-base tracking-tight leading-tight">Multitech Business School</div>
+          <div class="text-xs text-amber-300 font-medium">Welkom Campus • 2026 Facilitator Reference Portal</div>
+        </div>
+      </div>
+
+      <!-- Navigation Pills -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 bg-white/10 p-1 rounded-xl">
+        <button onclick="switchMainTab('portal')" id="nav-portal" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-mtbs-navy transition">
+          <i class="fa-solid fa-clipboard-check mr-1.5"></i>Evaluation
+        </button>
+        <button onclick="switchMainTab('artefacts')" id="nav-artefacts" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition">
+          <i class="fa-solid fa-folder-open mr-1.5"></i>Artefacts
+        </button>
+        <button onclick="switchMainTab('letter')" id="nav-letter" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition">
+          <i class="fa-solid fa-stamp mr-1.5"></i>Letter &amp; Print
+        </button>
+        <a href="/reference-portal" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-amber-300 hover:text-white transition" title="Open A4 Even-Page Print Engine">
+          A4 Print Edition &rarr;
+        </a>
+      </nav>
+    </div>
+
+    <!-- 7-Day Window & 09:00 AM Mon-Sat Notification Status Strip -->
+    <div class="bg-mtbs-blue/90 border-t border-white/10 px-4 sm:px-6 py-2">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 text-slate-100">
+          <i class="fa-solid fa-hourglass-half text-amber-400"></i>
+          <span><strong>7-Day Window:</strong> <span id="window-status-text">Active (Day 4 of 7 — 3 Days Left)</span></span>
+          <span class="hidden md:inline text-slate-300">• 09:00 AM computer &amp; email alerts (Mon–Sat, skips Sunday)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="sim-day-select" class="text-slate-300 hidden sm:inline">Simulate Day:</label>
+          <select id="sim-day-select" onchange="updateSimulatedDay()" class="bg-mtbs-navy text-white border border-white/20 rounded-lg px-2 py-1 text-xs focus:outline-none">
+            <option value="1">Day 1 (Quiet)</option>
+            <option value="2">Day 2 (Quiet)</option>
+            <option value="3">Day 3 (Quiet)</option>
+            <option value="4" selected>Day 4 (09:00 Alert)</option>
+            <option value="5">Day 5 (09:00 Alert)</option>
+            <option value="6">Day 6 (09:00 Alert)</option>
+            <option value="7">Day 7 (Final Day)</option>
+            <option value="sunday">Sunday (Paused)</option>
+          </select>
+          <button onclick="openReminderModal()" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 px-2.5 py-1 rounded-lg font-medium transition">
+            <i class="fa-solid fa-bell mr-1"></i>Preview Alert
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN CONTENT WORKSPACE                                                  -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: GUIDED MULTI-SCREEN EVALUATION PORTAL                          -->
+    <!-- ===================================================================== -->
+    <div id="view-portal" class="space-y-6">
+
+      <!-- Welcome & Quick-Click Explanation Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-mtbs-blue bg-blue-50 px-3 py-1 rounded-full mb-2">
+              <i class="fa-solid fa-sparkles text-amber-500"></i> Smart Guided Assessment
+            </span>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-mtbs-navy tracking-tight">
+              2026 Facilitator &amp; Lecturer Reference Log
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
+              Thank you for documenting my 2026 tenure at Multitech Business School (Welkom). Open any accordion below to select evaluation tags or review linked subject artefacts—everything auto-drafts into a natural, editable narrative.
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shrink-0 min-w-[190px]">
+            <div class="text-[11px] text-slate-500 font-medium">Completion Progress</div>
+            <div class="flex items-center justify-between mt-0.5">
+              <span id="progress-label" class="text-base font-extrabold text-mtbs-navy">Screen 1 of 6</span>
+              <span id="progress-percent" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">17%</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2 rounded-full mt-1.5 overflow-hidden">
+              <div id="progress-bar" class="bg-mtbs-navy h-full rounded-full transition-all duration-300" style="width: 17%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Icon-Based Stepper (Saves mobile space, prevents awkward line breaks) -->
+        <div class="grid grid-cols-6 gap-1.5 sm:gap-2.5 pt-4">
+          <button onclick="goToStep(1)" id="step-pill-1" title="01. Verification & Subjects" class="step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border-2 border-mtbs-navy bg-blue-50/80 text-mtbs-navy transition">
+            <i class="fa-solid fa-id-card-clip text-sm sm:text-base"></i>
+            <span class="text-[10px] font-bold mt-1">01</span>
+          </button>
+          <button onclick="goToStep(2)" id="step-pill-2" title="02. Lecturing & Delivery" class="step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition">
+            <i class="fa-solid fa-chalkboard-user text-sm sm:text-base"></i>
+            <span class="text-[10px] font-bold mt-1">02</span>
+          </button>
+          <button onclick="goToStep(3)" id="step-pill-3" title="03. Subject Artefacts" class="step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition">
+            <i class="fa-solid fa-layer-group text-sm sm:text-base"></i>
+            <span class="text-[10px] font-bold mt-1">03</span>
+          </button>
+          <button onclick="goToStep(4)" id="step-pill-4" title="04. EdTech & Digital Tools" class="step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition">
+            <i class="fa-solid fa-microchip text-sm sm:text-base"></i>
+            <span class="text-[10px] font-bold mt-1">04</span>
+          </button>
+          <button onclick="goToStep(5)" id="step-pill-5" title="05. Conduct & Endorsement" class="step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition">
+            <i class="fa-solid fa-award text-sm sm:text-base"></i>
+            <span class="text-[10px] font-bold mt-1">05</span>
+          </button>
+          <button onclick="goToStep(6)" id="step-pill-6" title="06. Letterhead, Stamp & Print" class="step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition">
+            <i class="fa-solid fa-stamp text-sm sm:text-base"></i>
+            <span class="text-[10px] font-bold mt-1">06</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SCREEN 1: EVALUATOR, 2026 SUBJECTS TAUGHT & MODERATION ACCORDIONS   -->
+      <!-- =================================================================== -->
+      <section id="screen-1" class="screen-panel bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-mtbs-navy">01. Evaluator, 2026 Subjects &amp; Moderation Log</h2>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Verify your contact details, confirm subjects facilitated and moderated, and enter Semester 1 &amp; 2 marks or distinctions below.</p>
+          </div>
+          <span id="saved-badge-1" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+            <i class="fa-solid fa-circle-check mr-1"></i>Saved
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Facilitator / Lecturer Full Name *</label>
+            <input type="text" id="candidate-name" value="2026 MTBS Facilitator / Lecturer" oninput="updateLiveLetter()" placeholder="Enter full name" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-mtbs-navy focus:border-mtbs-navy outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Department / Faculty at MTBS Welkom</label>
+            <input type="text" id="candidate-dept" value="TVET Business Studies, Management & ICT" oninput="updateLiveLetter()" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-mtbs-navy focus:border-mtbs-navy outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Evaluator Full Name &amp; Title *</label>
+            <input type="text" id="evaluator-name" placeholder="e.g., Mr. T. Mokoena (Campus Manager)" oninput="updateLiveLetter()" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-mtbs-navy focus:border-mtbs-navy outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Evaluator Email &amp; Contact Phone *</label>
+            <input type="text" id="evaluator-contact" placeholder="e.g., t.mokoena@mtbs.co.za | 057 352 XXXX" oninput="updateLiveLetter()" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-mtbs-navy focus:border-mtbs-navy outline-none" />
+          </div>
+        </div>
+
+        <!-- Accordion 1A: 2026 Facilitated Subjects (Closed by default, glows when items checked) -->
+        <div id="acc-taught" class="accordion-card border border-slate-200 rounded-2xl bg-slate-50/70 overflow-hidden">
+          <button type="button" onclick="toggleAccordion('acc-taught-body', 'acc-taught-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-100/70 transition">
+            <span class="text-xs sm:text-sm font-bold text-mtbs-navy flex items-center gap-2">
+              <i class="fa-solid fa-book-open text-amber-600"></i>
+              <span>2026 Modules &amp; Subjects Facilitated (<span id="count-taught">10</span> selected)</span>
+            </span>
+            <i id="acc-taught-icon" class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform"></i>
+          </button>
+          <div id="acc-taught-body" class="hidden px-4 pb-4 pt-1 border-t border-slate-200/70">
+            <ul class="space-y-2 text-xs sm:text-sm" id="taught-subjects-list">
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Entrepreneurship and Business Management N6 (Semester 1 & Semester 2)" class="accent-mtbs-navy rounded" />
+                  <span>Entrepreneurship &amp; Business Management N6 (Semester 1 &amp; Semester 2)</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Entrepreneurship and Business Management N5 (Calculations — Semester 1 & Semester 2)" class="accent-mtbs-navy rounded" />
+                  <span>Entrepreneurship &amp; Business Management N5 (Calculations — Semester 1 &amp; Semester 2)</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Financial Accounting N4 (Semester 1)" class="accent-mtbs-navy rounded" />
+                  <span>Financial Accounting N4 (Semester 1)</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Computer Practice N5 & N6 (Semester 1 & Semester 2)" class="accent-mtbs-navy rounded" />
+                  <span>Computer Practice N5 &amp; N6 (Semester 1 &amp; Semester 2)</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Bookkeeping Course (Semester 1)" class="accent-mtbs-navy rounded" />
+                  <span>Bookkeeping Course (Semester 1)</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Office Practice N4 (Semester 2)" class="accent-mtbs-navy rounded" />
+                  <span>Office Practice N4 (Semester 2)</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Mathematics NSC November Candidates (Semester 1 — relieved from duty)" class="accent-mtbs-navy rounded" />
+                  <span>Mathematics NSC November Candidates (Semester 1 — relieved from duty)</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="CompTIA A+" class="accent-mtbs-navy rounded" />
+                  <span>CompTIA A+</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Cisco Networking Essentials" class="accent-mtbs-navy rounded" />
+                  <span>Cisco Networking Essentials</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Introduction to JavaScript" class="accent-mtbs-navy rounded" />
+                  <span>Introduction to JavaScript</span>
+                </label>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Accordion 1B: TVET Business Courses Moderated (Closed by default, no glow until checked) -->
+        <div id="acc-mod" class="accordion-card border border-slate-200 rounded-2xl bg-slate-50/70 overflow-hidden">
+          <button type="button" onclick="toggleAccordion('acc-mod-body', 'acc-mod-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-100/70 transition">
+            <span class="text-xs sm:text-sm font-bold text-mtbs-navy flex items-center gap-2">
+              <i class="fa-solid fa-check-double text-mtbs-blue"></i>
+              <span>TVET Business Courses Moderated (<span id="count-mod">0</span> selected)</span>
+            </span>
+            <i id="acc-mod-icon" class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform"></i>
+          </button>
+          <div id="acc-mod-body" class="hidden px-4 pb-4 pt-1 border-t border-slate-200/70">
+            <ul class="space-y-2 text-xs sm:text-sm" id="moderated-subjects-list">
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Introductory Computer Practice N4" class="accent-mtbs-navy rounded" />
+                  <span>Introductory Computer Practice N4</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Computer Practice N4, N5 & N6" class="accent-mtbs-navy rounded" />
+                  <span>Computer Practice N4, N5 &amp; N6</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Financial Accounting N4 & N5" class="accent-mtbs-navy rounded" />
+                  <span>Financial Accounting N4 &amp; N5</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Cost and Management Accounting N5" class="accent-mtbs-navy rounded" />
+                  <span>Cost and Management Accounting N5</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Information Processing N4, N5 & N6" class="accent-mtbs-navy rounded" />
+                  <span>Information Processing N4, N5 &amp; N6</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Office Practice N4, N5 & N6" class="accent-mtbs-navy rounded" />
+                  <span>Office Practice N4, N5 &amp; N6</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Entrepreneurship & Business Management N4, N5 & N6" class="accent-mtbs-navy rounded" />
+                  <span>Entrepreneurship &amp; Business Management N4, N5 &amp; N6</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Management Communication N4" class="accent-mtbs-navy rounded" />
+                  <span>Management Communication N4</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
+                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Personnel Management & Labour Relations N5–N6" class="accent-mtbs-navy rounded" />
+                  <span>Personnel Management &amp; Labour Relations N5–N6</span>
+                </label>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Accordion 1C: Semester 1 + 2 Subject Marks & Distinctions (Open by default for Campus Manager entry & live canvas visibility) -->
+        <div id="acc-marks" class="accordion-card border border-slate-200 rounded-2xl bg-slate-50/70 overflow-hidden">
+          <button type="button" onclick="toggleAccordion('acc-marks-body', 'acc-marks-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-100/70 transition">
+            <span class="text-xs sm:text-sm font-bold text-mtbs-navy flex items-center gap-2">
+              <i class="fa-solid fa-chart-simple text-emerald-600"></i>
+              <span>Semester 1 &amp; 2 Subject Results &amp; Distinctions (<span id="count-marks">0</span> recorded)</span>
+            </span>
+            <i id="acc-marks-icon" class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform" style="transform: rotate(180deg);"></i>
+          </button>
+          <div id="acc-marks-body" class="px-4 pb-4 pt-2 border-t border-slate-200/70 space-y-2.5">
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Enter the Semester 1 and/or Semester 2 average or pass percentage (%) for each subject taught and check <strong>Distinction</strong> where distinction-level results were achieved. Changes render immediately in the live Reference Letter below.
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm" id="subject-marks-list"></ul>
+          </div>
+        </div>
+
+        <!-- Unified Hierarchical Action Bar -->
+        <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <span class="text-xs text-slate-400 font-medium">Step 1 of 6</span>
+          <button type="button" onclick="openSectionPreview(1, 2)" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+            <i class="fa-solid fa-eye"></i><span>Preview &amp; Save</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SCREEN 2: INSTRUCTIONAL DELIVERY (CLOSED ACCORDIONS + GLOW)         -->
+      <!-- =================================================================== -->
+      <section id="screen-2" class="screen-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-mtbs-navy">02. Lecturing &amp; Classroom Facilitation</h2>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Open any accordion below to select Positive, Neutral, or Constructive prompts. Glowing accordions indicate active selections.</p>
+          </div>
+          <span id="saved-badge-2" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+            <i class="fa-solid fa-circle-check mr-1"></i>Saved
+          </span>
+        </div>
+
+        <div class="space-y-3">
+          <!-- POSITIVE ACCORDION -->
+          <div id="acc-delivery-pos" class="accordion-card border border-emerald-200 rounded-2xl bg-emerald-50/40 overflow-hidden">
+            <button type="button" onclick="toggleAccordion('acc-delivery-pos-body', 'acc-delivery-pos-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-emerald-50 transition">
+              <span class="text-xs sm:text-sm font-extrabold text-emerald-900 flex items-center gap-2">
+                <i class="fa-solid fa-circle-plus text-emerald-600"></i>
+                <span>Positive Strengths &amp; Highlights (<span id="count-delivery-pos">2</span> selected)</span>
+              </span>
+              <i id="acc-delivery-pos-icon" class="fa-solid fa-chevron-down text-emerald-700 text-xs transition-transform"></i>
+            </button>
+            <div id="acc-delivery-pos-body" class="hidden px-4 pb-4 pt-2 border-t border-emerald-200/60">
+              <ul class="space-y-2" id="delivery-pos-chips">
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="pos" data-phrase="demonstrated thorough command of both NATED Business Studies and ICT syllabi and arrived consistently well-prepared for lectures" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-check mr-2"></i>Deep curriculum mastery and thorough lecture preparation
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="pos" data-phrase="translated complex accounting, business calculation, and networking concepts into clear, practical examples for students" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-check mr-2"></i>Simplified complex calculations and ICT concepts effectively
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="pos" data-phrase="fostered an interactive, disciplined classroom atmosphere that encouraged active learner participation and question-asking" class="chip-btn pos w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-check mr-2"></i>High student engagement and disciplined classroom management
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="pos" data-phrase="provided structured exam-readiness revision and targeted support that noticeably strengthened student pass confidence" class="chip-btn pos w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-check mr-2"></i>Strong exam-readiness support and student pass outcomes
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- NEUTRAL ACCORDION -->
+          <div id="acc-delivery-neu" class="accordion-card border border-blue-200 rounded-2xl bg-blue-50/40 overflow-hidden">
+            <button type="button" onclick="toggleAccordion('acc-delivery-neu-body', 'acc-delivery-neu-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-blue-50 transition">
+              <span class="text-xs sm:text-sm font-extrabold text-blue-900 flex items-center gap-2">
+                <i class="fa-solid fa-circle-dot text-blue-600"></i>
+                <span>Neutral Operational Observations (<span id="count-delivery-neu">0</span> selected)</span>
+              </span>
+              <i id="acc-delivery-neu-icon" class="fa-solid fa-chevron-down text-blue-700 text-xs transition-transform"></i>
+            </button>
+            <div id="acc-delivery-neu-body" class="hidden px-4 pb-4 pt-2 border-t border-blue-200/60">
+              <ul class="space-y-2" id="delivery-neu-chips">
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="neu" data-phrase="followed the prescribed DHET/MTBS semester pacing schedule and standard textbook curriculum across assigned classes" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Followed standard prescribed DHET and MTBS syllabus pacing
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="neu" data-phrase="utilized structured lecture-and-demonstration methods suited to semester examination preparation" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Utilized structured lecture and exam-focused delivery methods
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="neu" data-phrase="managed multi-level student cohorts with varying foundational readiness across Semester 1 and Semester 2" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Managed mixed-readiness cohorts across Semester 1 and Semester 2
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CONSTRUCTIVE / NEGATIVE ACCORDION -->
+          <div id="acc-delivery-neg" class="accordion-card border border-amber-200 rounded-2xl bg-amber-50/40 overflow-hidden">
+            <button type="button" onclick="toggleAccordion('acc-delivery-neg-body', 'acc-delivery-neg-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-amber-50 transition">
+              <span class="text-xs sm:text-sm font-extrabold text-amber-950 flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                <span>Constructive &amp; Critical Feedback (<span id="count-delivery-neg">0</span> selected)</span>
+              </span>
+              <i id="acc-delivery-neg-icon" class="fa-solid fa-chevron-down text-amber-800 text-xs transition-transform"></i>
+            </button>
+            <div id="acc-delivery-neg-body" class="hidden px-4 pb-4 pt-2 border-t border-amber-200/60">
+              <ul class="space-y-2" id="delivery-neg-chips">
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="neg" data-phrase="could occasionally adjust lecture pacing more gradually when introducing dense calculation modules to slower-paced learners" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Pacing occasionally fast when introducing dense calculation topics
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="neg" data-phrase="would benefit from incorporating even more continuous formative check-ins for underperforming students early in the semester" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Would benefit from earlier formative check-ins for struggling learners
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="neg" data-phrase="experienced occasional challenges balancing the heavy cross-departmental load between Business NATED and practical ICT labs" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Stretched across heavy Business NATED and practical ICT lab workloads
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto-Generated & Editable Narrative Box -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="text-delivery" class="text-xs font-bold uppercase tracking-wider text-mtbs-navy flex items-center gap-1.5">
+              <i class="fa-solid fa-pen-to-square text-amber-600"></i> Generated Pretext (Edit Freely):
+            </label>
+            <button type="button" onclick="regenerateNarrative('delivery')" class="text-xs text-mtbs-blue hover:underline font-semibold">
+              <i class="fa-solid fa-rotate-right mr-1"></i>Rebuild from Tags
+            </button>
+          </div>
+          <textarea id="text-delivery" rows="4" oninput="updateLiveLetter()" class="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm leading-relaxed text-slate-800 focus:ring-2 focus:ring-mtbs-navy outline-none"></textarea>
+        </div>
+
+        <!-- Unified Hierarchical Action Bar -->
+        <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button type="button" onclick="goToStep(1)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i><span>Back</span>
+          </button>
+          <button type="button" onclick="openSectionPreview(2, 3)" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+            <i class="fa-solid fa-eye"></i><span>Preview &amp; Save</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SCREEN 3: SUBJECT ARTEFACT CYCLER & MATERIAL EVALUATION             -->
+      <!-- =================================================================== -->
+      <section id="screen-3" class="screen-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-mtbs-navy">03. Subject Artefacts &amp; Teaching Material Evaluation</h2>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Cycle through each 2026 subject's live artefact example below, view it inline or at its hosted URL, and evaluate the material quality.</p>
+          </div>
+          <span id="saved-badge-3" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+            <i class="fa-solid fa-circle-check mr-1"></i>Saved
+          </span>
+        </div>
+
+        <!-- Interactive Subject-by-Subject Artefact Cycler -->
+        <div class="bg-gradient-to-br from-slate-900 to-mtbs-navy text-white rounded-2xl p-4 sm:p-6 shadow-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3">
+            <div class="flex items-center gap-2">
+              <span id="artefact-counter-badge" class="text-xs font-extrabold uppercase tracking-wider bg-amber-500 text-mtbs-navy px-2.5 py-1 rounded-lg">
+                Subject 1 of 9
+              </span>
+              <span id="artefact-render-mode" class="text-[11px] bg-white/10 text-amber-200 px-2.5 py-1 rounded-lg border border-white/15">
+                Inline Interactive Preview + Live URL
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="cycleArtefact(-1)" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1">
+                <i class="fa-solid fa-chevron-left"></i><span>Prev Subject</span>
+              </button>
+              <button type="button" onclick="cycleArtefact(1)" class="bg-amber-500 hover:bg-amber-400 text-mtbs-navy px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1">
+                <span>Next Subject</span><i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 id="cycler-subject-title" class="text-base sm:text-lg font-extrabold text-amber-300"></h3>
+            <p id="cycler-artefact-name" class="text-xs sm:text-sm font-semibold text-white"></p>
+            <p id="cycler-purpose" class="text-xs text-slate-200 leading-relaxed"></p>
+            <p id="cycler-audience" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <span id="cycler-url-display" class="text-[11px] font-mono text-amber-200/90 truncate max-w-full sm:max-w-md"></span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleInlineArtefactViewer()" id="btn-inline-render" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3.5 py-2 rounded-xl border border-white/20 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-window-maximize"></i><span>Render Inside Portal</span>
+              </button>
+              <a id="btn-external-url" href="#" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-400 text-mtbs-navy text-xs font-bold px-4 py-2 rounded-xl shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i><span>View Live Artefact</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Seamless Inline Portal Renderer (Toggles smoothly) -->
+          <div id="inline-artefact-container" class="hidden bg-white text-slate-800 rounded-xl p-4 border-2 border-amber-400 space-y-2 transition-all">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-mtbs-navy">
+                <i class="fa-solid fa-eye text-amber-600 mr-1.5"></i>Live In-Portal Artefact Render
+              </span>
+              <button type="button" onclick="toggleInlineArtefactViewer()" class="text-xs text-slate-500 hover:text-slate-800 font-semibold">Close Preview</button>
+            </div>
+            <div id="inline-artefact-body" class="text-xs sm:text-sm leading-relaxed space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Closed Accordions for Material Evaluation -->
+        <div class="space-y-3">
+          <div id="acc-materials-pos" class="accordion-card border border-emerald-200 rounded-2xl bg-emerald-50/40 overflow-hidden">
+            <button type="button" onclick="toggleAccordion('acc-materials-pos-body', 'acc-materials-pos-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-emerald-50 transition">
+              <span class="text-xs sm:text-sm font-extrabold text-emerald-900 flex items-center gap-2">
+                <i class="fa-solid fa-circle-plus text-emerald-600"></i>
+                <span>Positive Material Quality Prompts (<span id="count-materials-pos">2</span> selected)</span>
+              </span>
+              <i id="acc-materials-pos-icon" class="fa-solid fa-chevron-down text-emerald-700 text-xs transition-transform"></i>
+            </button>
+            <div id="acc-materials-pos-body" class="hidden px-4 pb-4 pt-2 border-t border-emerald-200/60">
+              <ul class="space-y-2" id="materials-pos-chips">
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="pos" data-phrase="developed original, interactive teaching artefacts—including calculation guides, slide decks, and live ICT lab exercises—tailored to MTBS learners" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-check mr-2"></i>Original, interactive teaching artefacts tailored to MTBS students
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="pos" data-phrase="aligned all supplementary handouts, practical labs, and revision guides accurately with DHET/NATED and vendor syllabus outcomes" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-check mr-2"></i>100% aligned with DHET/NATED and vendor syllabus outcomes
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="acc-materials-neu" class="accordion-card border border-blue-200 rounded-2xl bg-blue-50/40 overflow-hidden">
+            <button type="button" onclick="toggleAccordion('acc-materials-neu-body', 'acc-materials-neu-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-blue-50 transition">
+              <span class="text-xs sm:text-sm font-extrabold text-blue-900 flex items-center gap-2">
+                <i class="fa-solid fa-circle-dot text-blue-600"></i>
+                <span>Neutral Material Prompts (<span id="count-materials-neu">0</span> selected)</span>
+              </span>
+              <i id="acc-materials-neu-icon" class="fa-solid fa-chevron-down text-blue-700 text-xs transition-transform"></i>
+            </button>
+            <div id="acc-materials-neu-body" class="hidden px-4 pb-4 pt-2 border-t border-blue-200/60">
+              <ul class="space-y-2" id="materials-neu-chips">
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="neu" data-phrase="supplemented standard prescribed textbooks with targeted topic summaries and past-paper practice sets" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Supplemented standard textbooks with targeted topic summaries
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="neu" data-phrase="formatted resources for both classroom projection and printed student revision packs" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Formatted resources for classroom projection and print revision packs
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="acc-materials-neg" class="accordion-card border border-amber-200 rounded-2xl bg-amber-50/40 overflow-hidden">
+            <button type="button" onclick="toggleAccordion('acc-materials-neg-body', 'acc-materials-neg-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-amber-50 transition">
+              <span class="text-xs sm:text-sm font-extrabold text-amber-950 flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                <span>Constructive Material Feedback (<span id="count-materials-neg">0</span> selected)</span>
+              </span>
+              <i id="acc-materials-neg-icon" class="fa-solid fa-chevron-down text-amber-800 text-xs transition-transform"></i>
+            </button>
+            <div id="acc-materials-neg-body" class="hidden px-4 pb-4 pt-2 border-t border-amber-200/60">
+              <ul class="space-y-2" id="materials-neg-chips">
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="neg" data-phrase="could expand certain slide summaries with fuller step-by-step worked solutions for self-study revision" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Could expand certain summaries with fuller step-by-step worked solutions
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="neg" data-phrase="would enhance departmental handover by archiving all custom templates in a shared campus repository" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Central campus repository archiving of custom templates would aid handover
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto-Generated & Editable Materials Commentary -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="text-materials" class="text-xs font-bold uppercase tracking-wider text-mtbs-navy flex items-center gap-1.5">
+              <i class="fa-solid fa-pen-to-square text-amber-600"></i> Generated Pretext (Edit Freely):
+            </label>
+            <button type="button" onclick="regenerateNarrative('materials')" class="text-xs text-mtbs-blue hover:underline font-semibold">
+              <i class="fa-solid fa-rotate-right mr-1"></i>Rebuild from Tags
+            </button>
+          </div>
+          <textarea id="text-materials" rows="4" oninput="updateLiveLetter()" class="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm leading-relaxed text-slate-800 focus:ring-2 focus:ring-mtbs-navy outline-none"></textarea>
+        </div>
+
+        <!-- Unified Hierarchical Action Bar -->
+        <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button type="button" onclick="goToStep(2)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i><span>Back</span>
+          </button>
+          <button type="button" onclick="openSectionPreview(3, 4)" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+            <i class="fa-solid fa-eye"></i><span>Preview &amp; Save</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SCREEN 4: EDUCATIONAL TECHNOLOGY & DIGITAL TOOL LEVERAGE            -->
+      <!-- =================================================================== -->
+      <section id="screen-4" class="screen-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-mtbs-navy">04. Educational Technology &amp; Digital Tool Leverage</h2>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Evaluate how digital tools, interactive web resources, and modern EdTech workflows added value to classroom delivery and administration.</p>
+          </div>
+          <span id="saved-badge-4" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+            <i class="fa-solid fa-circle-check mr-1"></i>Saved
+          </span>
+        </div>
+
+        <!-- EdTech Value-Add Assessment Selector -->
+        <div class="bg-blue-50/60 border border-blue-200 rounded-2xl p-4 space-y-2.5">
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-mtbs-navy">
+            <i class="fa-solid fa-rocket text-amber-600 mr-1.5"></i>How much value did their use of Educational Technology add to MTBS?
+          </label>
+          <ul class="space-y-2" id="edtech-value-options">
+            <li>
+              <button type="button" onclick="selectEdtechValue(this, 'demonstrated forward-thinking EdTech leadership that significantly modernized lesson delivery, student engagement, and digital readiness')" class="edtech-val-btn selected w-full text-left border-2 border-mtbs-navy bg-white p-3 rounded-xl text-xs sm:text-sm font-semibold text-mtbs-navy transition">
+                <i class="fa-solid fa-star text-amber-500 mr-2"></i>High Value-Add — Forward-thinking EdTech integration that modernized student learning
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="selectEdtechValue(this, 'effectively leveraged practical digital tools and interactive demonstrations to reinforce core syllabus outcomes')" class="edtech-val-btn w-full text-left border border-slate-200 bg-white hover:bg-slate-50 p-3 rounded-xl text-xs sm:text-sm font-medium text-slate-700 transition">
+                <i class="fa-solid fa-check text-emerald-600 mr-2"></i>Solid Value-Add — Effectively leveraged digital tools to reinforce syllabus outcomes
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="selectEdtechValue(this, 'utilized standard institutional computing software and digital projectors as required for module delivery')" class="edtech-val-btn w-full text-left border border-slate-200 bg-white hover:bg-slate-50 p-3 rounded-xl text-xs sm:text-sm font-medium text-slate-700 transition">
+                <i class="fa-solid fa-minus text-blue-600 mr-2"></i>Standard Integration — Utilized baseline institutional software and projectors
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Closed Accordions for EdTech Prompts -->
+        <div class="space-y-3">
+          <div id="acc-edtech-pos" class="accordion-card border border-emerald-200 rounded-2xl bg-emerald-50/40 overflow-hidden">
+            <button type="button" onclick="toggleAccordion('acc-edtech-pos-body', 'acc-edtech-pos-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-emerald-50 transition">
+              <span class="text-xs sm:text-sm font-extrabold text-emerald-900 flex items-center gap-2">
+                <i class="fa-solid fa-circle-plus text-emerald-600"></i>
+                <span>Positive EdTech &amp; Innovation Strengths (<span id="count-edtech-pos">2</span> selected)</span>
+              </span>
+              <i id="acc-edtech-pos-icon" class="fa-solid fa-chevron-down text-emerald-700 text-xs transition-transform"></i>
+            </button>
+            <div id="acc-edtech-pos-body" class="hidden px-4 pb-4 pt-2 border-t border-emerald-200/60">
+              <ul class="space-y-2" id="edtech-pos-chips">
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="pos" data-phrase="built custom interactive web tools, browser-based coding sandboxes, and visual calculation simulators to make abstract concepts tangible" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-check mr-2"></i>Built interactive web tools, coding sandboxes, and visual calculation simulators
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="pos" data-phrase="leveraged digital workflow automation, structured rubrics, and cloud resources to streamline assessment tracking and student feedback" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-check mr-2"></i>Leveraged digital automation and cloud tools to streamline feedback and tracking
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="pos" data-phrase="equipped TVET Business and ICT learners with practical digital fluency directly aligned with modern workplace tools" class="chip-btn pos w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-check mr-2"></i>Equipped students with practical digital fluency aligned to modern workplaces
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="acc-edtech-neu" class="accordion-card border border-blue-200 rounded-2xl bg-blue-50/40 overflow-hidden">
+            <button type="button" onclick="toggleAccordion('acc-edtech-neu-body', 'acc-edtech-neu-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-blue-50 transition">
+              <span class="text-xs sm:text-sm font-extrabold text-blue-900 flex items-center gap-2">
+                <i class="fa-solid fa-circle-dot text-blue-600"></i>
+                <span>Neutral EdTech Observations (<span id="count-edtech-neu">0</span> selected)</span>
+              </span>
+              <i id="acc-edtech-neu-icon" class="fa-solid fa-chevron-down text-blue-700 text-xs transition-transform"></i>
+            </button>
+            <div id="acc-edtech-neu-body" class="hidden px-4 pb-4 pt-2 border-t border-blue-200/60">
+              <ul class="space-y-2" id="edtech-neu-chips">
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="neu" data-phrase="operated within campus computer lab hardware and internet bandwidth parameters while maintaining lesson continuity" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Adapted digital lessons smoothly within campus lab hardware and connectivity limits
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="acc-edtech-neg" class="accordion-card border border-amber-200 rounded-2xl bg-amber-50/40 overflow-hidden">
+            <button type="button" onclick="toggleAccordion('acc-edtech-neg-body', 'acc-edtech-neg-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-amber-50 transition">
+              <span class="text-xs sm:text-sm font-extrabold text-amber-950 flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                <span>Constructive EdTech Feedback (<span id="count-edtech-neg">0</span> selected)</span>
+              </span>
+              <i id="acc-edtech-neg-icon" class="fa-solid fa-chevron-down text-amber-800 text-xs transition-transform"></i>
+            </button>
+            <div id="acc-edtech-neg-body" class="hidden px-4 pb-4 pt-2 border-t border-amber-200/60">
+              <ul class="space-y-2" id="edtech-neg-chips">
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="neg" data-phrase="could ensure offline fallback versions of web-based tools are always pre-loaded for students with limited home data access" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Could ensure offline fallback copies are always bundled for low-data learners
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto-Generated & Editable EdTech Narrative -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="text-edtech" class="text-xs font-bold uppercase tracking-wider text-mtbs-navy flex items-center gap-1.5">
+              <i class="fa-solid fa-pen-to-square text-amber-600"></i> Generated EdTech Pretext (Edit Freely):
+            </label>
+            <button type="button" onclick="regenerateNarrative('edtech')" class="text-xs text-mtbs-blue hover:underline font-semibold">
+              <i class="fa-solid fa-rotate-right mr-1"></i>Rebuild from Tags
+            </button>
+          </div>
+          <textarea id="text-edtech" rows="4" oninput="updateLiveLetter()" class="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm leading-relaxed text-slate-800 focus:ring-2 focus:ring-mtbs-navy outline-none"></textarea>
+        </div>
+
+        <!-- Unified Hierarchical Action Bar -->
+        <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button type="button" onclick="goToStep(3)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i><span>Back</span>
+          </button>
+          <button type="button" onclick="openSectionPreview(4, 5)" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+            <i class="fa-solid fa-eye"></i><span>Preview &amp; Save</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SCREEN 5: PROFESSIONALISM, ADMIN & OVERALL ENDORSEMENT              -->
+      <!-- =================================================================== -->
+      <section id="screen-5" class="screen-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-mtbs-navy">05. Professionalism, Conduct &amp; Recommendation</h2>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Expand the accordions to combine Positive, Neutral, or Constructive conduct prompts, select endorsement level, and edit below.</p>
+          </div>
+          <span id="saved-badge-5" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+            <i class="fa-solid fa-circle-check mr-1"></i>Saved
+          </span>
+        </div>
+
+        <div class="space-y-3">
+          <div id="acc-conduct-pos" class="accordion-card border border-emerald-200 rounded-2xl bg-emerald-50/40 overflow-hidden">
+            <button type="button" onclick="toggleAccordion('acc-conduct-pos-body', 'acc-conduct-pos-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-emerald-50 transition">
+              <span class="text-xs sm:text-sm font-extrabold text-emerald-900 flex items-center gap-2">
+                <i class="fa-solid fa-circle-plus text-emerald-600"></i>
+                <span>Positive Conduct &amp; Reliability Prompts (<span id="count-conduct-pos">3</span> selected)</span>
+              </span>
+              <i id="acc-conduct-pos-icon" class="fa-solid fa-chevron-down text-emerald-700 text-xs transition-transform"></i>
+            </button>
+            <div id="acc-conduct-pos-body" class="hidden px-4 pb-4 pt-2 border-t border-emerald-200/60">
+              <ul class="space-y-2" id="conduct-pos-chips">
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="pos" data-phrase="upheld exemplary punctuality, attendance reliability, and professional ethics throughout the 2026 academic year" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-check mr-2"></i>Upheld exemplary punctuality, attendance reliability, and ethics
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="pos" data-phrase="completed script marking, internal subject moderation, and PoE administration accurately and on schedule" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-check mr-2"></i>Completed script marking, internal moderation, and PoE files on schedule
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="pos" data-phrase="collaborated constructively with colleagues and campus leadership across both Business and ICT departments" class="chip-btn pos selected w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-check mr-2"></i>Collaborated constructively across Business and ICT departments
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="acc-conduct-neu" class="accordion-card border border-blue-200 rounded-2xl bg-blue-50/40 overflow-hidden">
+            <button type="button" onclick="toggleAccordion('acc-conduct-neu-body', 'acc-conduct-neu-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-blue-50 transition">
+              <span class="text-xs sm:text-sm font-extrabold text-blue-900 flex items-center gap-2">
+                <i class="fa-solid fa-circle-dot text-blue-600"></i>
+                <span>Neutral Administrative Prompts (<span id="count-conduct-neu">0</span> selected)</span>
+              </span>
+              <i id="acc-conduct-neu-icon" class="fa-solid fa-chevron-down text-blue-700 text-xs transition-transform"></i>
+            </button>
+            <div id="acc-conduct-neu-body" class="hidden px-4 pb-4 pt-2 border-t border-blue-200/60">
+              <ul class="space-y-2" id="conduct-neu-chips">
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="neu" data-phrase="adhered to standard institutional reporting lines and departmental meeting schedules" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Adhered to standard reporting lines and departmental meetings
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="neu" data-phrase="fulfilled assigned semester lecturing and moderation allocations within contractual scope" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Fulfilled assigned semester lecturing and moderation allocations
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="acc-conduct-neg" class="accordion-card border border-amber-200 rounded-2xl bg-amber-50/40 overflow-hidden">
+            <button type="button" onclick="toggleAccordion('acc-conduct-neg-body', 'acc-conduct-neg-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-amber-50 transition">
+              <span class="text-xs sm:text-sm font-extrabold text-amber-950 flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                <span>Constructive Conduct Feedback (<span id="count-conduct-neg">0</span> selected)</span>
+              </span>
+              <i id="acc-conduct-neg-icon" class="fa-solid fa-chevron-down text-amber-800 text-xs transition-transform"></i>
+            </button>
+            <div id="acc-conduct-neg-body" class="hidden px-4 pb-4 pt-2 border-t border-amber-200/60">
+              <ul class="space-y-2" id="conduct-neg-chips">
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="neg" data-phrase="occasionally required brief follow-up reminders during peak end-of-semester mark-sheet consolidation" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Occasionally needed brief reminders during peak exam mark consolidation
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="neg" data-phrase="could communicate administrative schedule adjustments earlier when managing overlapping departmental tasks" class="chip-btn neg w-full text-left px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-exclamation mr-2"></i>Could communicate schedule adjustments earlier during overlapping tasks
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">Overall Recommendation for Future Teaching Opportunities:</p>
+          <ul class="space-y-2" id="endorsement-options">
+            <li>
+              <button type="button" onclick="selectEndorsement(this, 'Enthusiastically recommend without reservation for any lecturing, facilitation, or academic moderation role.')" class="endorse-btn selected w-full border-2 border-mtbs-navy bg-blue-50/70 p-3 rounded-xl text-left transition">
+                <span class="text-xs sm:text-sm font-extrabold text-mtbs-navy"><i class="fa-solid fa-award text-amber-500 mr-2"></i>Highest Endorsement — Enthusiastically recommend without reservation</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="selectEndorsement(this, 'Strongly recommend for future lecturing, facilitation, and subject moderation positions.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition">
+                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-thumbs-up text-mtbs-blue mr-2"></i>Strong Endorsement — Strongly recommend for future teaching roles</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="selectEndorsement(this, 'Recommend with noted constructive development areas as a capable facilitator/lecturer.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition">
+                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Balanced Endorsement — Recommend with noted development areas</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Auto-Generated & Editable Conduct & Conclusion -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="text-conduct" class="text-xs font-bold uppercase tracking-wider text-mtbs-navy flex items-center gap-1.5">
+              <i class="fa-solid fa-pen-to-square text-amber-600"></i> Generated Pretext (Edit Freely):
+            </label>
+            <button type="button" onclick="regenerateNarrative('conduct')" class="text-xs text-mtbs-blue hover:underline font-semibold">
+              <i class="fa-solid fa-rotate-right mr-1"></i>Rebuild from Tags
+            </button>
+          </div>
+          <textarea id="text-conduct" rows="4" oninput="updateLiveLetter()" class="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm leading-relaxed text-slate-800 focus:ring-2 focus:ring-mtbs-navy outline-none"></textarea>
+        </div>
+
+        <!-- Unified Hierarchical Action Bar -->
+        <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button type="button" onclick="goToStep(4)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i><span>Back</span>
+          </button>
+          <button type="button" onclick="openSectionPreview(5, 6)" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+            <i class="fa-solid fa-eye"></i><span>Preview &amp; Save</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SCREEN 6: LETTERHEAD UPLOAD, COLLEGE/SCHOOL STAMP & PRINT NOTE      -->
+      <!-- =================================================================== -->
+      <section id="screen-6" class="screen-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-mtbs-navy">06. Official Letterhead, College / School Stamp &amp; Printing</h2>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Upload the official Multitech Business School letterhead, preview the complete reference letter, stamp with the College / School stamp, sign, and print.</p>
+          </div>
+          <span id="saved-badge-6" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+            <i class="fa-solid fa-circle-check mr-1"></i>Final Letter Confirmed
+          </span>
+        </div>
+
+        <!-- Printing Reimbursement Note -->
+        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-print text-lg"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-emerald-950">Printing Cost Covered &amp; Official Stamp Request</h3>
+            <p class="text-xs sm:text-sm text-emerald-900 mt-1 leading-relaxed">
+              Please feel free to print the completed reference letter directly on campus—<strong>I will gladly cover 100% of the printing costs</strong>. Once printed, kindly apply the official <strong>College / School Stamp</strong> and your physical signature in the designated block at the bottom of the letter to certify its validity and authenticity.
+            </p>
+          </div>
+        </div>
+
+        <!-- Letterhead Uploader + Stamp Options -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="border-2 border-dashed border-slate-300 hover:border-mtbs-navy rounded-2xl p-4 bg-slate-50/60 transition">
+            <label class="block text-xs font-bold uppercase tracking-wider text-mtbs-navy mb-1.5">
+              <i class="fa-solid fa-cloud-arrow-up mr-1.5 text-amber-600"></i> Upload Official MTBS Letterhead
+            </label>
+            <p class="text-xs text-slate-600 mb-3 leading-relaxed">Upload a PNG, JPG, or WEBP header of the Multitech Business School letterhead to place it at the top of the printable letter.</p>
+            <input type="file" id="letterhead-upload" accept="image/*" onchange="handleLetterheadUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-mtbs-navy file:text-white hover:file:bg-mtbs-blue cursor-pointer" />
+            <div id="upload-status" class="text-xs text-emerald-700 font-semibold mt-2 hidden">
+              <i class="fa-solid fa-circle-check mr-1"></i> Custom MTBS letterhead applied!
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/60 flex flex-col justify-between">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-mtbs-navy mb-1.5">
+                <i class="fa-solid fa-stamp mr-1.5 text-amber-600"></i> College / School Stamp &amp; Signature Block
+              </label>
+              <p class="text-xs text-slate-600 leading-relaxed">Includes a dedicated framed space for the physical <strong>College / School Stamp</strong> and wet-ink signature.</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 mt-3 border-t border-slate-200">
+              <span class="text-xs font-semibold text-slate-700">Show Official Stamp Box on Letter</span>
+              <input type="checkbox" id="toggle-stamp-box" checked onchange="updateLiveLetter()" class="w-4 h-4 accent-mtbs-navy rounded cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified Hierarchical Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button type="button" onclick="goToStep(5)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i><span>Back</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="openSectionPreview(6, null)" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+              <i class="fa-solid fa-eye"></i><span>Preview &amp; Confirm Full Letter</span>
+            </button>
+            <button type="button" onclick="window.print()" class="bg-amber-500 hover:bg-amber-600 text-mtbs-navy text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+              <i class="fa-solid fa-print"></i><span>Print Letter</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- LIVE OFFICIAL LETTERHEAD PREVIEW & PRINTABLE DOCUMENT               -->
+      <!-- =================================================================== -->
+      <div id="printable-letter-area" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10 space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3 no-print">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <i class="fa-solid fa-file-signature text-mtbs-navy"></i> Live Printable Reference Letter Preview
+          </span>
+          <button onclick="window.print()" class="text-xs font-bold text-mtbs-navy hover:text-mtbs-blue bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition">
+            <i class="fa-solid fa-print mr-1"></i> Print Now
+          </button>
+        </div>
+
+        <!-- Uploaded Letterhead Image OR Default MTBS Banner -->
+        <div id="letterhead-image-container" class="hidden w-full border-b-2 border-mtbs-navy pb-4">
+          <img id="letterhead-preview-img" src="" alt="Multitech Business School Official Letterhead" class="w-full max-h-44 object-contain mx-auto" />
+        </div>
+
+        <div id="default-letterhead-header" class="border-b-2 border-mtbs-navy pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-mtbs-navy text-amber-400 font-extrabold flex items-center justify-center text-xl tracking-tight shrink-0">
+              MTBS
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-mtbs-navy uppercase tracking-wide">Multitech Business School</h2>
+              <p class="text-xs text-slate-600 font-medium">Welkom Campus • Free State, South Africa • DHET / TVET Accredited Institution</p>
+              <p class="text-[11px] text-slate-400 italic mt-0.5">(Upload official letterhead image in Screen 06 to replace this default header)</p>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 sm:text-right font-serif">
+            <div class="font-bold text-slate-800">OFFICIAL ACADEMIC REFERENCE</div>
+            <div id="letter-date">Date: 2026 Academic Year</div>
+          </div>
+        </div>
+
+        <!-- Letter Body -->
+        <div class="font-serif text-sm text-slate-800 leading-relaxed space-y-4">
+          <p class="font-bold">TO WHOM IT MAY CONCERN,</p>
+          <p class="font-bold underline text-mtbs-navy">
+            RE: OFFICIAL PERFORMANCE RECORD &amp; LETTER OF REFERENCE — <span id="letter-candidate-name">2026 MTBS FACILITATOR / LECTURER</span>
+          </p>
+
+          <p id="letter-intro-para"></p>
+
+          <!-- Subjects Taught & Moderated Summary Block -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1">
+            <div class="font-bold text-mtbs-navy uppercase tracking-wider">2026 Modules &amp; Subjects Facilitated:</div>
+            <div id="letter-subjects-taught" class="text-slate-700 leading-relaxed"></div>
+          </div>
+
+          <div id="letter-moderation-wrapper" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1">
+            <div class="font-bold text-mtbs-navy uppercase tracking-wider">TVET Business Courses Moderated (2026):</div>
+            <div id="letter-subjects-moderated" class="text-slate-700 leading-relaxed"></div>
+          </div>
+
+          <div id="letter-marks-wrapper" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-mtbs-navy uppercase tracking-wider">Semester 1 &amp; 2 Academic Performance &amp; Distinctions Summary:</span>
+              <span id="letter-distinction-badge" class="hidden font-bold text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <div id="letter-marks-table-container" class="overflow-x-auto"></div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy mb-1">1. Instructional Delivery &amp; Classroom Facilitation</h4>
+            <p id="letter-delivery-para" class="text-slate-800"></p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy mb-1">2. Curriculum Artefacts &amp; Teaching Material Quality</h4>
+            <p id="letter-materials-para" class="text-slate-800"></p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy mb-1">3. Educational Technology &amp; Digital Tool Integration</h4>
+            <p id="letter-edtech-para" class="text-slate-800"></p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy mb-1">4. Professional Conduct &amp; Overall Endorsement</h4>
+            <p id="letter-conduct-para" class="text-slate-800"></p>
+          </div>
+
+          <p class="pt-2">
+            Please do not hesitate to contact the undersigned at Multitech Business School (Welkom) should you require any further verification regarding their 2026 tenure and academic contributions.
+          </p>
+        </div>
+
+        <!-- Signature & Official College / School Stamp Footer -->
+        <div class="pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
+          <div class="space-y-2">
+            <div class="h-14 border-b border-slate-400 w-64 flex items-end pb-1 text-xs text-slate-400 italic">
+              (Authorized Physical Signature)
+            </div>
+            <div class="text-sm font-bold text-slate-900" id="letter-evaluator-name">[Evaluator Name &amp; Title]</div>
+            <div class="text-xs text-slate-600">Multitech Business School — Welkom Campus</div>
+            <div class="text-xs text-slate-600" id="letter-evaluator-contact">[Evaluator Email / Phone]</div>
+          </div>
+
+          <!-- Official College / School Stamp Box -->
+          <div id="cottage-stamp-box" class="flex sm:justify-end">
+            <div class="w-56 h-32 border-2 border-dashed border-mtbs-navy/60 rounded-2xl bg-slate-50/70 flex flex-col items-center justify-center text-center p-3">
+              <i class="fa-solid fa-stamp text-mtbs-navy/40 text-2xl mb-1"></i>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-mtbs-navy">Official College / School Stamp</span>
+              <span class="text-[10px] text-slate-500 mt-0.5">Affix official stamp here to certify validity &amp; authenticity</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: FULL 2026 TEACHING ARTEFACTS PORTFOLIO                         -->
+    <!-- ===================================================================== -->
+    <div id="view-artefacts" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-mtbs-navy">2026 Subject Artefacts &amp; Live Examples</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Browse all subject-specific teaching artefacts, open their live hosted URLs, or evaluate them on Screen 03.</p>
+          </div>
+          <button onclick="switchMainTab('portal'); goToStep(3);" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+            <i class="fa-solid fa-pen-to-square mr-1.5"></i>Go to Screen 03 Evaluator
+          </button>
+        </div>
+
+        <div id="full-artefacts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: DEDICATED LETTERHEAD & PRINT VIEW                              -->
+    <!-- ===================================================================== -->
+    <div id="view-letter" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 no-print">
+        <div>
+          <h2 class="text-lg font-extrabold text-mtbs-navy">Print-Ready Official Reference Letter</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Printing costs are 100% covered. Please apply the <strong>College / School Stamp</strong> and signature once printed.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchMainTab('portal'); goToStep(6);" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+            <i class="fa-solid fa-upload mr-1.5"></i>Upload Letterhead
+          </button>
+          <button onclick="window.print()" class="bg-amber-500 hover:bg-amber-600 text-mtbs-navy text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition">
+            <i class="fa-solid fa-print mr-1.5"></i>Print Letter
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT LOGIC                                                        -->
+  <!-- ======================================================================= -->
+  <script>
+    // Subject-Mapped Artefacts Cycler Data (Cycles through 2026 subjects with hosted URLs & inline previews)
+    const SUBJECT_ARTEFACTS = [
+      {
+        subject: "Entrepreneurship & Business Management N6 (Semester 1 & 2)",
+        title: "Strategic Business Plan & SMME Case Study Canvas",
+        url: "https://mtbs-welkom-2026.github.io/ebm-n6-business-plan-canvas",
+        purpose: "Guide N6 students through compiling bankable business plans, SWOT matrices, and operational budgets aligned with South African SMME realities.",
+        audience: "EBM N6 Semester 1 & Semester 2 diploma candidates at MTBS Welkom.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Module Focus:</strong> Strategic Management, Franchising, and Financial Projections.</li>
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Interactive Feature:</strong> Live mark-allocation checklist mapped directly to DHET N6 National Examination rubrics.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Entrepreneurship & Business Management N5 (Calculations — Sem 1 & 2)",
+        title: "Interactive Break-Even, Mark-Up & Cash Budget Calculator Guide",
+        url: "https://mtbs-welkom-2026.github.io/ebm-n5-calculations-lab",
+        purpose: "Demystify N5 financial calculations (break-even units, gross profit percentages, and cash flow statements) using step-by-step worked formulas.",
+        audience: "EBM N5 students needing structured numerical confidence for Semester 1 and 2 exams.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Formula Scaffolding:</strong> Breaks every multi-mark calculation into 4 repeatable steps so students earn method marks even on complex scenarios.</li>
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Self-Check Mode:</strong> Instant answer verification for past-paper calculation drills.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Financial Accounting N4 (Semester 1)",
+        title: "Subsidiary Journals, General Ledger & Trial Balance Visualizer",
+        url: "https://mtbs-welkom-2026.github.io/fin-accounting-n4-ledger",
+        purpose: "Help first-semester accounting students trace source documents into CRJ/CPJ journals and post accurately to the General Ledger.",
+        audience: "Financial Accounting N4 Semester 1 cohort.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Double-Entry Traceability:</strong> Color-coded debit/credit mapping for VAT, Bank Reconciliation, and Debtors/Creditors control accounts.</li>
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Exam Readiness:</strong> Includes timed 45-minute Trial Balance balancing exercises.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Computer Practice N5 & N6 (Semester 1 & 2)",
+        title: "Advanced Spreadsheet Formulas, Mail Merge & Database Lab Pack",
+        url: "https://mtbs-welkom-2026.github.io/computer-practice-n5-n6",
+        purpose: "Prepare N5 and N6 students for practical computer examinations covering nested IF/VLOOKUP functions, mail merge, and MS Access queries.",
+        audience: "Computer Practice N5 & N6 practical lab students.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Practical Accuracy:</strong> Step-by-step keyboard shortcut sheets and print-layout verification checklists to prevent formatting mark loss.</li>
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Timed Simulations:</strong> Mirrors exact DHET practical exam timing and file-naming rules.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Bookkeeping Course (Semester 1)",
+        title: "Foundational Bookkeeping Cycle & Source Document Workbook",
+        url: "https://mtbs-welkom-2026.github.io/bookkeeping-sem1-workbook",
+        purpose: "Build rock-solid foundational bookkeeping literacy from cash slips and invoices to petty cash and monthly bank reconciliations.",
+        audience: "Semester 1 Occupational Bookkeeping students.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Real-World Documents:</strong> Uses realistic South African tax invoices and bank statements for hands-on ledger entry practice.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Office Practice N4 (Semester 2)",
+        title: "Modern Office Administration, Reception & Filing Simulation",
+        url: "https://mtbs-welkom-2026.github.io/office-practice-n4-sim",
+        purpose: "Equip Semester 2 learners with practical administrative workflows, business correspondence standards, and records management systems.",
+        audience: "Office Practice N4 Semester 2 students.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Workplace Readiness:</strong> Covers alphabetical/numerical filing protocols, petty cash vouchers, and professional telephone etiquette.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "CompTIA A+ (Core 1 & Core 2 Hardware/Software)",
+        title: "PC Hardware Diagnostics & Troubleshooting Lab Guide",
+        url: "https://mtbs-welkom-2026.github.io/comptia-aplus-labs",
+        purpose: "Provide structured hardware assembly, BIOS/UEFI configuration, OS troubleshooting, and security command-line labs.",
+        audience: "ICT technical support students preparing for CompTIA A+ certification.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Hands-On Diagnostics:</strong> Fault-tree troubleshooting scenarios covering POST beep codes, storage partitioning, and Windows CLI tools.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Cisco Networking Essentials",
+        title: "IPv4 Subnetting & Packet Tracer Topology Workbook",
+        url: "https://mtbs-welkom-2026.github.io/cisco-networking-essentials",
+        purpose: "Simplify OSI model layers, IPv4/IPv6 addressing, router/switch configuration, and SOHO wireless security.",
+        audience: "Cisco Networking Essentials cohorts at MTBS Welkom.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Visual Subnetting:</strong> Binary-to-decimal subnetting cheat sheets paired with guided Cisco Packet Tracer topology labs.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Introduction to JavaScript",
+        title: "Interactive DOM Manipulation & Logic Sandbox",
+        url: "https://mtbs-welkom-2026.github.io/intro-javascript-sandbox",
+        purpose: "Introduce programming fundamentals—variables, functions, arrays, events, and DOM updates—through live browser mini-projects.",
+        audience: "Beginner web/software development students.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Project-Based Learning:</strong> Students build an interactive grade calculator and task tracker while mastering clean ES6 syntax.</li>
+          </ul>
+        `
+      }
+    ];
+
+    let currentArtefactIndex = 0;
+    let selectedEdtechValueText = "demonstrated forward-thinking EdTech leadership that significantly modernized lesson delivery, student engagement, and digital readiness";
+    let selectedEndorsementText = "Enthusiastically recommend without reservation for any lecturing, facilitation, or academic moderation role.";
+    let isCompleted = false;
+    let pendingPreviewSection = null;
+    let pendingNextStep = null;
+
+    // Build Semester 1 & 2 Subject Marks + Distinction Rows from Taught Subjects
+    function initSubjectMarksRows() {
+      const container = document.getElementById("subject-marks-list");
+      const subjects = Array.from(document.querySelectorAll("#taught-subjects-list input[type='checkbox']")).map(cb => cb.value);
+
+      container.innerHTML = subjects.map((subj, idx) => `
+        <li class="bg-white p-3 rounded-xl border border-slate-200 space-y-2" data-subject-name="${subj.replace(/"/g, '&quot;')}">
+          <div class="font-semibold text-slate-800 text-xs sm:text-sm">${subj}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+            <div class="flex items-center gap-2">
+              <label for="sem1-mark-${idx}" class="text-[11px] font-bold text-slate-500 uppercase w-14 shrink-0">Sem 1:</label>
+              <input id="sem1-mark-${idx}" type="text" placeholder="e.g. 82%" oninput="refreshAccordionGlows(); updateLiveLetter()" class="sem1-input w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-mtbs-navy outline-none" />
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="sem2-mark-${idx}" class="text-[11px] font-bold text-slate-500 uppercase w-14 shrink-0">Sem 2:</label>
+              <input id="sem2-mark-${idx}" type="text" placeholder="e.g. 86%" oninput="refreshAccordionGlows(); updateLiveLetter()" class="sem2-input w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-mtbs-navy outline-none" />
+            </div>
+            <label class="flex items-center gap-2 bg-amber-50/80 border border-amber-200 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-amber-100/70 transition">
+              <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" class="distinction-checkbox accent-amber-600 rounded" />
+              <span class="text-xs font-bold text-amber-900"><i class="fa-solid fa-award text-amber-600 mr-1"></i>Distinction</span>
+            </label>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    // Show non-blocking message box (never uses alert())
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = type === "success"
+        ? "bg-emerald-900 text-white border-emerald-500"
+        : "bg-mtbs-navy text-white border-amber-400";
+      toast.className = `pointer-events-auto ${colors} border-l-4 px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300`;
+      toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="text-white/70 hover:text-white"><i class="fa-solid fa-xmark"></i></button>`;
+      container.appendChild(toast);
+      setTimeout(() => { if (toast.parentElement) toast.remove(); }, 5000);
+    }
+
+    // Accordion Toggle & Dynamic Glow Effect When Populated
+    function toggleAccordion(bodyId, iconId) {
+      const body = document.getElementById(bodyId);
+      const icon = document.getElementById(iconId);
+      const isHidden = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !isHidden);
+      icon.style.transform = isHidden ? "rotate(180deg)" : "rotate(0deg)";
+    }
+
+    function refreshAccordionGlows() {
+      // Screen 1 Subject Accordions
+      const taughtCount = document.querySelectorAll("#taught-subjects-list input[type='checkbox']:checked").length;
+      document.getElementById("count-taught").textContent = taughtCount;
+      document.getElementById("acc-taught").classList.toggle("has-data", taughtCount > 0);
+
+      const modCount = document.querySelectorAll("#moderated-subjects-list input[type='checkbox']:checked").length;
+      document.getElementById("count-mod").textContent = modCount;
+      document.getElementById("acc-mod").classList.toggle("has-data-blue", modCount > 0);
+
+      let marksRecordedCount = 0;
+      document.querySelectorAll("#subject-marks-list li").forEach(row => {
+        const s1 = row.querySelector(".sem1-input").value.trim();
+        const s2 = row.querySelector(".sem2-input").value.trim();
+        const dist = row.querySelector(".distinction-checkbox").checked;
+        if (s1 || s2 || dist) marksRecordedCount++;
+      });
+      document.getElementById("count-marks").textContent = marksRecordedCount;
+      document.getElementById("acc-marks").classList.toggle("has-data-emerald", marksRecordedCount > 0);
+
+      // Chip Accordions across Screens 2, 3, 4, 5
+      const groups = [
+        { section: "delivery", tone: "pos", glowClass: "has-data-emerald" },
+        { section: "delivery", tone: "neu", glowClass: "has-data-blue" },
+        { section: "delivery", tone: "neg", glowClass: "has-data" },
+        { section: "materials", tone: "pos", glowClass: "has-data-emerald" },
+        { section: "materials", tone: "neu", glowClass: "has-data-blue" },
+        { section: "materials", tone: "neg", glowClass: "has-data" },
+        { section: "edtech", tone: "pos", glowClass: "has-data-emerald" },
+        { section: "edtech", tone: "neu", glowClass: "has-data-blue" },
+        { section: "edtech", tone: "neg", glowClass: "has-data" },
+        { section: "conduct", tone: "pos", glowClass: "has-data-emerald" },
+        { section: "conduct", tone: "neu", glowClass: "has-data-blue" },
+        { section: "conduct", tone: "neg", glowClass: "has-data" }
+      ];
+
+      groups.forEach(g => {
+        const count = document.querySelectorAll(`#${g.section}-${g.tone}-chips .chip-btn.selected`).length;
+        const countEl = document.getElementById(`count-${g.section}-${g.tone}`);
+        const cardEl = document.getElementById(`acc-${g.section}-${g.tone}`);
+        if (countEl) countEl.textContent = count;
+        if (cardEl) cardEl.classList.toggle(g.glowClass, count > 0);
+      });
+    }
+
+    // Subject Artefact Cycler Logic
+    // Hosted artefact URLs are not live yet. Keep false until every SUBJECT_ARTEFACTS[].url resolves (HTTP 200).
+    const ARTEFACTS_PUBLISHED = false;
+    const ARTEFACT_UNPUBLISHED_NOTE = "Hosted copy available on request";
+    function renderCurrentArtefact() {
+      const item = SUBJECT_ARTEFACTS[currentArtefactIndex];
+      document.getElementById("artefact-counter-badge").textContent = `Subject ${currentArtefactIndex + 1} of ${SUBJECT_ARTEFACTS.length}`;
+      document.getElementById("cycler-subject-title").textContent = item.subject;
+      document.getElementById("cycler-artefact-name").textContent = item.title;
+      document.getElementById("cycler-purpose").innerHTML = `<strong>Purpose:</strong> ${item.purpose}`;
+      document.getElementById("cycler-audience").innerHTML = `<strong>Intended Audience:</strong> ${item.audience}`;
+      const extBtn = document.getElementById("btn-external-url");
+      if (ARTEFACTS_PUBLISHED) {
+        document.getElementById("cycler-url-display").textContent = item.url;
+        extBtn.href = item.url;
+        extBtn.classList.remove("hidden");
+      } else {
+        document.getElementById("cycler-url-display").textContent = ARTEFACT_UNPUBLISHED_NOTE;
+        extBtn.removeAttribute("href");
+        extBtn.classList.add("hidden");
+      }
+      document.getElementById("inline-artefact-body").innerHTML = item.inlineHtml;
+    }
+
+    function cycleArtefact(delta) {
+      currentArtefactIndex = (currentArtefactIndex + delta + SUBJECT_ARTEFACTS.length) % SUBJECT_ARTEFACTS.length;
+      renderCurrentArtefact();
+    }
+
+    function toggleInlineArtefactViewer() {
+      const box = document.getElementById("inline-artefact-container");
+      box.classList.toggle("hidden");
+    }
+
+    // Switch Top Navigation Views
+    function switchMainTab(tab) {
+      document.getElementById("view-portal").classList.toggle("hidden", tab !== "portal");
+      document.getElementById("view-artefacts").classList.toggle("hidden", tab !== "artefacts");
+      document.getElementById("view-letter").classList.toggle("hidden", tab !== "letter");
+
+      ["portal", "artefacts", "letter"].forEach(t => {
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-mtbs-navy transition";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition";
+        }
+      });
+
+      if (tab === "letter") {
+        const letterEl = document.getElementById("printable-letter-area");
+        document.getElementById("view-letter").appendChild(letterEl);
+      } else if (tab === "portal") {
+        const letterEl = document.getElementById("printable-letter-area");
+        document.getElementById("view-portal").appendChild(letterEl);
+      }
+    }
+
+    // Navigate Multi-Screen Form (6 Screens with Compact Icon Stepper)
+    function goToStep(stepNumber) {
+      document.querySelectorAll(".screen-panel").forEach((el, idx) => {
+        el.classList.toggle("hidden", idx + 1 !== stepNumber);
+      });
+
+      for (let i = 1; i <= 6; i++) {
+        const pill = document.getElementById(`step-pill-${i}`);
+        if (i === stepNumber) {
+          pill.className = "step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border-2 border-mtbs-navy bg-blue-50/80 text-mtbs-navy transition";
+        } else if (i < stepNumber) {
+          pill.className = "step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-emerald-300 bg-emerald-50/60 text-emerald-800 transition";
+        } else {
+          pill.className = "step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition";
+        }
+      }
+
+      const pct = Math.round((stepNumber / 6) * 100);
+      document.getElementById("progress-label").textContent = `Screen ${stepNumber} of 6`;
+      document.getElementById("progress-percent").textContent = `${pct}%`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Toggle Click-Chips (Positive, Neutral, Negative) and Auto-Build Rich Narrative
+    function toggleChip(btn, category) {
+      btn.classList.toggle("selected");
+      refreshAccordionGlows();
+      regenerateNarrative(category);
+    }
+
+    function getSelectedPhrasesByTone(prefix, tone) {
+      return Array.from(document.querySelectorAll(`#${prefix}-${tone}-chips .chip-btn.selected`))
+        .map(btn => btn.getAttribute("data-phrase"));
+    }
+
+    function joinPhrasesNaturally(phrases) {
+      if (phrases.length === 0) return "";
+      if (phrases.length === 1) return phrases[0];
+      if (phrases.length === 2) return `${phrases[0]} and ${phrases[1]}`;
+      return `${phrases.slice(0, -1).join(", ")}, and ${phrases[phrases.length - 1]}`;
+    }
+
+    // Regenerate Smart Textarea Pretext combining Positive, Neutral & Constructive/Negative selections
+    function regenerateNarrative(section) {
+      const candidate = document.getElementById("candidate-name").value.trim() || "the candidate";
+      const pos = getSelectedPhrasesByTone(section, "pos");
+      const neu = getSelectedPhrasesByTone(section, "neu");
+      const neg = getSelectedPhrasesByTone(section, "neg");
+
+      let sentences = [];
+
+      if (section === "delivery") {
+        if (pos.length > 0) {
+          sentences.push(`Throughout their 2026 lecturing and facilitation duties at Multitech Business School, ${candidate} ${joinPhrasesNaturally(pos)}.`);
+        }
+        if (neu.length > 0) {
+          sentences.push(`In day-to-day classroom operations, they ${joinPhrasesNaturally(neu)}.`);
+        }
+        if (neg.length > 0) {
+          sentences.push(`From a constructive development perspective, they ${joinPhrasesNaturally(neg)}.`);
+        }
+        document.getElementById("text-delivery").value = sentences.join(" ");
+      }
+
+      if (section === "materials") {
+        if (pos.length > 0) {
+          sentences.push(`Upon reviewing their 2026 teaching portfolio and subject artefacts, ${candidate} ${joinPhrasesNaturally(pos)}.`);
+        }
+        if (neu.length > 0) {
+          sentences.push(`In terms of format and delivery, they ${joinPhrasesNaturally(neu)}.`);
+        }
+        if (neg.length > 0) {
+          sentences.push(`As an area for further enhancement, they ${joinPhrasesNaturally(neg)}.`);
+        }
+        document.getElementById("text-materials").value = sentences.join(" ");
+      }
+
+      if (section === "edtech") {
+        sentences.push(`Regarding educational technology and digital tool adoption, ${candidate} ${selectedEdtechValueText}.`);
+        if (pos.length > 0) {
+          sentences.push(`Specifically, they ${joinPhrasesNaturally(pos)}.`);
+        }
+        if (neu.length > 0) {
+          sentences.push(`Operationally, they ${joinPhrasesNaturally(neu)}.`);
+        }
+        if (neg.length > 0) {
+          sentences.push(`Looking ahead, they ${joinPhrasesNaturally(neg)}.`);
+        }
+        document.getElementById("text-edtech").value = sentences.join(" ");
+      }
+
+      if (section === "conduct") {
+        if (pos.length > 0) {
+          sentences.push(`From an institutional and administrative standpoint, ${candidate} ${joinPhrasesNaturally(pos)}.`);
+        }
+        if (neu.length > 0) {
+          sentences.push(`In routine departmental duties, they ${joinPhrasesNaturally(neu)}.`);
+        }
+        if (neg.length > 0) {
+          sentences.push(`Constructively, they ${joinPhrasesNaturally(neg)}.`);
+        }
+        sentences.push(`Overall, based on their 2026 tenure at MTBS Welkom, I ${selectedEndorsementText.charAt(0).toLowerCase() + selectedEndorsementText.slice(1)}`);
+        document.getElementById("text-conduct").value = sentences.join(" ");
+      }
+
+      updateLiveLetter();
+    }
+
+    function selectEdtechValue(btn, text) {
+      document.querySelectorAll(".edtech-val-btn").forEach(b => {
+        b.className = "edtech-val-btn w-full text-left border border-slate-200 bg-white hover:bg-slate-50 p-3 rounded-xl text-xs sm:text-sm font-medium text-slate-700 transition";
+      });
+      btn.className = "edtech-val-btn selected w-full text-left border-2 border-mtbs-navy bg-white p-3 rounded-xl text-xs sm:text-sm font-semibold text-mtbs-navy transition";
+      selectedEdtechValueText = text;
+      regenerateNarrative("edtech");
+    }
+
+    function selectEndorsement(btn, text) {
+      document.querySelectorAll(".endorse-btn").forEach(b => {
+        b.className = "endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition";
+      });
+      btn.className = "endorse-btn selected w-full border-2 border-mtbs-navy bg-blue-50/70 p-3 rounded-xl text-left transition";
+      selectedEndorsementText = text;
+      regenerateNarrative("conduct");
+    }
+
+    // Section Preview Modal (Preview full text of that section + Confirm or Cancel before saving)
+    function openSectionPreview(sectionNum, nextStep) {
+      updateLiveLetter();
+      pendingPreviewSection = sectionNum;
+      pendingNextStep = nextStep;
+
+      const titleEl = document.getElementById("preview-modal-title");
+      const bodyEl = document.getElementById("preview-modal-body");
+      const confirmBtn = document.getElementById("preview-confirm-btn");
+
+      if (sectionNum === 1) {
+        titleEl.textContent = "Preview: Screen 1 — Role, 2026 Subjects, Results & Moderation";
+        const intro = document.getElementById("letter-intro-para").innerHTML;
+        const taught = document.getElementById("letter-subjects-taught").textContent;
+        const mod = document.getElementById("letter-subjects-moderated").textContent;
+        const marksHtml = document.getElementById("letter-marks-table-container").innerHTML;
+        const hasMarks = !document.getElementById("letter-marks-wrapper").classList.contains("hidden");
+        bodyEl.innerHTML = `
+          <div class="space-y-3">
+            <p>${intro}</p>
+            <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-2">
+              <div><strong class="text-mtbs-navy">Subjects Facilitated (2026):</strong><br>${taught || "None selected"}</div>
+              <div><strong class="text-mtbs-navy">TVET Business Subjects Moderated:</strong><br>${mod || "None selected"}</div>
+              ${hasMarks ? `<div><strong class="text-mtbs-navy">Semester 1 &amp; 2 Results &amp; Distinctions:</strong><div class="mt-1">${marksHtml}</div></div>` : ""}
+            </div>
+          </div>
+        `;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 1`;
+      } else if (sectionNum === 2) {
+        titleEl.textContent = "Preview: Screen 2 — Instructional Delivery & Facilitation";
+        const text = document.getElementById("text-delivery").value.trim() || "(No text entered yet)";
+        bodyEl.innerHTML = `
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy">1. Instructional Delivery &amp; Classroom Facilitation</h4>
+          <p class="bg-white p-4 rounded-xl border border-slate-200">${text}</p>
+        `;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 2`;
+      } else if (sectionNum === 3) {
+        titleEl.textContent = "Preview: Screen 3 — Curriculum Artefacts & Teaching Material Quality";
+        const text = document.getElementById("text-materials").value.trim() || "(No text entered yet)";
+        bodyEl.innerHTML = `
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy">2. Curriculum Artefacts &amp; Teaching Material Quality</h4>
+          <p class="bg-white p-4 rounded-xl border border-slate-200">${text}</p>
+        `;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 3`;
+      } else if (sectionNum === 4) {
+        titleEl.textContent = "Preview: Screen 4 — Educational Technology & Digital Tool Integration";
+        const text = document.getElementById("text-edtech").value.trim() || "(No text entered yet)";
+        bodyEl.innerHTML = `
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy">3. Educational Technology &amp; Digital Tool Integration</h4>
+          <p class="bg-white p-4 rounded-xl border border-slate-200">${text}</p>
+        `;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 4`;
+      } else if (sectionNum === 5) {
+        titleEl.textContent = "Preview: Screen 5 — Professional Conduct & Overall Endorsement";
+        const text = document.getElementById("text-conduct").value.trim() || "(No text entered yet)";
+        bodyEl.innerHTML = `
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy">4. Professional Conduct &amp; Overall Endorsement</h4>
+          <p class="bg-white p-4 rounded-xl border border-slate-200">${text}</p>
+        `;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 5`;
+      } else if (sectionNum === 6) {
+        titleEl.textContent = "Full Reference Letter Preview — Final Confirmation";
+        const fullLetterClone = document.getElementById("printable-letter-area").innerHTML;
+        bodyEl.innerHTML = `<div class="bg-white p-4 rounded-xl border border-slate-200 text-xs space-y-3">${fullLetterClone}</div>`;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-circle-check"></i> Confirm Full Letter &amp; Stop Reminders`;
+      }
+
+      document.getElementById("section-preview-modal").classList.remove("hidden");
+    }
+
+    function closeSectionPreview() {
+      document.getElementById("section-preview-modal").classList.add("hidden");
+    }
+
+    function confirmAndSaveSection() {
+      closeSectionPreview();
+      if (pendingPreviewSection) {
+        const badge = document.getElementById(`saved-badge-${pendingPreviewSection}`);
+        if (badge) badge.classList.remove("hidden");
+      }
+
+      if (pendingPreviewSection === 6) {
+        markEvaluationComplete();
+      } else {
+        showToast(`Screen ${pendingPreviewSection} confirmed and saved to your reference letter!`, "success");
+        if (pendingNextStep) {
+          goToStep(pendingNextStep);
+        }
+      }
+    }
+
+    // Handle Official MTBS Letterhead Image Upload
+    function handleLetterheadUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById("letterhead-preview-img");
+        img.src = e.target.result;
+        document.getElementById("letterhead-image-container").classList.remove("hidden");
+        document.getElementById("default-letterhead-header").classList.add("hidden");
+        document.getElementById("upload-status").classList.remove("hidden");
+        showToast("Official MTBS letterhead uploaded and applied to the printable reference letter!", "success");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Sync All Inputs, Subjects, Moderation & Narratives into the Live Printable Reference Letter
+    function updateLiveLetter() {
+      const candidate = document.getElementById("candidate-name").value.trim() || "2026 MTBS Facilitator / Lecturer";
+      const dept = document.getElementById("candidate-dept").value.trim() || "TVET Business Studies, Management & ICT";
+      const evalName = document.getElementById("evaluator-name").value.trim() || "[Evaluator Name & Title]";
+      const evalContact = document.getElementById("evaluator-contact").value.trim() || "[Evaluator Email / Phone]";
+
+      const taughtSubjects = Array.from(document.querySelectorAll("#taught-subjects-list input[type='checkbox']:checked"))
+        .map(cb => cb.value);
+      const moderatedSubjects = Array.from(document.querySelectorAll("#moderated-subjects-list input[type='checkbox']:checked"))
+        .map(cb => cb.value);
+
+      document.getElementById("letter-candidate-name").textContent = candidate.toUpperCase();
+      document.getElementById("letter-evaluator-name").textContent = evalName;
+      document.getElementById("letter-evaluator-contact").textContent = evalContact;
+
+      let modClause = moderatedSubjects.length > 0
+        ? `, and additionally served as an internal subject moderator for selected TVET Business Studies modules`
+        : "";
+
+      document.getElementById("letter-intro-para").innerHTML =
+        `This letter serves as an official performance record and professional reference for <strong>${candidate}</strong>, who held the position of Facilitator / Lecturer at <strong>Multitech Business School (Welkom Campus)</strong> during the 2026 academic year within the <em>${dept}</em> department${modClause}.`;
+
+      document.getElementById("letter-subjects-taught").textContent =
+        taughtSubjects.length > 0 ? taughtSubjects.join(" • ") : "2026 Assigned Modules";
+
+      const modWrapper = document.getElementById("letter-moderation-wrapper");
+      if (moderatedSubjects.length > 0) {
+        modWrapper.classList.remove("hidden");
+        document.getElementById("letter-subjects-moderated").textContent = moderatedSubjects.join(" • ");
+      } else {
+        modWrapper.classList.add("hidden");
+      }
+
+      // Sync Semester 1 & 2 Subject Marks & Distinctions Table
+      const recordedRows = [];
+      let totalDistinctions = 0;
+      document.querySelectorAll("#subject-marks-list li").forEach(row => {
+        const subjName = row.getAttribute("data-subject-name");
+        const s1 = row.querySelector(".sem1-input").value.trim();
+        const s2 = row.querySelector(".sem2-input").value.trim();
+        const dist = row.querySelector(".distinction-checkbox").checked;
+        if (dist) totalDistinctions++;
+        if (s1 || s2 || dist) {
+          recordedRows.push({ subjName, s1: s1 || "—", s2: s2 || "—", dist });
+        }
+      });
+
+      const marksWrapper = document.getElementById("letter-marks-wrapper");
+      const marksContainer = document.getElementById("letter-marks-table-container");
+      const distBadge = document.getElementById("letter-distinction-badge");
+
+      if (totalDistinctions > 0) {
+        distBadge.classList.remove("hidden");
+        distBadge.innerHTML = `<i class="fa-solid fa-award text-amber-600 mr-1"></i>${totalDistinctions} Distinction${totalDistinctions > 1 ? "s" : ""}`;
+      } else {
+        distBadge.classList.add("hidden");
+      }
+
+      if (recordedRows.length > 0) {
+        marksWrapper.classList.remove("hidden");
+        marksContainer.innerHTML = `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-300 text-mtbs-navy">
+                <th class="py-1.5 pr-2 font-bold">Subject / Module</th>
+                <th class="py-1.5 px-2 font-bold">Sem 1</th>
+                <th class="py-1.5 px-2 font-bold">Sem 2</th>
+                <th class="py-1.5 pl-2 font-bold">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              ${recordedRows.map(r => `
+                <tr>
+                  <td class="py-1.5 pr-2 font-medium text-slate-800">${r.subjName}</td>
+                  <td class="py-1.5 px-2 text-slate-700">${r.s1}</td>
+                  <td class="py-1.5 px-2 text-slate-700">${r.s2}</td>
+                  <td class="py-1.5 pl-2">${r.dist ? '<span class="inline-flex items-center gap-1 font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full"><i class="fa-solid fa-award text-amber-600"></i> Distinction</span>' : '<span class="text-slate-500">Completed</span>'}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      } else {
+        marksWrapper.classList.remove("hidden");
+        marksContainer.innerHTML = `<p class="text-slate-400 italic py-1">No Semester 1 or Semester 2 marks entered yet — enter percentages above to populate this table live.</p>`;
+      }
+
+      document.getElementById("letter-delivery-para").textContent = document.getElementById("text-delivery").value;
+      document.getElementById("letter-materials-para").textContent = document.getElementById("text-materials").value;
+      document.getElementById("letter-edtech-para").textContent = document.getElementById("text-edtech").value;
+      document.getElementById("letter-conduct-para").textContent = document.getElementById("text-conduct").value;
+
+      const showStamp = document.getElementById("toggle-stamp-box").checked;
+      document.getElementById("cottage-stamp-box").classList.toggle("hidden", !showStamp);
+    }
+
+    // Reminder Modal & Desktop Notification Simulation
+    function updateSimulatedDay() {
+      if (isCompleted) return;
+      const val = document.getElementById("sim-day-select").value;
+      const statusText = document.getElementById("window-status-text");
+      const badge = document.getElementById("modal-day-badge");
+
+      if (val === "sunday") {
+        statusText.textContent = "Sunday — Automated 09:00 AM Notifications Paused";
+        badge.textContent = "Sunday (Paused)";
+      } else {
+        const day = parseInt(val, 10);
+        const left = 7 - day;
+        if (day < 4) {
+          statusText.textContent = `Active (Day ${day} of 7 — ${left} Days Left • Quiet Period)`;
+        } else if (day < 7) {
+          statusText.textContent = `Active (Day ${day} of 7 — ${left} Days Left • 09:00 AM Alert Active)`;
+        } else {
+          statusText.textContent = "Final Day (Day 7 of 7 — Closes Tonight • 09:00 AM Alert Active)";
+        }
+        badge.textContent = `Day ${day} of 7`;
+      }
+    }
+
+    function openReminderModal() {
+      document.getElementById("reminder-modal").classList.remove("hidden");
+    }
+
+    function closeReminderModal() {
+      document.getElementById("reminder-modal").classList.add("hidden");
+    }
+
+    function triggerDesktopPushDemo() {
+      showToast("Simulated 09:00 AM Desktop Alert: 'MTBS 2026 Facilitator Reference Log pending completion.'", "info");
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("Multitech Business School (Welkom)", {
+          body: "09:00 AM Reminder: Please complete the 2026 Facilitator Reference Log (printing costs covered)."
+        });
+      } else if ("Notification" in window && Notification.permission !== "denied") {
+        Notification.requestPermission().then(perm => {
+          if (perm === "granted") {
+            new Notification("Multitech Business School (Welkom)", {
+              body: "09:00 AM Reminder: Please complete the 2026 Facilitator Reference Log."
+            });
+          }
+        });
+      }
+    }
+
+    function markEvaluationComplete() {
+      isCompleted = true;
+      document.getElementById("window-status-text").innerHTML =
+        "<span class='text-emerald-300 font-bold'>Completed &amp; Confirmed — Automated 09:00 AM Reminders Stopped</span>";
+      showToast("Reference letter confirmed! Automated 09:00 AM reminders are now stopped. Ready to print and stamp.", "success");
+    }
+
+    // Populate Full Artefacts Tab (All 9 Subject Artefacts with 1 bullet per line)
+    function renderFullArtefactsTab() {
+      const grid = document.getElementById("full-artefacts-grid");
+      grid.innerHTML = SUBJECT_ARTEFACTS.map((item, idx) => `
+        <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/70 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-blue-100 text-mtbs-navy px-2.5 py-0.5 rounded-full">Subject ${idx + 1} of ${SUBJECT_ARTEFACTS.length}</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${item.subject}</h3>
+            <p class="text-xs font-bold text-mtbs-blue">${item.title}</p>
+            <div class="text-xs text-slate-700 space-y-1.5 bg-white p-3.5 rounded-xl border border-slate-200 leading-relaxed">
+              <p><strong class="text-mtbs-navy">Purpose:</strong> ${item.purpose}</p>
+              <p><strong class="text-mtbs-navy">Intended Audience:</strong> ${item.audience}</p>
+            </div>
+            <div class="text-xs text-slate-700 bg-blue-50/60 p-3.5 rounded-xl border border-blue-100 leading-relaxed">
+              ${item.inlineHtml}
+            </div>
+          </div>
+          <div class="flex flex-col gap-2">
+            ${ARTEFACTS_PUBLISHED ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-amber-500 hover:bg-amber-400 text-mtbs-navy text-xs font-bold py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>Open Hosted Live URL
+            </a>` : `<span class="w-full text-center bg-slate-200 text-slate-600 text-xs font-semibold py-2.5 rounded-xl">${ARTEFACT_UNPUBLISHED_NOTE}</span>`}
+            <button onclick="switchMainTab('portal'); goToStep(3); currentArtefactIndex=${idx}; renderCurrentArtefact();" class="w-full bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs font-semibold py-2.5 rounded-xl transition">
+              Evaluate on Screen 3 &rarr;
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Initialize Page on Load
+    window.onload = function() {
+      initSubjectMarksRows();
+      renderCurrentArtefact();
+      refreshAccordionGlows();
+      regenerateNarrative("delivery");
+      regenerateNarrative("materials");
+      regenerateNarrative("edtech");
+      regenerateNarrative("conduct");
+      renderFullArtefactsTab();
+    };
+  </script>
+</body>
+</html>

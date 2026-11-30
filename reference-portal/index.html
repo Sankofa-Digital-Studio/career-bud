@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTBS Facilitator Reference Portal — A4 Even-Page Print Engine</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ==========================================================================
+       1. BASE & SCREEN UI TOKENS
+       ========================================================================== */
+    :root {
+      --a4-width: 210mm;
+      --a4-height: 297mm;
+      --print-margin-y: 18mm;
+      --print-margin-x: 20mm;
+      --ink-primary: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #6b7280;
+      --border-crisp: #1f2937;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f3f4f6;
+      color: var(--ink-primary);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Official Letterhead Typography (Serif for authoritative formal document) */
+    .letter-document {
+      font-family: 'Georgia', 'Times New Roman', Times, serif;
+      color: #000000;
+      line-height: 1.52;
+      font-size: 10.5pt;
+    }
+
+    /* Screen A4 Sheet Simulation */
+    @media screen {
+      .a4-preview-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding: 24px;
+        background: #cbd5e1;
+        min-height: calc(100vh - 64px);
+        overflow-y: auto;
+      }
+
+      .a4-sheet {
+        width: var(--a4-width);
+        min-height: var(--a4-height);
+        background: #ffffff;
+        padding: var(--print-margin-y) var(--print-margin-x);
+        box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.22), 0 4px 12px -2px rgba(15, 23, 42, 0.12);
+        position: relative;
+        box-sizing: border-box;
+        transition: all 0.2s ease;
+      }
+
+      /* Visual Page Break Guides on Screen */
+      .page-guide-overlay {
+        position: absolute;
+        left: 0;
+        right: 0;
+        border-top: 2px dashed #ef4444;
+        pointer-events: none;
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 8px;
+        z-index: 10;
+      }
+
+      .page-guide-badge {
+        background: #ef4444;
+        color: #ffffff;
+        font-family: sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 0 0 4px 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+    }
+
+    /* ==========================================================================
+       2. STRICT @MEDIA PRINT A4 & EVEN-PAGE ENFORCEMENT ENGINE
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 18mm 20mm 20mm 20mm;
+      }
+
+      html, body {
+        width: 210mm;
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      /* Hide all interactive builder chrome */
+      .no-print,
+      .page-guide-overlay {
+        display: none !important;
+      }
+
+      .a4-preview-wrapper {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+      }
+
+      .a4-sheet {
+        width: 100% !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      /* Pagination Hygiene: Prevent awkward splits inside key blocks */
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h1, h2, h3, .section-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      tr, .subject-row, .evaluation-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      /* Keep Signatory + College/School Stamp strictly unified */
+      .signatory-stamp-lockup {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-top: 14mm;
+      }
+
+      /* Dynamic Even-Page Filler Sheet: Only rendered when total content pages is ODD */
+      .even-page-filler {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: space-between;
+        break-before: page;
+        page-break-before: always;
+        height: 255mm; /* Fills printable A4 height cleanly without spilling to an extra odd page */
+        box-sizing: border-box;
+        border: 1pt solid #9ca3af;
+        padding: 16mm;
+      }
+    }
+
+    /* Hidden on screen unless toggled for inspection */
+    .even-page-filler {
+      display: none;
+    }
+
+    .even-page-filler.preview-visible {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: var(--a4-width);
+      height: var(--a4-height);
+      background: #ffffff;
+      padding: var(--print-margin-y) var(--print-margin-x);
+      box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.22);
+      box-sizing: border-box;
+    }
+
+    /* Official Monochrome Stamp Box */
+    .official-stamp-box {
+      width: 68mm;
+      height: 34mm;
+      border: 1.5pt solid #111827;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4mm;
+      position: relative;
+    }
+
+    .official-stamp-box::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border: 0.5pt solid #4b5563;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================================
+       TOP APPLICATION BAR (NO-PRINT)
+       ======================================================================== -->
+  <header class="no-print bg-slate-900 text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 sticky top-0 z-30">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-sm tracking-tight">
+        MTBS
+      </div>
+      <div>
+        <h1 class="text-base font-semibold leading-tight">Multitech Business School — Facilitator Reference Portal</h1>
+        <p class="text-xs text-slate-400">A4 Print Engine &bull; Strict Even-Page Pagination Lock</p>
+      </div>
+    </div>
+
+    <!-- Live Page Parity Status & Print Controls -->
+    <div class="flex flex-wrap items-center gap-3">
+      <div id="pageParityBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-md bg-slate-800 border border-slate-700 text-xs">
+        <span class="w-2 h-2 rounded-full bg-emerald-400" id="parityDot"></span>
+        <span>Content Pages: <strong id="rawPageCount" class="text-white">1 Page</strong></span>
+        <span class="text-slate-500">|</span>
+        <span>Print Output: <strong id="finalPageCount" class="text-emerald-400">2 Pages (Even Locked)</strong></span>
+        <span class="text-slate-500">|</span>
+        <a href="/reference-portal/welkom-2026" class="text-amber-400 hover:text-amber-300 underline">Welkom 2026 Edition &rarr;</a>
+      </div>
+
+      <label class="flex items-center gap-2 text-xs text-slate-300 bg-slate-800 px-3 py-1.5 rounded-md border border-slate-700 cursor-pointer select-none">
+        <input type="checkbox" id="toggleFillerPreview" class="rounded accent-amber-500" />
+        <span>Show Even-Page Sheet in Preview</span>
+      </label>
+
+      <button
+        type="button"
+        id="btnPrintDocument"
+        class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs px-4 py-2 rounded-md shadow transition flex items-center gap-2 cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2m-2 0H8v4h8v-4z" />
+        </svg>
+        Print / Export Even-Page PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE: LEFT CONFIGURATOR (NO-PRINT) + RIGHT A4 PRINT PREVIEW
+       ======================================================================== -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- LEFT SIDEBAR: CONFIGURATION CONTROLS -->
+    <aside class="no-print w-full lg:w-[420px] xl:w-[450px] bg-white border-r border-slate-200 p-5 overflow-y-auto space-y-6 shrink-0">
+
+      <!-- Section 1: Facilitator & Institutional Metadata -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">1. Facilitator &amp; Reference Metadata</h2>
+          <span class="text-[11px] text-slate-400">DHET / QCTO</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Facilitator Full Name</label>
+            <input type="text" id="facilitatorName" value="Mr. Ntula Otto Thoso" class="w-full text-xs border border-slate-300 rounded px-2.5 py-1.5 focus:outline-none focus:border-slate-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Reference Number</label>
+            <input type="text" id="refNumber" value="" placeholder="To be completed by school" class="w-full text-xs border border-slate-300 rounded px-2.5 py-1.5 focus:outline-none focus:border-slate-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Tenure Period</label>
+            <input type="text" id="tenurePeriod" value="January 2022 – November 2026" class="w-full text-xs border border-slate-300 rounded px-2.5 py-1.5 focus:outline-none focus:border-slate-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Issue Date</label>
+            <input type="text" id="issueDate" value="" class="w-full text-xs border border-slate-300 rounded px-2.5 py-1.5 focus:outline-none focus:border-slate-800" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: TVET Subject & Moderation Checklist -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">2. TVET NATED Subject Checklist</h2>
+          <button type="button" id="btnSelectAllSubjects" class="text-[11px] font-medium text-amber-700 hover:underline cursor-pointer">Toggle All</button>
+        </div>
+        <p class="text-[11px] text-slate-500">Adding or removing subjects dynamically recalculates page flow and enforces an even page count.</p>
+
+        <div id="subjectChecklistContainer" class="space-y-1.5 max-h-60 overflow-y-auto pr-1">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- Section 3: Evaluation Selectors -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">3. Performance &amp; Compliance Ratings</h2>
+        </div>
+
+        <div class="space-y-2.5" id="evaluationSelectorsContainer">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- Section 4: Section Preview Toggles & Signatory -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">4. Document Sections &amp; Signatory</h2>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="includeGovernanceBlock" checked class="rounded accent-slate-900" />
+            <span>Include ICASS / PoA / PoE Moderation Compliance Block</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="includeMetricsTable" checked class="rounded accent-slate-900" />
+            <span>Include Throughput &amp; Pass-Rate Summary Table</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="includeDetailedNarrative" checked class="rounded accent-slate-900" />
+            <span>Include Extended Pedagogical &amp; Digital Readiness Narrative</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Signatory Name</label>
+            <input type="text" id="signatoryName" value="" placeholder="e.g. Dr A. B. Surname (completed by MTBS)" class="w-full text-xs border border-slate-300 rounded px-2.5 py-1.5" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Signatory Title</label>
+            <input type="text" id="signatoryTitle" value="" placeholder="e.g. Academic Head & Campus Manager" class="w-full text-xs border border-slate-300 rounded px-2.5 py-1.5" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Even-Page Architecture Note -->
+      <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-[11px] text-slate-600 space-y-1">
+        <p class="font-semibold text-slate-800">Even-Page Duplex Print Guarantee:</p>
+        <p>
+          Instead of compressing typography to fit 1 page, the print engine measures rendered A4 height prior to print. If the document resolves to an <strong>odd</strong> number of pages (1, 3, 5…), an official <em>Institutional Verification &amp; Archival Control</em> sheet is appended so duplex printing always finishes on an even sheet.
+        </p>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE: A4 PRINT PREVIEW CANVAS -->
+    <main class="flex-1 a4-preview-wrapper" id="previewWrapper">
+
+      <!-- PRIMARY A4 FLOW CONTAINER -->
+      <article id="a4DocumentSheet" class="a4-sheet letter-document">
+
+        <!-- Dynamic Screen-Only Page Break Guides -->
+        <div id="pageGuidesContainer" class="no-print"></div>
+
+        <!-- INSTITUTIONAL LETTERHEAD -->
+        <header class="border-b-2 border-black pb-3 mb-5 flex justify-between items-start avoid-break">
+          <div>
+            <div class="text-lg font-bold tracking-wide uppercase">Multitech Business School (MTBS)</div>
+            <div class="text-xs text-gray-800 mt-0.5">Private TVET &amp; Business Studies Institution &bull; DHET Examination Centre</div>
+            <div class="text-[11px] text-gray-700">Academic Affairs &amp; Quality Assurance Directorate</div>
+          </div>
+          <div class="text-right text-[11px] leading-snug">
+            <div><strong>Ref:</strong> <span id="outRefNumber" class="inline-block min-w-[34mm] border-b border-dotted border-gray-800 text-left">&nbsp;</span></div>
+            <div><strong>Date:</strong> <span id="outIssueDate"></span></div>
+            <div><strong>Status:</strong> Official Academic Reference</div>
+          </div>
+        </header>
+
+        <!-- DOCUMENT TITLE -->
+        <div class="text-center my-4 avoid-break">
+          <h2 class="text-sm font-bold uppercase tracking-widest underline underline-offset-4">
+            Official Facilitator Service, Moderation &amp; Academic Reference
+          </h2>
+        </div>
+
+        <!-- SALUTATION & OPENING STATEMENT -->
+        <section class="mb-4 text-justify">
+          <p class="mb-2.5"><strong>TO WHOM IT MAY CONCERN</strong></p>
+          <p>
+            This serves to formally confirm that <strong id="outFacilitatorName">Mr. Ntula Otto Thoso</strong> served as a Senior TVET NATED Lecturer, Internal Assessor, and Subject Moderator at <strong>Multitech Business School (MTBS)</strong> for the period <strong id="outTenurePeriod">January 2022 – November 2026</strong>. Throughout this tenure, the facilitator demonstrated exemplary command of National Certificate (N4–N6) syllabi, practical laboratory instruction, and national examination readiness protocols.
+          </p>
+        </section>
+
+        <!-- SECTION A: TVET SUBJECT & MODERATION SCHEDULE -->
+        <section class="mb-4">
+          <h3 class="section-heading text-xs font-bold uppercase tracking-wider border-b border-gray-800 pb-1 mb-2">
+            1. Facilitated &amp; Moderated TVET NATED Subjects
+          </h3>
+          <table class="w-full border-collapse border border-gray-800 text-[9.5pt]">
+            <thead>
+              <tr class="bg-gray-100">
+                <th class="border border-gray-800 px-2 py-1 text-left font-bold">Code</th>
+                <th class="border border-gray-800 px-2 py-1 text-left font-bold">Subject &amp; NATED Level</th>
+                <th class="border border-gray-800 px-2 py-1 text-left font-bold">Academic Role</th>
+                <th class="border border-gray-800 px-2 py-1 text-center font-bold">Avg. Pass Rate</th>
+              </tr>
+            </thead>
+            <tbody id="outSubjectsTableBody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- SECTION B: PERFORMANCE EVALUATION MATRIX -->
+        <section class="mb-4" id="sectionEvaluationMatrix">
+          <h3 class="section-heading text-xs font-bold uppercase tracking-wider border-b border-gray-800 pb-1 mb-2">
+            2. Institutional Performance &amp; Competency Evaluation
+          </h3>
+          <div id="outEvaluationGrid" class="grid grid-cols-2 gap-2.5 text-[9.5pt]">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- SECTION C: GOVERNANCE & ICASS / POA / POE COMPLIANCE -->
+        <section class="mb-4 avoid-break" id="sectionGovernance">
+          <h3 class="section-heading text-xs font-bold uppercase tracking-wider border-b border-gray-800 pb-1 mb-2">
+            3. Curriculum Governance, ICASS &amp; Assessment Integrity
+          </h3>
+          <p class="text-justify">
+            Multitech Business School recommends <strong class="outFacilitatorInline">Mr. Ntula Otto Thoso</strong> without reservation for senior lecturing, academic moderation, or curriculum leadership appointments within any TVET college, private higher education institution, or corporate training academy.
+          </p>
+        </section>
+
+        <!-- SECTION D: THROUGHPUT METRICS SUMMARY -->
+        <section class="mb-4 avoid-break" id="sectionMetrics">
+          <h3 class="section-heading text-xs font-bold uppercase tracking-wider border-b border-gray-800 pb-1 mb-2">
+            4. Cohort Throughput &amp; Examination Outcomes Summary
+          </h3>
+          <table class="w-full border-collapse border border-gray-800 text-[9.5pt]">
+            <thead>
+              <tr class="bg-gray-100">
+                <th class="border border-gray-800 px-2 py-1 text-left">Assessment Cycle</th>
+                <th class="border border-gray-800 px-2 py-1 text-center">ICASS Moderation</th>
+                <th class="border border-gray-800 px-2 py-1 text-center">National Exam Pass %</th>
+                <th class="border border-gray-800 px-2 py-1 text-center">Distinctions Achieved</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="border border-gray-800 px-2 py-1">Trimester / Semester Cohorts (N4–N6)</td>
+                <td class="border border-gray-800 px-2 py-1 text-center">100% Compliant</td>
+                <td class="border border-gray-800 px-2 py-1 text-center" id="outOverallPassRate">88.4%</td>
+                <td class="border border-gray-800 px-2 py-1 text-center">Consistent Top-Decile</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- SECTION E: EXTENDED NARRATIVE (OPTIONAL TOGGLE TO TEST MULTI-PAGE FLOW) -->
+        <section class="mb-4" id="sectionExtendedNarrative">
+          <h3 class="section-heading text-xs font-bold uppercase tracking-wider border-b border-gray-800 pb-1 mb-2">
+            5. Pedagogical Leadership &amp; Digital Readiness
+          </h3>
+          <p class="text-justify mb-2">
+            Beyond classroom delivery, the facilitator spearheaded structured remedial workshops for at-risk candidates, mentored junior lecturing staff on rubric calibration, and modernized practical laboratory workflows across office administration and financial computing modules. Students repeatedly commended the clarity of structured revision packs and exam-technique coaching.
+          </p>
+          <p class="text-justify">
+            Multitech Business School recommends <strong class="outFacilitatorInline">Mr. Ntula Otto Thoso</strong> without reservation for senior lecturing, academic moderation, or curriculum leadership appointments within any TVET college, private higher education institution, or corporate training academy.
+          </p>
+        </section>
+
+        <!-- SIGNATORY & OFFICIAL COLLEGE/SCHOOL STAMP LOCKUP -->
+        <footer class="signatory-stamp-lockup pt-4 border-t border-gray-400 flex justify-between items-end">
+          <div class="space-y-6">
+            <div class="text-[9.5pt]">Yours faithfully,</div>
+            <div>
+              <div class="w-56 border-b border-black mb-1"></div>
+              <div class="font-bold text-[10pt]" id="outSignatoryName">[Authorised Signatory]</div>
+              <div class="text-[9pt] text-gray-800" id="outSignatoryTitle">[Designation]</div>
+              <div class="text-[9pt] text-gray-700">Multitech Business School (MTBS)</div>
+            </div>
+          </div>
+
+          <!-- Monochrome Official College / School Stamp Box -->
+          <div class="official-stamp-box">
+            <span class="text-[8pt] font-bold uppercase tracking-widest text-gray-900">Official College Stamp</span>
+            <span class="text-[7.5pt] text-gray-600 mt-1">Multitech Business School</span>
+            <span class="text-[7pt] text-gray-500 mt-0.5">Academic &amp; Examinations Office</span>
+          </div>
+        </footer>
+      </article>
+
+      <!-- ======================================================================
+           DYNAMIC EVEN-PAGE ENFORCEMENT SHEET (APPENDED ONLY WHEN CONTENT IS ODD)
+           ====================================================================== -->
+      <section id="evenPageFillerSheet" class="even-page-filler letter-document" aria-label="Institutional Verification Addendum">
+        <div>
+          <div class="border-b-2 border-black pb-3 mb-6 flex justify-between items-center">
+            <div>
+              <div class="text-sm font-bold uppercase tracking-wider">Multitech Business School (MTBS)</div>
+              <div class="text-[10pt] text-gray-700">Document Verification &amp; Archival Control Sheet</div>
+            </div>
+            <div class="text-right text-[9.5pt]">
+              <div><strong>Ref:</strong> <span class="filler-ref inline-block min-w-[32mm] border-b border-dotted border-gray-800 text-left">&nbsp;</span></div>
+              <div><strong>Page Parity:</strong> Even-Page Duplex Control</div>
+            </div>
+          </div>
+
+          <h3 class="text-xs font-bold uppercase tracking-widest mb-3">
+            Institutional Verification &amp; Authentication Protocol
+          </h3>
+          <p class="text-justify text-[10pt] mb-4">
+            This sheet forms an integral part of the official reference issued to <strong class="filler-facilitator">Mr. Ntula Otto Thoso</strong>. In accordance with Multitech Business School’s document control policy, multi-page academic references are formatted strictly on an even number of A4 pages to prevent detached single-leaf alterations during duplex printing and physical archival binding.
+          </p>
+
+          <div class="border border-gray-800 p-4 mb-6 text-[9.5pt] space-y-2 bg-gray-50">
+            <div class="font-bold uppercase text-xs border-b border-gray-400 pb-1">Verification Checklist for Receiving Institutions</div>
+            <div class="flex justify-between">
+              <span>1. Original Institutional Letterhead &amp; Reference Number Present:</span>
+              <span class="font-mono">[ VERIFIED ]</span>
+            </div>
+            <div class="flex justify-between">
+              <span>2. Authorised Academic Signatory &amp; Date Endorsed:</span>
+              <span class="font-mono">[ VERIFIED ]</span>
+            </div>
+            <div class="flex justify-between">
+              <span>3. Official College / School Stamp Affixed on Signatory Page:</span>
+              <span class="font-mono">[ REQUIRED ]</span>
+            </div>
+            <div class="flex justify-between">
+              <span>4. NATED Subject &amp; Moderation Schedule Reconciled:</span>
+              <span class="font-mono">[ VERIFIED ]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-400 pt-4 flex justify-between items-end text-[9pt] text-gray-700">
+          <div>
+            <div><strong>Document Control:</strong> MTBS-QA-REF-A4-EVEN</div>
+            <div>For telephonic or written verification, quote Reference <strong class="filler-ref">____________________</strong>.</div>
+          </div>
+          <div class="text-right font-bold uppercase tracking-wider text-black">
+            End of Official Reference
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       CLIENT-SIDE LOGIC: STATE, RENDERING & EVEN-PAGE PAGINATION CALCULATOR
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Set dynamic today's date (e.g., 27 November 2026)
+      function getFormattedToday() {
+        return new Date().toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+
+      document.getElementById('issueDate').value = getFormattedToday();
+
+      // 1. TVET NATED SUBJECT DATASET
+      const tvetSubjects = [
+        { id: 'cp_n5', code: '06030185', name: 'Computer Practice N5', role: 'Lead Lecturer & Assessor', passRate: '91%', checked: true, isEditing: false },
+        { id: 'cp_n6', code: '06030196', name: 'Computer Practice N6', role: 'Lead Lecturer & Moderator', passRate: '89%', checked: true, isEditing: false },
+        { id: 'ebm_n5', code: '04090315', name: 'Entrepreneurship & Business Management N5', role: 'Assisted with Calculations & Financial Modules', passRate: '86%', checked: true, isEditing: false },
+        { id: 'ebm_n6', code: '04090326', name: 'Entrepreneurship & Business Management N6', role: 'Lecturer & Assessor', passRate: '88%', checked: true, isEditing: false },
+        { id: 'fa_n4', code: '04010164', name: 'Financial Accounting N4', role: 'Lecturer & ICASS Compiler', passRate: '84%', checked: true, isEditing: false },
+        { id: 'op_n4', code: '06020104', name: 'Office Practice N4', role: 'Lecturer & Practical Assessor', passRate: '92%', checked: true, isEditing: false },
+        { id: 'ip_n5', code: '06020265', name: 'Information Processing N5', role: 'Practical Lab Facilitator', passRate: '87%', checked: false, isEditing: false },
+        { id: 'ma_n5', code: '04020035', name: 'Management Communication N4', role: 'Moderator', passRate: '90%', checked: false, isEditing: false }
+      ];
+
+      // 2. PERFORMANCE & COMPLIANCE EVALUATION DATASET
+      const evaluationMetrics = [
+        {
+          id: 'eval_pedagogy',
+          label: 'Syllabus Delivery & Practical Lab Instruction',
+          value: 'Exemplary (5/5)',
+          options: ['Exemplary (5/5)', 'Exceeds Expectations (4/5)', 'Meets Institutional Standards (3/5)']
+        },
+        {
+          id: 'eval_icass',
+          label: 'ICASS, PoA & PoE Moderation Compliance',
+          value: '100% Audit-Ready',
+          options: ['100% Audit-Ready', 'Fully Compliant (DHET Verified)', 'Compliant with Minor Revisions']
+        },
+        {
+          id: 'eval_attendance',
+          label: 'Punctuality, Professionalism & Student Support',
+          value: 'Distinguished Conduct',
+          options: ['Distinguished Conduct', 'Highly Reliable & Dedicated', 'Satisfactory Professional Conduct']
+        },
+        {
+          id: 'eval_exam',
+          label: 'National Examination Readiness & Throughput',
+          value: 'Top-Decile Cohort Outcomes',
+          options: ['Top-Decile Cohort Outcomes', 'Above National TVET Average', 'Consistent Pass Performance']
+        }
+      ];
+
+      // 3. DOM REFERENCES
+      const subjectChecklistContainer = document.getElementById('subjectChecklistContainer');
+      const evaluationSelectorsContainer = document.getElementById('evaluationSelectorsContainer');
+      const outSubjectsTableBody = document.getElementById('outSubjectsTableBody');
+      const outEvaluationGrid = document.getElementById('outEvaluationGrid');
+      const a4DocumentSheet = document.getElementById('a4DocumentSheet');
+      const evenPageFillerSheet = document.getElementById('evenPageFillerSheet');
+      const pageGuidesContainer = document.getElementById('pageGuidesContainer');
+      const toggleFillerPreview = document.getElementById('toggleFillerPreview');
+
+      // Render Subject Checkboxes with Inline Row Editor
+      function renderSubjectControls() {
+        subjectChecklistContainer.innerHTML = '';
+        tvetSubjects.forEach((subj, idx) => {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'rounded border border-slate-200 bg-white overflow-hidden transition';
+
+          if (!subj.isEditing) {
+            wrapper.innerHTML = `
+              <div class="flex items-center justify-between gap-2 p-2 hover:bg-slate-50 text-xs">
+                <label class="flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+                  <input type="checkbox" data-idx="${idx}" ${subj.checked ? 'checked' : ''} class="subj-checkbox rounded accent-slate-900 shrink-0" />
+                  <div class="min-w-0">
+                    <div class="font-medium text-slate-800 truncate">${subj.name}</div>
+                    <div class="text-[10px] text-slate-500 truncate">${subj.code} &bull; ${subj.role}</div>
+                  </div>
+                </label>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    data-edit-idx="${idx}"
+                    title="Edit subject code, role, or pass rate"
+                    class="subj-edit-btn p-1 text-slate-400 hover:text-amber-700 hover:bg-amber-50 rounded transition cursor-pointer"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487a2.1 2.1 0 112.97 2.97L7.5 19.79l-4 1 1-4 12.362-12.303z" />
+                    </svg>
+                  </button>
+                  <span class="text-[11px] font-semibold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">${subj.passRate}</span>
+                </div>
+              </div>
+            `;
+          } else {
+            wrapper.innerHTML = `
+              <div class="p-2.5 bg-amber-50/60 border-l-2 border-amber-500 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Editing Module Details</span>
+                  <button type="button" data-save-idx="${idx}" class="subj-save-btn text-[11px] font-semibold bg-slate-900 text-white px-2.5 py-0.5 rounded hover:bg-slate-700 cursor-pointer">
+                    Done
+                  </button>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="col-span-2">
+                    <label class="block text-[10px] text-slate-600 mb-0.5">Subject Name</label>
+                    <input type="text" data-field="name" data-idx="${idx}" value="${subj.name.replace(/"/g, '&quot;')}" class="subj-inline-input w-full text-[11px] border border-slate-300 rounded px-2 py-1 bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-slate-600 mb-0.5">Code</label>
+                    <input type="text" data-field="code" data-idx="${idx}" value="${subj.code.replace(/"/g, '&quot;')}" class="subj-inline-input w-full text-[11px] border border-slate-300 rounded px-2 py-1 bg-white font-mono" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="col-span-2">
+                    <label class="block text-[10px] text-slate-600 mb-0.5">Academic Role / Scope</label>
+                    <input type="text" data-field="role" data-idx="${idx}" value="${subj.role.replace(/"/g, '&quot;')}" class="subj-inline-input w-full text-[11px] border border-slate-300 rounded px-2 py-1 bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-slate-600 mb-0.5">Pass %</label>
+                    <input type="text" data-field="passRate" data-idx="${idx}" value="${subj.passRate.replace(/"/g, '&quot;')}" class="subj-inline-input w-full text-[11px] border border-slate-300 rounded px-2 py-1 bg-white text-center" />
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          subjectChecklistContainer.appendChild(wrapper);
+        });
+
+        document.querySelectorAll('.subj-checkbox').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const index = parseInt(e.target.dataset.idx, 10);
+            tvetSubjects[index].checked = e.target.checked;
+            updateDocument();
+          });
+        });
+
+        document.querySelectorAll('.subj-edit-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const index = parseInt(e.currentTarget.dataset.editIdx, 10);
+            tvetSubjects[index].isEditing = true;
+            renderSubjectControls();
+          });
+        });
+
+        document.querySelectorAll('.subj-save-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const index = parseInt(e.currentTarget.dataset.saveIdx, 10);
+            tvetSubjects[index].isEditing = false;
+            renderSubjectControls();
+            updateDocument();
+          });
+        });
+
+        document.querySelectorAll('.subj-inline-input').forEach(inp => {
+          inp.addEventListener('input', (e) => {
+            const index = parseInt(e.target.dataset.idx, 10);
+            const field = e.target.dataset.field;
+            tvetSubjects[index][field] = e.target.value;
+            updateDocument();
+          });
+        });
+      }
+
+      // Render Evaluation Selectors
+      function renderEvaluationControls() {
+        evaluationSelectorsContainer.innerHTML = '';
+        evaluationMetrics.forEach((metric, idx) => {
+          const div = document.createElement('div');
+          div.innerHTML = `
+            <label class="block text-xs font-medium text-slate-600 mb-1">${metric.label}</label>
+            <select data-eval-idx="${idx}" class="eval-select w-full text-xs border border-slate-300 rounded px-2.5 py-1.5 bg-white focus:outline-none focus:border-slate-800">
+              ${metric.options.map(opt => `<option value="${opt}" ${opt === metric.value ? 'selected' : ''}>${opt}</option>`).join('')}
+            </select>
+          `;
+          evaluationSelectorsContainer.appendChild(div);
+        });
+
+        document.querySelectorAll('.eval-select').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            const index = parseInt(e.target.dataset.evalIdx, 10);
+            evaluationMetrics[index].value = e.target.value;
+            updateDocument();
+          });
+        });
+      }
+
+      // Update Rendered A4 Content & Recalculate Page Parity
+      function updateDocument() {
+        const facilitator = document.getElementById('facilitatorName').value.trim() || 'Mr. Ntula Otto Thoso';
+        const refNum = document.getElementById('refNumber').value.trim();
+        const tenure = document.getElementById('tenurePeriod').value.trim();
+        const issueDate = document.getElementById('issueDate').value.trim() || getFormattedToday();
+        const sigName = document.getElementById('signatoryName').value.trim();
+        const sigTitle = document.getElementById('signatoryTitle').value.trim();
+
+        document.getElementById('outFacilitatorName').textContent = facilitator;
+        document.querySelectorAll('.outFacilitatorInline').forEach(el => el.textContent = facilitator);
+        document.querySelectorAll('.filler-facilitator').forEach(el => el.textContent = facilitator);
+
+        const outRefEl = document.getElementById('outRefNumber');
+        if (refNum) {
+          outRefEl.textContent = refNum;
+          outRefEl.classList.remove('border-b', 'border-dotted', 'border-gray-800', 'min-w-[34mm]');
+        } else {
+          outRefEl.innerHTML = '&nbsp;';
+          outRefEl.classList.add('border-b', 'border-dotted', 'border-gray-800', 'min-w-[34mm]');
+        }
+
+        document.querySelectorAll('.filler-ref').forEach(el => {
+          el.textContent = refNum || '____________________';
+        });
+
+        document.getElementById('outTenurePeriod').textContent = tenure;
+        document.getElementById('outIssueDate').textContent = issueDate;
+        document.getElementById('outSignatoryName').textContent = sigName || '[Authorised Signatory]';
+        document.getElementById('outSignatoryTitle').textContent = sigTitle || '[Designation]';
+
+        // Subjects Table sync
+        const activeSubjects = tvetSubjects.filter(s => s.checked);
+        outSubjectsTableBody.innerHTML = '';
+
+        if (activeSubjects.length === 0) {
+          outSubjectsTableBody.innerHTML = `
+            <tr>
+              <td colspan="4" class="border border-gray-800 px-2 py-2 text-center italic text-gray-600">
+                No TVET subjects selected. Select at least one module in the left panel.
+              </td>
+            </tr>
+          `;
+        } else {
+          let totalPass = 0;
+          let validCount = 0;
+          activeSubjects.forEach(s => {
+            const parsedRate = parseFloat(s.passRate);
+            if (!isNaN(parsedRate)) {
+              totalPass += parsedRate;
+              validCount++;
+            }
+            const tr = document.createElement('tr');
+            tr.className = 'subject-row';
+            tr.innerHTML = `
+              <td class="border border-gray-800 px-2 py-1 font-mono text-[8.5pt]">${s.code}</td>
+              <td class="border border-gray-800 px-2 py-1 font-semibold">${s.name}</td>
+              <td class="border border-gray-800 px-2 py-1">${s.role}</td>
+              <td class="border border-gray-800 px-2 py-1 text-center font-semibold">${s.passRate}</td>
+            `;
+            outSubjectsTableBody.appendChild(tr);
+          });
+          const avg = validCount > 0 ? (totalPass / validCount).toFixed(1) + '%' : 'N/A';
+          document.getElementById('outOverallPassRate').textContent = avg;
+        }
+
+        // Evaluation Grid sync
+        outEvaluationGrid.innerHTML = '';
+        evaluationMetrics.forEach(m => {
+          const card = document.createElement('div');
+          card.className = 'evaluation-card border border-gray-800 px-2.5 py-1.5';
+          card.innerHTML = `
+            <div class="text-[8pt] uppercase tracking-wide text-gray-600">${m.label}</div>
+            <div class="font-bold text-[9.5pt] text-black mt-0.5">${m.value}</div>
+          `;
+          outEvaluationGrid.appendChild(card);
+        });
+
+        // Section visibility toggles
+        document.getElementById('sectionGovernance').style.display =
+          document.getElementById('includeGovernanceBlock').checked ? 'block' : 'none';
+        document.getElementById('sectionMetrics').style.display =
+          document.getElementById('includeMetricsTable').checked ? 'block' : 'none';
+        document.getElementById('sectionExtendedNarrative').style.display =
+          document.getElementById('includeDetailedNarrative').checked ? 'block' : 'none';
+
+        // Recalculate A4 pagination & enforce even-page count
+        enforceEvenPageParity();
+      }
+
+      // 4. CORE EVEN-PAGE A4 PAGINATION ENGINE
+      function enforceEvenPageParity() {
+        // Measure exact pixel height of 1 printable A4 page (297mm)
+        const ruler = document.createElement('div');
+        ruler.style.height = '297mm';
+        ruler.style.position = 'absolute';
+        ruler.style.visibility = 'hidden';
+        document.body.appendChild(ruler);
+        const a4HeightPx = ruler.getBoundingClientRect().height || 1122.5;
+        document.body.removeChild(ruler);
+
+        const contentHeightPx = a4DocumentSheet.scrollHeight;
+        // Tolerance of 6px prevents sub-pixel rounding from triggering phantom pages
+        const rawPages = Math.max(1, Math.ceil((contentHeightPx - 6) / a4HeightPx));
+        const isOdd = rawPages % 2 !== 0;
+        const finalPages = isOdd ? rawPages + 1 : rawPages;
+
+        // Update Top Telemetry Bar
+        document.getElementById('rawPageCount').textContent = `${rawPages} ${rawPages === 1 ? 'Page' : 'Pages'}`;
+        document.getElementById('finalPageCount').textContent = `${finalPages} Pages (Even Locked)`;
+
+        const parityDot = document.getElementById('parityDot');
+        if (isOdd) {
+          parityDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          evenPageFillerSheet.setAttribute('data-parity-required', 'true');
+        } else {
+          parityDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          evenPageFillerSheet.setAttribute('data-parity-required', 'false');
+        }
+
+        // Toggle visibility of the Even-Page Verification Sheet
+        if (isOdd && toggleFillerPreview.checked) {
+          evenPageFillerSheet.classList.add('preview-visible');
+        } else {
+          evenPageFillerSheet.classList.remove('preview-visible');
+        }
+
+        // Disable filler sheet during print if natural content is ALREADY even
+        if (!isOdd) {
+          evenPageFillerSheet.style.setProperty('display', 'none', 'important');
+        } else {
+          evenPageFillerSheet.style.removeProperty('display');
+        }
+
+        // Render visual red page-break guides on screen
+        pageGuidesContainer.innerHTML = '';
+        for (let p = 1; p < rawPages; p++) {
+          const guide = document.createElement('div');
+          guide.className = 'page-guide-overlay';
+          guide.style.top = `${p * a4HeightPx}px`;
+          guide.innerHTML = `<span class="page-guide-badge">A4 Page ${p} Break &darr; Page ${p + 1}</span>`;
+          pageGuidesContainer.appendChild(guide);
+        }
+      }
+
+      // 5. EVENT BINDINGS
+      ['facilitatorName', 'refNumber', 'tenurePeriod', 'issueDate', 'signatoryName', 'signatoryTitle'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateDocument);
+      });
+
+      ['includeGovernanceBlock', 'includeMetricsTable', 'includeDetailedNarrative'].forEach(id => {
+        document.getElementById(id).addEventListener('change', updateDocument);
+      });
+
+      toggleFillerPreview.addEventListener('change', enforceEvenPageParity);
+
+      document.getElementById('btnSelectAllSubjects').addEventListener('click', () => {
+        const allChecked = tvetSubjects.every(s => s.checked);
+        tvetSubjects.forEach(s => { s.checked = !allChecked; });
+        renderSubjectControls();
+        updateDocument();
+      });
+
+      document.getElementById('btnPrintDocument').addEventListener('click', () => {
+        enforceEvenPageParity();
+        window.print();
+      });
+
+      window.addEventListener('beforeprint', enforceEvenPageParity);
+      window.addEventListener('resize', enforceEvenPageParity);
+
+      // Initialize Portal
+      renderSubjectControls();
+      renderEvaluationControls();
+      updateDocument();
+    })();
+  </script>
+</body>
+</html>
