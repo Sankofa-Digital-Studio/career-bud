@@ -601,6 +601,7 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
   <option value='all'>Export: All 3 Pages</option>
 </select>
 <button class='primary' id='printBtn' data-tooltip="Generate a clean PDF of selected pages">Print / Save as PDF</button>
+<button id='exportGoogleDocBtn' type='button' data-tooltip="Export an editable Google Doc directly to your own Google Drive (zero server storage, POPIA-safe)">Export to Google Docs</button>
 </div></div>
 <div class='preview-body'>
 <article class='paper' id='cvPaper'><p class='kicker' id='cvKicker'></p><h1 class='name' id='cvName'></h1><p class='tag' id='cvHeadline'></p><p class='tag' id='cvContact'></p><div class='rule'></div>
@@ -3323,9 +3324,12 @@ els.fetchInfoBtn.addEventListener("click", async () => {
 });
 
 els.syncSheetsBtn.addEventListener("click", async () => {
-  const url = (els.sheetsCsvUrlInput.value || "").trim();
+  const rawUrl = (els.sheetsCsvUrlInput.value || "").trim();
+  const url = (window.SankofaGoogleBridge && window.SankofaGoogleBridge.normalizeGoogleSheetsCsvUrl)
+    ? window.SankofaGoogleBridge.normalizeGoogleSheetsCsvUrl(rawUrl)
+    : rawUrl;
   if (!url) {
-    setStatus("Enter a published Google Sheets CSV URL first", false);
+    setStatus("Enter a Google Sheet URL, Sheet ID, or published CSV URL first", false);
     return;
   }
   els.syncSheetsBtn.textContent = "Syncing...";
@@ -3699,5 +3703,6 @@ renderCrmBar();
 render(draftState);
 setStatus(localStorage.getItem(CRM_STORAGE_KEY) ? "Loaded saved CRM application from this device" : "Loaded CareerBud starter data", true);
 </script>
+<script src="/google-workspace-bridge.js" defer></script>
 </body>
 </html>
