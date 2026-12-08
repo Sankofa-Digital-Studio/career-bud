@@ -1,0 +1,14 @@
+.careerbud-progress[hidden] { display: none; }
+.careerbud-progress { grid-column: 1 / -1; display: grid; gap: .4rem; font-size: .85rem; color: var(--text, #273648); }
+.careerbud-progress-track { position: relative; display: block; height: .35rem; overflow: hidden; border-radius: .5rem; background: #dbeafe; }
+.careerbud-progress-track::after { content: ""; position: absolute; inset-block: 0; width: 40%; border-radius: inherit; background: #2563eb; animation: careerbud-progress 1.4s ease-in-out infinite alternate; }
+@keyframes careerbud-progress { from { transform: translateX(-90%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .careerbud-progress-track::after { animation: none; inset-inline: 0; width: 100%; } }
+.careerbud-toast-region { position: fixed; right: 1rem; bottom: 1rem; z-index: 1100; width: min(24rem, calc(100% - 2rem)); }
+.careerbud-toast { position: relative; border: 1px solid; border-inline-start-width: .3rem; border-radius: .65rem; padding: .8rem 2.6rem .8rem 1rem; box-shadow: 0 .4rem 1.5rem #0f172a26; }
+.careerbud-toast[data-type="success"] { background: #ecfdf5; border-color: #15803d; color: #14532d; }
+.careerbud-toast[data-type="warning"] { background: #fffbeb; border-color: #b45309; color: #78350f; }
+.careerbud-toast[data-type="error"] { background: #fff1f2; border-color: #be123c; color: #881337; }
+.careerbud-toast p { margin: .3rem 0 0; line-height: 1.45; }
+.careerbud-toast button { position: absolute; top: .35rem; right: .35rem; min-width: 2rem; min-height: 2rem; padding: 0; font-size: 1.25rem; background: transparent; border: 0; color: inherit; }
+#firmWebsite:disabled, #fetchInfoBtn:disabled { cursor: wait; opacity: .65; }

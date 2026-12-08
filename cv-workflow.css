@@ -1,0 +1,40 @@
+@media screen {
+  .app { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 1160px); gap: .75rem; }
+  .app[data-workspace-view="edit"] > .preview, .app[data-workspace-view="preview"] > .panel,
+  .app [hidden], .cv-import-dialog [hidden] { display: none !important; }
+  .workspace-mode-bar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .6rem .7rem; border: 1px solid var(--career-line); border-radius: .85rem; background: #f9fbf4; }
+  .workspace-mode-bar button { min-height: 44px; padding: .5rem .65rem; color: var(--career-pine); font-size: .88rem; font-weight: 680; }
+  #workspacePreviewBtn { display: inline-flex; align-items: center; gap: .45rem; color: #fff; background: var(--career-pine); border-color: var(--career-pine); }
+  #workspacePreviewBtn:disabled { color: #53655a; background: #e9eee5; border-color: #ced8cb; cursor: default; }
+  .preview-change-count { min-width: 1.55rem; border-radius: 2rem; padding: .13rem .3rem; background: var(--career-lime); color: #1e3828; text-align: center; font-weight: 770; font-variant-numeric: tabular-nums; }
+  .app .panel-body { gap: .85rem; }
+  .app .sectionEditor { min-width: 0; }
+  .app .sectionEditor textarea { width: 100%; }
+  .app .sectionEditor :is(input, select, textarea) { scroll-margin-top: 70px; }
+  .cv-import-followup { border: 1px solid var(--career-line); border-radius: .65rem; padding: .65rem .8rem; background: #f6f9f0; }
+  .cv-import-followup summary { cursor: pointer; color: var(--career-ink); font-weight: 700; }
+  .cv-import-followup p { margin: .5rem 0; color: var(--career-muted); font-size: .84rem; line-height: 1.4; }
+  .cv-import-link { border: 0; background: transparent; padding: .5rem .25rem; color: #20593b; text-decoration: underline; font-size: .84rem; font-weight: 700; }
+  .cv-import-dialog { width: min(720px, calc(100% - 1.25rem)); max-height: 92dvh; padding: 0; overflow: auto; border: 1px solid var(--career-line); border-radius: 1rem; color: var(--career-ink); background: #fffefa; }
+  .cv-import-dialog::backdrop { background: #101f18cc; }
+  html:has(.cv-import-dialog[open]) { overflow: hidden; }
+  .cv-import-heading { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .7rem 1rem; background: #fffefa; border-bottom: 1px solid var(--career-line); }
+  .cv-import-heading h2 { margin: 0; font: 400 clamp(1.45rem, 4vw, 1.9rem)/1.15 Georgia, serif; }
+  .cv-import-dialog button { min-height: 44px; font-size: .88rem; font-weight: 690; }
+  .cv-import-body { display: grid; gap: .8rem; padding: 1rem; }
+  .cv-import-body h3, .cv-import-body p { margin: 0 0 .4rem; }
+  .cv-import-body p { color: var(--career-muted); font-size: .9rem; line-height: 1.45; }
+  .cv-import-body input:not([type="checkbox"]), .cv-import-body textarea { padding: .55rem .65rem; border-radius: .58rem; font-size: 1rem; font-weight: 400; }
+  .cv-import-body input[type="checkbox"] { width: 1.05em; height: 1.05em; margin: 0; accent-color: var(--career-pine); }
+  .cv-import-body #cvImportStatus:empty { display: none; }
+  .cv-import-row { padding: .65rem; margin-bottom: .45rem; border: 1px solid #d9e4d6; border-radius: .6rem; }
+  .cv-import-row label { display: flex; align-items: center; gap: .5rem; margin-bottom: .4rem; }
+  .cv-import-row p { margin: .35rem 0 0; font-size: .8rem; overflow-wrap: anywhere; }
+  .cv-import-dialog pre { max-height: 15rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .88rem; }
+  .cv-import-dialog :focus-visible { outline: 2px solid #397352; outline-offset: 2px; }
+}
+
+@media print {
+  #mainApp > .preview { display: block !important; }
+  .cv-import-dialog, .workspace-mode-bar { display: none !important; }
+}

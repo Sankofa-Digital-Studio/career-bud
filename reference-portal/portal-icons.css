@@ -1,0 +1,45 @@
+/* Font Awesome Free 6.5.1. See FONT-AWESOME-LICENSE.txt. */
+@font-face { font-family: "Portal Icons"; src: url("./portal-icons.woff2") format("woff2"); font-style: normal; font-weight: 900; font-display: block; }
+.fa-solid { display: inline-block; font-family: "Portal Icons"; font-style: normal; font-weight: 900; line-height: 1; }
+.fa-arrow-left::before { content: "\f060"; }
+.fa-arrow-right::before { content: "\f061"; }
+.fa-arrow-up-right-from-square::before { content: "\f08e"; }
+.fa-award::before { content: "\f559"; }
+.fa-bell::before { content: "\f0f3"; }
+.fa-book-open::before { content: "\f518"; }
+.fa-chalkboard-user::before { content: "\f51c"; }
+.fa-chart-simple::before { content: "\e473"; }
+.fa-check::before { content: "\f00c"; }
+.fa-check-double::before { content: "\f560"; }
+.fa-chevron-down::before { content: "\f078"; }
+.fa-chevron-left::before { content: "\f053"; }
+.fa-chevron-right::before { content: "\f054"; }
+.fa-circle-check::before { content: "\f058"; }
+.fa-circle-dot::before { content: "\f192"; }
+.fa-circle-exclamation::before { content: "\f06a"; }
+.fa-circle-plus::before { content: "\f055"; }
+.fa-circle-xmark::before { content: "\f057"; }
+.fa-clipboard-check::before { content: "\f46c"; }
+.fa-cloud-arrow-up::before { content: "\f0ee"; }
+.fa-exclamation::before { content: "\21"; }
+.fa-eye::before { content: "\f06e"; }
+.fa-file-signature::before { content: "\f573"; }
+.fa-folder-open::before { content: "\f07c"; }
+.fa-hourglass-half::before { content: "\f252"; }
+.fa-id-card-clip::before { content: "\f47f"; }
+.fa-layer-group::before { content: "\f5fd"; }
+.fa-microchip::before { content: "\f2db"; }
+.fa-minus::before { content: "\f068"; }
+.fa-pen::before { content: "\f304"; }
+.fa-pen-to-square::before { content: "\f044"; }
+.fa-print::before { content: "\f02f"; }
+.fa-rocket::before { content: "\f135"; }
+.fa-rotate-right::before { content: "\f2f9"; }
+.fa-sparkles::before { font-family: system-ui, sans-serif; content: "✦"; }
+.fa-stamp::before { content: "\f5bf"; }
+.fa-star::before { content: "\f005"; }
+.fa-thumbs-up::before { content: "\f164"; }
+.fa-triangle-exclamation::before { content: "\f071"; }
+.fa-upload::before { content: "\f093"; }
+.fa-window-maximize::before { content: "\f2d0"; }
+.fa-xmark::before { content: "\f00d"; }

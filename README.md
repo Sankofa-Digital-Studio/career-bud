@@ -22,21 +22,47 @@ CareerBud is a zero-build, privacy-first web application tailored for two South 
 ```text
 career-bud/
 ├── index.html                        # CareerBud dual-audience CV & Application Builder
+├── workspace.css                     # Responsive editor, disclosures, and document previews
+├── workspace.js                      # Reusable editor interactions and application review
 ├── reference-portal/
 │   ├── index.html                    # MTBS Facilitator Reference Portal (A4 Even-Page Print Engine)
 │   └── welkom-2026.html              # MTBS Welkom 2026 Extended 5-Screen Reference Portal
 ├── 404.html                          # Custom 404 page
+├── offline.html                      # Offline fallback page
+├── manifest.json                     # PWA Web App Manifest
+├── sw.js                             # Service Worker (versioned shell cache + safe update)
+├── pwa.js                            # Service Worker registration, update banner & install prompt
+├── pwa.css                           # PWA update banner & install button styles
 ├── favicon.svg                       # Brand icon
-├── vercel.json                       # Clean URLs, legacy filename redirects, security & noindex headers
+├── favicon.ico                       # Multi-resolution favicon
+├── icons/                            # PWA icon pack (standard + maskable)
+├── vercel.json                       # Clean URLs, legacy filename redirects, security & PWA headers
 ├── .vercelignore                     # Excludes local tests and docs from Vercel deployment
 └── tests/                            # Local headless browser smoke tests (not deployed)
 ```
 
 ## Privacy & Architecture
 
-- **100% Client-Side Storage:** All application drafts and CRM slots live in the user's browser `localStorage`. No user CVs or personal details are uploaded to a backend server.
+- **100% Client-Side Storage & Offline PWA:** All application drafts (`localStorage`) and Evidence Library records (`IndexedDB`) live in the user's browser. No user CVs or personal details are uploaded to a backend server. `manifest.json`, `sw.js`, `offline.html`, and `icons/` enable standalone installation and offline use, with explicit update confirmation (`pwa.js`) so open drafts are never reloaded mid-edit.
 - **Zero-Network ISO-18004 SVG QR Engine:** Generates inline SVG QR codes for digital transcript/portfolio dossiers completely offline.
 - **POPIA Guidance:** Built-in reminders advising candidates not to expose their SA ID number on public CVs unless specifically required.
+- Website research sends the company URL to Microlink. Employer CSV sync requests the supplied published URL.
+
+## Application outcomes
+
+Set the status to Submitted when you apply, then record interviews, offers and placements as they happen. The rates use only explicitly recorded submissions on this browser. See the [product review](CAREERBUD-REVIEW.md) for the comparison, measurement plan, and learner facilitator guide.
+
+## Evidence library
+
+Open Evidence library from the homepage or application workspace. Use it to record completed work from any of the five pathways. Record your own contribution and what changed or what you learned. Supporting notes, links and files are optional. Records and attachments are stored in the current browser for this site.
+
+## Importing and editing a CV
+
+Import a text-based PDF, DOCX or TXT from the homepage or workspace. The reader stays in the browser. Confirm the suggested fields, select any existing draft values you want to replace, and use the manual-entry links for missing details. Image-only scans and password-protected PDFs require manual entry or a readable copy.
+
+Edit uses the full workspace. The Preview documents badge counts distinct document fields changed since the draft was last previewed in this tab. Open Preview documents to review or print, and select Back to editing to continue.
+
+The browser readers in `vendor/cv-import` are PDF.js 5.6.205 and JSZip 3.10.1. The upstream licenses are included.
 
 ## Running Local Smoke Tests
 
@@ -44,4 +70,12 @@ career-bud/
 cd tests
 npm install
 npm test
+```
+
+Run `npm test -- --builder-only` for just the application builder.
+
+The reference portals serve their stylesheet and icons locally. Regenerate the utility stylesheet from the repo root after changing utility classes.
+
+```bash
+npx --yes --package=tailwindcss@3.4.17 tailwindcss -c tests/portal-tailwind.cjs -i tests/portal-tailwind.css -o reference-portal/portal.css --minify
 ```

@@ -5,33 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Multitech Business School (Welkom) — 2026 Facilitator Reference Portal</title>
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Merriweather', 'serif'],
-          },
-          colors: {
-            mtbs: {
-              navy: '#0B2545',
-              blue: '#134074',
-              gold: '#D97706',
-              light: '#F8FAFC'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/reference-portal/portal.css" />
+  <link rel="stylesheet" href="/reference-portal/portal-icons.css" />
+  <link rel="stylesheet" href="/reference-portal/welkom-subjects.css" />
 
   <style>
     /* Smooth transitions and custom scrollbar */
@@ -315,7 +294,7 @@
         <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-mtbs-navy">01. Evaluator, 2026 Subjects &amp; Moderation Log</h2>
-            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Verify your contact details, confirm subjects facilitated and moderated, and enter Semester 1 &amp; 2 marks or distinctions below.</p>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Verify your contact details and record each subject, semester and responsibility.</p>
           </div>
           <span id="saved-badge-1" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
             <i class="fa-solid fa-circle-check mr-1"></i>Saved
@@ -341,166 +320,118 @@
           </div>
         </div>
 
-        <!-- Accordion 1A: 2026 Facilitated Subjects (Closed by default, glows when items checked) -->
-        <div id="acc-taught" class="accordion-card border border-slate-200 rounded-2xl bg-slate-50/70 overflow-hidden">
-          <button type="button" onclick="toggleAccordion('acc-taught-body', 'acc-taught-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-100/70 transition">
-            <span class="text-xs sm:text-sm font-bold text-mtbs-navy flex items-center gap-2">
-              <i class="fa-solid fa-book-open text-amber-600"></i>
-              <span>2026 Modules &amp; Subjects Facilitated (<span id="count-taught">10</span> selected)</span>
-            </span>
-            <i id="acc-taught-icon" class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform"></i>
-          </button>
-          <div id="acc-taught-body" class="hidden px-4 pb-4 pt-1 border-t border-slate-200/70">
-            <ul class="space-y-2 text-xs sm:text-sm" id="taught-subjects-list">
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Entrepreneurship and Business Management N6 (Semester 1 & Semester 2)" class="accent-mtbs-navy rounded" />
-                  <span>Entrepreneurship &amp; Business Management N6 (Semester 1 &amp; Semester 2)</span>
+        <details id="subject-register" class="accordion-card subject-panel">
+          <summary>Subject and semester records <span id="count-subject-records">0</span></summary>
+          <div class="subject-panel-body">
+            <p id="subject-register-empty">Add a subject for each semester you actually facilitated or moderated.</p>
+            <ul id="subject-record-list" class="subject-record-list"></ul>
+            <form id="subject-record-form">
+              <h3 id="subject-form-title">Add a subject record</h3>
+              <div class="subject-form-row">
+                <label class="subject-name">Subject or module
+                  <input name="subject" list="welkom-subject-catalogue" maxlength="150" required />
                 </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Entrepreneurship and Business Management N5 (Calculations — Semester 1 & Semester 2)" class="accent-mtbs-navy rounded" />
-                  <span>Entrepreneurship &amp; Business Management N5 (Calculations — Semester 1 &amp; Semester 2)</span>
+                <datalist id="welkom-subject-catalogue">
+                  <option value="Entrepreneurship and Business Management N6"></option>
+                  <option value="Entrepreneurship and Business Management N5 (Calculations)"></option>
+                  <option value="Financial Accounting N4"></option>
+                  <option value="Computer Practice N5"></option>
+                  <option value="Computer Practice N6"></option>
+                  <option value="Bookkeeping Course"></option>
+                  <option value="Office Practice N4"></option>
+                  <option value="Mathematics NSC November Candidates"></option>
+                  <option value="CompTIA A+"></option>
+                  <option value="Cisco Networking Essentials"></option>
+                  <option value="Introduction to JavaScript"></option>
+                  <option value="Introductory Computer Practice N4"></option>
+                  <option value="Financial Accounting N5"></option>
+                  <option value="Cost and Management Accounting N5"></option>
+                  <option value="Management Communication N4"></option>
+                  <option value="Personnel Management and Labour Relations"></option>
+                  <option value="Information Processing"></option>
+                </datalist>
+                <label>Semester
+                  <select name="semester" required>
+                    <option value="">Choose semester</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                  </select>
                 </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Financial Accounting N4 (Semester 1)" class="accent-mtbs-navy rounded" />
-                  <span>Financial Accounting N4 (Semester 1)</span>
+                <label>Responsibility
+                  <select name="role" required>
+                    <option value="">Choose responsibility</option>
+                    <option value="facilitated">Facilitated</option>
+                    <option value="moderated">Moderated</option>
+                    <option value="both">Facilitated and moderated</option>
+                  </select>
                 </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Computer Practice N5 & N6 (Semester 1 & Semester 2)" class="accent-mtbs-navy rounded" />
-                  <span>Computer Practice N5 &amp; N6 (Semester 1 &amp; Semester 2)</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Bookkeeping Course (Semester 1)" class="accent-mtbs-navy rounded" />
-                  <span>Bookkeeping Course (Semester 1)</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Office Practice N4 (Semester 2)" class="accent-mtbs-navy rounded" />
-                  <span>Office Practice N4 (Semester 2)</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Mathematics NSC November Candidates (Semester 1 — relieved from duty)" class="accent-mtbs-navy rounded" />
-                  <span>Mathematics NSC November Candidates (Semester 1 — relieved from duty)</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="CompTIA A+" class="accent-mtbs-navy rounded" />
-                  <span>CompTIA A+</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Cisco Networking Essentials" class="accent-mtbs-navy rounded" />
-                  <span>Cisco Networking Essentials</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" checked onchange="refreshAccordionGlows(); updateLiveLetter()" value="Introduction to JavaScript" class="accent-mtbs-navy rounded" />
-                  <span>Introduction to JavaScript</span>
-                </label>
-              </li>
-            </ul>
+              </div>
+              <details id="subject-result-inputs">
+                <summary>Result and grading context <span>(optional)</span></summary>
+                <fieldset aria-label="Result and grading context">
+                <div class="subject-form-row">
+                  <label>Qualification or programme
+                    <select name="programme">
+                      <option value="">Choose programme</option>
+                      <option>TVET Report 191 (NATED)</option>
+                      <option>NC(V)</option>
+                      <option>NSC</option>
+                      <option>Occupational qualification</option>
+                      <option>Other</option>
+                    </select>
+                  </label>
+                  <label>Assessment or awarding body
+                    <input name="body" maxlength="120" autocomplete="off" />
+                  </label>
+                  <label>Result type
+                    <select name="metric">
+                      <option value="">Choose result type</option>
+                      <option value="average">Class average</option>
+                      <option value="pass">Pass rate</option>
+                      <option value="individual">Individual final mark</option>
+                    </select>
+                  </label>
+                  <label>Result (%)
+                    <input name="result" type="number" min="0" max="100" step="0.01" inputmode="decimal" />
+                  </label>
+                </div>
+                <div id="subject-grading-rule" hidden>
+                  <p>To report a distinction, choose the programme and enter its awarding or assessment body. Use that body's published rule for the specific qualification and assessment.</p>
+                  <div id="subject-grading-confirmation" hidden>
+                    <div class="subject-form-row">
+                      <label>Minimum distinction mark (%)
+                        <input name="threshold" type="number" min="0" max="100" step="0.01" inputmode="decimal" />
+                      </label>
+                      <label>Policy title or reference
+                        <input name="policy" maxlength="180" />
+                      </label>
+                      <label>Rule verification
+                        <select name="confirmed">
+                          <option value="">Unverified</option>
+                          <option value="yes">I checked the applicable rule</option>
+                        </select>
+                      </label>
+                    </div>
+                    <p>Confirm any additional criteria in the policy before verifying the rule. The letter only reports a distinction for a verified individual final mark that reaches the stated minimum.</p>
+                  </div>
+                </div>
+                </fieldset>
+              </details>
+              <div class="subject-record-actions">
+                <button id="save-subject-record" type="submit">Add record</button>
+                <button id="cancel-subject-record" type="button" hidden>Cancel</button>
+              </div>
+              <p id="subject-record-status" role="status"></p>
+            </form>
           </div>
-        </div>
-
-        <!-- Accordion 1B: TVET Business Courses Moderated (Closed by default, no glow until checked) -->
-        <div id="acc-mod" class="accordion-card border border-slate-200 rounded-2xl bg-slate-50/70 overflow-hidden">
-          <button type="button" onclick="toggleAccordion('acc-mod-body', 'acc-mod-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-100/70 transition">
-            <span class="text-xs sm:text-sm font-bold text-mtbs-navy flex items-center gap-2">
-              <i class="fa-solid fa-check-double text-mtbs-blue"></i>
-              <span>TVET Business Courses Moderated (<span id="count-mod">0</span> selected)</span>
-            </span>
-            <i id="acc-mod-icon" class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform"></i>
-          </button>
-          <div id="acc-mod-body" class="hidden px-4 pb-4 pt-1 border-t border-slate-200/70">
-            <ul class="space-y-2 text-xs sm:text-sm" id="moderated-subjects-list">
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Introductory Computer Practice N4" class="accent-mtbs-navy rounded" />
-                  <span>Introductory Computer Practice N4</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Computer Practice N4, N5 & N6" class="accent-mtbs-navy rounded" />
-                  <span>Computer Practice N4, N5 &amp; N6</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Financial Accounting N4 & N5" class="accent-mtbs-navy rounded" />
-                  <span>Financial Accounting N4 &amp; N5</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Cost and Management Accounting N5" class="accent-mtbs-navy rounded" />
-                  <span>Cost and Management Accounting N5</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Information Processing N4, N5 & N6" class="accent-mtbs-navy rounded" />
-                  <span>Information Processing N4, N5 &amp; N6</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Office Practice N4, N5 & N6" class="accent-mtbs-navy rounded" />
-                  <span>Office Practice N4, N5 &amp; N6</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Entrepreneurship & Business Management N4, N5 & N6" class="accent-mtbs-navy rounded" />
-                  <span>Entrepreneurship &amp; Business Management N4, N5 &amp; N6</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Management Communication N4" class="accent-mtbs-navy rounded" />
-                  <span>Management Communication N4</span>
-                </label>
-              </li>
-              <li>
-                <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-mtbs-navy">
-                  <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" value="Personnel Management & Labour Relations N5–N6" class="accent-mtbs-navy rounded" />
-                  <span>Personnel Management &amp; Labour Relations N5–N6</span>
-                </label>
-              </li>
-            </ul>
+        </details>
+        <details id="subject-results" class="accordion-card subject-panel">
+          <summary>Semester results <span id="count-marks">0</span></summary>
+          <div class="subject-panel-body">
+            <p id="subject-results-empty">Add a result to a subject record to show it here and in the reference letter.</p>
+            <ul id="subject-marks-list" class="subject-record-list"></ul>
           </div>
-        </div>
-
-        <!-- Accordion 1C: Semester 1 + 2 Subject Marks & Distinctions (Open by default for Campus Manager entry & live canvas visibility) -->
-        <div id="acc-marks" class="accordion-card border border-slate-200 rounded-2xl bg-slate-50/70 overflow-hidden">
-          <button type="button" onclick="toggleAccordion('acc-marks-body', 'acc-marks-icon')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-100/70 transition">
-            <span class="text-xs sm:text-sm font-bold text-mtbs-navy flex items-center gap-2">
-              <i class="fa-solid fa-chart-simple text-emerald-600"></i>
-              <span>Semester 1 &amp; 2 Subject Results &amp; Distinctions (<span id="count-marks">0</span> recorded)</span>
-            </span>
-            <i id="acc-marks-icon" class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform" style="transform: rotate(180deg);"></i>
-          </button>
-          <div id="acc-marks-body" class="px-4 pb-4 pt-2 border-t border-slate-200/70 space-y-2.5">
-            <p class="text-xs text-slate-500 leading-relaxed">
-              Enter the Semester 1 and/or Semester 2 average or pass percentage (%) for each subject taught and check <strong>Distinction</strong> where distinction-level results were achieved. Changes render immediately in the live Reference Letter below.
-            </p>
-            <ul class="space-y-2.5 text-xs sm:text-sm" id="subject-marks-list"></ul>
-          </div>
-        </div>
+        </details>
 
         <!-- Unified Hierarchical Action Bar -->
         <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
@@ -1279,7 +1210,7 @@
 
           <div id="letter-marks-wrapper" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-2">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-mtbs-navy uppercase tracking-wider">Semester 1 &amp; 2 Academic Performance &amp; Distinctions Summary:</span>
+              <span class="font-bold text-mtbs-navy uppercase tracking-wider">Semester results</span>
               <span id="letter-distinction-badge" class="hidden font-bold text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-full"></span>
             </div>
             <div id="letter-marks-table-container" class="overflow-x-auto"></div>
@@ -1378,6 +1309,7 @@
   <!-- ======================================================================= -->
   <!-- JAVASCRIPT LOGIC                                                        -->
   <!-- ======================================================================= -->
+  <script src="/reference-portal/welkom-subjects.js"></script>
   <script>
     // Subject-Mapped Artefacts Cycler Data (Cycles through 2026 subjects with hosted URLs & inline previews)
     const SUBJECT_ARTEFACTS = [
@@ -1502,31 +1434,10 @@
     let pendingPreviewSection = null;
     let pendingNextStep = null;
 
-    // Build Semester 1 & 2 Subject Marks + Distinction Rows from Taught Subjects
-    function initSubjectMarksRows() {
-      const container = document.getElementById("subject-marks-list");
-      const subjects = Array.from(document.querySelectorAll("#taught-subjects-list input[type='checkbox']")).map(cb => cb.value);
-
-      container.innerHTML = subjects.map((subj, idx) => `
-        <li class="bg-white p-3 rounded-xl border border-slate-200 space-y-2" data-subject-name="${subj.replace(/"/g, '&quot;')}">
-          <div class="font-semibold text-slate-800 text-xs sm:text-sm">${subj}</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <div class="flex items-center gap-2">
-              <label for="sem1-mark-${idx}" class="text-[11px] font-bold text-slate-500 uppercase w-14 shrink-0">Sem 1:</label>
-              <input id="sem1-mark-${idx}" type="text" placeholder="e.g. 82%" oninput="refreshAccordionGlows(); updateLiveLetter()" class="sem1-input w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-mtbs-navy outline-none" />
-            </div>
-            <div class="flex items-center gap-2">
-              <label for="sem2-mark-${idx}" class="text-[11px] font-bold text-slate-500 uppercase w-14 shrink-0">Sem 2:</label>
-              <input id="sem2-mark-${idx}" type="text" placeholder="e.g. 86%" oninput="refreshAccordionGlows(); updateLiveLetter()" class="sem2-input w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-mtbs-navy outline-none" />
-            </div>
-            <label class="flex items-center gap-2 bg-amber-50/80 border border-amber-200 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-amber-100/70 transition">
-              <input type="checkbox" onchange="refreshAccordionGlows(); updateLiveLetter()" class="distinction-checkbox accent-amber-600 rounded" />
-              <span class="text-xs font-bold text-amber-900"><i class="fa-solid fa-award text-amber-600 mr-1"></i>Distinction</span>
-            </label>
-          </div>
-        </li>
-      `).join("");
-    }
+    const subjectRegister = createWelkomSubjectRegister(() => {
+      document.getElementById("saved-badge-1").classList.add("hidden");
+      updateLiveLetter();
+    });
 
     // Show non-blocking message box (never uses alert())
     function showToast(message, type = "info") {
@@ -1551,25 +1462,6 @@
     }
 
     function refreshAccordionGlows() {
-      // Screen 1 Subject Accordions
-      const taughtCount = document.querySelectorAll("#taught-subjects-list input[type='checkbox']:checked").length;
-      document.getElementById("count-taught").textContent = taughtCount;
-      document.getElementById("acc-taught").classList.toggle("has-data", taughtCount > 0);
-
-      const modCount = document.querySelectorAll("#moderated-subjects-list input[type='checkbox']:checked").length;
-      document.getElementById("count-mod").textContent = modCount;
-      document.getElementById("acc-mod").classList.toggle("has-data-blue", modCount > 0);
-
-      let marksRecordedCount = 0;
-      document.querySelectorAll("#subject-marks-list li").forEach(row => {
-        const s1 = row.querySelector(".sem1-input").value.trim();
-        const s2 = row.querySelector(".sem2-input").value.trim();
-        const dist = row.querySelector(".distinction-checkbox").checked;
-        if (s1 || s2 || dist) marksRecordedCount++;
-      });
-      document.getElementById("count-marks").textContent = marksRecordedCount;
-      document.getElementById("acc-marks").classList.toggle("has-data-emerald", marksRecordedCount > 0);
-
       // Chip Accordions across Screens 2, 3, 4, 5
       const groups = [
         { section: "delivery", tone: "pos", glowClass: "has-data-emerald" },
@@ -1782,6 +1674,12 @@
 
     // Section Preview Modal (Preview full text of that section + Confirm or Cancel before saving)
     function openSectionPreview(sectionNum, nextStep) {
+      if (sectionNum === 1 && subjectRegister.hasUnsavedChanges()) {
+        document.getElementById("subject-register").open = true;
+        document.getElementById("subject-record-status").textContent = "Save or cancel the subject record before previewing Screen 1.";
+        document.getElementById("save-subject-record").focus();
+        return;
+      }
       updateLiveLetter();
       pendingPreviewSection = sectionNum;
       pendingNextStep = nextStep;
@@ -1801,9 +1699,9 @@
           <div class="space-y-3">
             <p>${intro}</p>
             <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-2">
-              <div><strong class="text-mtbs-navy">Subjects Facilitated (2026):</strong><br>${taught || "None selected"}</div>
-              <div><strong class="text-mtbs-navy">TVET Business Subjects Moderated:</strong><br>${mod || "None selected"}</div>
-              ${hasMarks ? `<div><strong class="text-mtbs-navy">Semester 1 &amp; 2 Results &amp; Distinctions:</strong><div class="mt-1">${marksHtml}</div></div>` : ""}
+              <div><strong class="text-mtbs-navy">Subjects Facilitated (2026):</strong><br>${escapeWelkomText(taught)}</div>
+              <div><strong class="text-mtbs-navy">Subjects Moderated:</strong><br>${escapeWelkomText(mod || "No moderated subjects recorded")}</div>
+              ${hasMarks ? `<div><strong class="text-mtbs-navy">Semester results:</strong><div class="mt-1">${marksHtml}</div></div>` : ""}
             </div>
           </div>
         `;
@@ -1894,86 +1792,38 @@
       const evalName = document.getElementById("evaluator-name").value.trim() || "[Evaluator Name & Title]";
       const evalContact = document.getElementById("evaluator-contact").value.trim() || "[Evaluator Email / Phone]";
 
-      const taughtSubjects = Array.from(document.querySelectorAll("#taught-subjects-list input[type='checkbox']:checked"))
-        .map(cb => cb.value);
-      const moderatedSubjects = Array.from(document.querySelectorAll("#moderated-subjects-list input[type='checkbox']:checked"))
-        .map(cb => cb.value);
+      const records = subjectRegister.read();
+      const displaySubject = record => record.subject + " (" + welkomSemester(record) + ")";
+      const taughtSubjects = records.filter(record => record.role !== "moderated").map(displaySubject);
+      const moderatedSubjects = records.filter(record => record.role !== "facilitated").map(displaySubject);
 
       document.getElementById("letter-candidate-name").textContent = candidate.toUpperCase();
       document.getElementById("letter-evaluator-name").textContent = evalName;
       document.getElementById("letter-evaluator-contact").textContent = evalContact;
 
       let modClause = moderatedSubjects.length > 0
-        ? `, and additionally served as an internal subject moderator for selected TVET Business Studies modules`
+        ? `, and additionally served as an internal subject moderator for the subjects listed below`
         : "";
 
       document.getElementById("letter-intro-para").innerHTML =
-        `This letter serves as an official performance record and professional reference for <strong>${candidate}</strong>, who held the position of Facilitator / Lecturer at <strong>Multitech Business School (Welkom Campus)</strong> during the 2026 academic year within the <em>${dept}</em> department${modClause}.`;
+        `This letter serves as an official performance record and professional reference for <strong>${escapeWelkomText(candidate)}</strong>, who held the position of Facilitator / Lecturer at <strong>Multitech Business School (Welkom Campus)</strong> during the 2026 academic year within the <em>${escapeWelkomText(dept)}</em> department${modClause}.`;
 
       document.getElementById("letter-subjects-taught").textContent =
-        taughtSubjects.length > 0 ? taughtSubjects.join(" • ") : "2026 Assigned Modules";
+        taughtSubjects.length > 0 ? taughtSubjects.join(" • ") : "No facilitated subjects recorded";
 
       const modWrapper = document.getElementById("letter-moderation-wrapper");
-      if (moderatedSubjects.length > 0) {
-        modWrapper.classList.remove("hidden");
-        document.getElementById("letter-subjects-moderated").textContent = moderatedSubjects.join(" • ");
-      } else {
-        modWrapper.classList.add("hidden");
-      }
+      modWrapper.classList.toggle("hidden", moderatedSubjects.length === 0);
+      document.getElementById("letter-subjects-moderated").textContent = moderatedSubjects.join(" • ");
 
-      // Sync Semester 1 & 2 Subject Marks & Distinctions Table
-      const recordedRows = [];
-      let totalDistinctions = 0;
-      document.querySelectorAll("#subject-marks-list li").forEach(row => {
-        const subjName = row.getAttribute("data-subject-name");
-        const s1 = row.querySelector(".sem1-input").value.trim();
-        const s2 = row.querySelector(".sem2-input").value.trim();
-        const dist = row.querySelector(".distinction-checkbox").checked;
-        if (dist) totalDistinctions++;
-        if (s1 || s2 || dist) {
-          recordedRows.push({ subjName, s1: s1 || "—", s2: s2 || "—", dist });
-        }
-      });
-
+      const recordedRows = records.filter(record => record.result !== null);
+      const totalDistinctions = recordedRows.filter(welkomDistinction).length;
       const marksWrapper = document.getElementById("letter-marks-wrapper");
       const marksContainer = document.getElementById("letter-marks-table-container");
       const distBadge = document.getElementById("letter-distinction-badge");
-
-      if (totalDistinctions > 0) {
-        distBadge.classList.remove("hidden");
-        distBadge.innerHTML = `<i class="fa-solid fa-award text-amber-600 mr-1"></i>${totalDistinctions} Distinction${totalDistinctions > 1 ? "s" : ""}`;
-      } else {
-        distBadge.classList.add("hidden");
-      }
-
-      if (recordedRows.length > 0) {
-        marksWrapper.classList.remove("hidden");
-        marksContainer.innerHTML = `
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-slate-300 text-mtbs-navy">
-                <th class="py-1.5 pr-2 font-bold">Subject / Module</th>
-                <th class="py-1.5 px-2 font-bold">Sem 1</th>
-                <th class="py-1.5 px-2 font-bold">Sem 2</th>
-                <th class="py-1.5 pl-2 font-bold">Status</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              ${recordedRows.map(r => `
-                <tr>
-                  <td class="py-1.5 pr-2 font-medium text-slate-800">${r.subjName}</td>
-                  <td class="py-1.5 px-2 text-slate-700">${r.s1}</td>
-                  <td class="py-1.5 px-2 text-slate-700">${r.s2}</td>
-                  <td class="py-1.5 pl-2">${r.dist ? '<span class="inline-flex items-center gap-1 font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full"><i class="fa-solid fa-award text-amber-600"></i> Distinction</span>' : '<span class="text-slate-500">Completed</span>'}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        `;
-      } else {
-        marksWrapper.classList.remove("hidden");
-        marksContainer.innerHTML = `<p class="text-slate-400 italic py-1">No Semester 1 or Semester 2 marks entered yet — enter percentages above to populate this table live.</p>`;
-      }
+      distBadge.classList.toggle("hidden", totalDistinctions === 0);
+      distBadge.textContent = totalDistinctions + (totalDistinctions === 1 ? " distinction" : " distinctions");
+      marksWrapper.classList.toggle("hidden", recordedRows.length === 0);
+      marksContainer.replaceChildren(...(recordedRows.length ? [renderWelkomResultsTable(recordedRows)] : []));
 
       document.getElementById("letter-delivery-para").textContent = document.getElementById("text-delivery").value;
       document.getElementById("letter-materials-para").textContent = document.getElementById("text-materials").value;
@@ -2071,7 +1921,6 @@
 
     // Initialize Page Immediately on DOM Parse
     function initWelkomPortal() {
-      initSubjectMarksRows();
       renderCurrentArtefact();
       refreshAccordionGlows();
       regenerateNarrative("delivery");
