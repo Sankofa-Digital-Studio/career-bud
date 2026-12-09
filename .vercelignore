@@ -1,5 +1,7 @@
 tests/
 _archive/
+scripts/
+media/frames/
 README.md
 *.md
 CAREERBUD-REVIEW.docx

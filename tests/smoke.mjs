@@ -29,6 +29,10 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.webm': 'video/webm',
+  '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -65,10 +69,31 @@ function startStaticServer() {
       return;
     }
     const ext = path.extname(full);
-    const headers = { 'Content-Type': MIME[ext] || 'application/octet-stream' };
+    const data = fs.readFileSync(full);
+    const contentType = MIME[ext] || 'application/octet-stream';
+    const range = req.headers.range;
+    if (range && (ext === '.webm' || ext === '.mp4')) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+      if (match) {
+        const start = match[1] ? parseInt(match[1], 10) : 0;
+        const end = match[2] ? Math.min(data.length - 1, parseInt(match[2], 10)) : data.length - 1;
+        if (start <= end && start < data.length) {
+          res.writeHead(206, {
+            'Content-Type': contentType,
+            'Content-Range': `bytes ${start}-${end}/${data.length}`,
+            'Accept-Ranges': 'bytes',
+            'Content-Length': end - start + 1
+          });
+          res.end(data.subarray(start, end + 1));
+          return;
+        }
+      }
+    }
+    const headers = { 'Content-Type': contentType };
+    if (ext === '.webm' || ext === '.mp4') headers['Accept-Ranges'] = 'bytes';
     if (urlPath === '/sw.js') headers['Cache-Control'] = 'no-cache';
     res.writeHead(200, headers);
-    res.end(fs.readFileSync(full));
+    res.end(data);
   });
   return new Promise(resolve => {
     server.listen(0, '127.0.0.1', () => {
@@ -813,6 +838,79 @@ try {
   } finally {
     swVersionOverride = null;
     await pwaContext.close();
+  }
+
+  console.log('Checking step-by-step intro video walkthrough modal & chapters...');
+  const introContext = await browser.createBrowserContext();
+  try {
+    const intro = await introContext.newPage();
+    const introErrors = [];
+    intro.on('pageerror', err => introErrors.push(String(err)));
+    await intro.setViewport({ width: 320, height: 740, isMobile: true, hasTouch: true });
+    await intro.goto(baseUrl + '/', { waitUntil: 'load' });
+
+    const mediaCheck = await intro.evaluate(async () => {
+      const [vidRes, posterRes, vttRes] = await Promise.all([
+        fetch('/media/careerbud-intro.webm'),
+        fetch('/media/careerbud-intro-poster.png'),
+        fetch('/media/careerbud-intro.vtt')
+      ]);
+      return {
+        videoStatus: vidRes.status,
+        posterStatus: posterRes.status,
+        vttStatus: vttRes.status
+      };
+    });
+    assert.equal(mediaCheck.videoStatus, 200);
+    assert.equal(mediaCheck.posterStatus, 200);
+    assert.equal(mediaCheck.vttStatus, 200);
+
+    await intro.click('#introGuideOpenLanding');
+    await intro.waitForFunction(() => document.getElementById('introGuideDialog').open);
+    await intro.waitForFunction(() => {
+      const v = document.getElementById('introGuideVideo');
+      return v.readyState >= 1 && Number.isFinite(v.duration) && v.duration >= 20;
+    }, { timeout: 10000 });
+
+    const videoMeta = await intro.evaluate(() => {
+      const v = document.getElementById('introGuideVideo');
+      return {
+        readyState: v.readyState,
+        duration: v.duration,
+        videoWidth: v.videoWidth,
+        videoHeight: v.videoHeight,
+        overflow: document.documentElement.scrollWidth <= 320,
+        dialogOverflow: document.getElementById('introGuideDialog').scrollWidth <= document.getElementById('introGuideDialog').clientWidth,
+        tabMapText: document.querySelector('.intro-map-grid').textContent
+      };
+    });
+    assert.equal(videoMeta.videoWidth, 1280);
+    assert.equal(videoMeta.videoHeight, 720);
+    assert.equal(videoMeta.overflow, true, 'Intro modal page must not overflow 320px viewport');
+    assert.equal(videoMeta.dialogOverflow, true, 'Intro dialog content must not overflow at 320px');
+    for (const tabName of ['Role', 'Profile', 'Evidence', 'Letter', 'Practice']) {
+      assert.ok(videoMeta.tabMapText.includes(tabName), `What-goes-where grid must explain ${tabName} tab`);
+    }
+
+    await intro.click('[data-intro-chapter="1"]');
+    await intro.waitForFunction(() => document.getElementById('introGuideVideo').currentTime >= 5.5, { timeout: 5000 });
+    await intro.click('[data-intro-chapter="2"]');
+    await intro.waitForFunction(() => document.getElementById('introGuideVideo').currentTime >= 11.5, { timeout: 5000 });
+    assert.equal(await intro.$eval('[data-intro-chapter="2"]', el => el.classList.contains('active')), true);
+
+    await intro.click('#introGuideClose');
+    assert.equal(await intro.$eval('#introGuideDialog', el => el.open), false);
+    assert.equal(await intro.$eval('#introGuideVideo', el => el.paused), true, 'Closing intro modal must pause video');
+
+    await intro.click('.intake-modes label:nth-of-type(2)');
+    await intro.click('#startDraftBtn');
+    await intro.click('#introGuideOpenWorkspace');
+    assert.equal(await intro.$eval('#introGuideDialog', el => el.open), true, 'Workspace Video intro button must open modal');
+    await intro.click('#introGuideClose');
+    assert.deepEqual(introErrors, [], `Intro video errors detected: ${introErrors.join('; ')}`);
+    console.log('  ✓ Intro video walkthrough, captions, chapter seek, 5-tab map, and 320px layout verified');
+  } finally {
+    await introContext.close();
   }
 
   console.log('ALL SMOKE TESTS PASSED WITH 0 CONSOLE ERRORS.');

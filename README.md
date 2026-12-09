@@ -33,6 +33,15 @@ career-bud/
 ├── sw.js                             # Service Worker (versioned shell cache + safe update)
 ├── pwa.js                            # Service Worker registration, update banner & install prompt
 ├── pwa.css                           # PWA update banner & install button styles
+├── intro-guide.js                    # Step-by-step intro video walkthrough modal & 5-tab map
+├── intro-guide.css                   # Intro video dialog & chapter styles
+├── media/
+│   ├── careerbud-intro.webm          # Step-by-step CV Create, Import, Update & Export walkthrough video
+│   ├── careerbud-intro-poster.png    # Video poster frame
+│   └── careerbud-intro.vtt           # Synchronized English WebVTT captions
+├── scripts/
+│   ├── build_intro_video.mjs         # Live-UI frame capture & walkthrough video builder
+│   └── generate_intro_video.py       # Gemini API generator (gemini-omni-1.2-flash + gemini-3.8-flash-tts)
 ├── favicon.svg                       # Brand icon
 ├── favicon.ico                       # Multi-resolution favicon
 ├── icons/                            # PWA icon pack (standard + maskable)
@@ -63,6 +72,22 @@ Import a text-based PDF, DOCX or TXT from the homepage or workspace. The reader 
 Edit uses the full workspace. The Preview documents badge counts distinct document fields changed since the draft was last previewed in this tab. Open Preview documents to review or print, and select Back to editing to continue.
 
 The browser readers in `vendor/cv-import` are PDF.js 5.6.205 and JSZip 3.10.1. The upstream licenses are included.
+
+## Step-by-step intro video walkthrough
+
+Select **Watch step-by-step intro** on the homepage or **Video intro** in the workspace to open the walkthrough covering creating a new CV, importing an existing CV, what goes in each of the 5 workspace tabs (`Role`, `Profile`, `Evidence`, `Letter`, `Practice`), and previewing/exporting.
+
+To rebuild the local browser-captured walkthrough assets (`media/careerbud-intro.webm`, `media/careerbud-intro-poster.png`, `media/careerbud-intro.vtt`, and keyframes in `media/frames/`):
+
+```bash
+node scripts/build_intro_video.mjs
+```
+
+To generate an enhanced MP4 video and optional TTS voiceover via the Gemini API (`google-genai` Interactions API with `gemini-omni-1.2-flash` and `gemini-3.8-flash-tts`):
+
+```bash
+GEMINI_API_KEY=... python scripts/generate_intro_video.py --with-narration --wire-html
+```
 
 ## Running Local Smoke Tests
 

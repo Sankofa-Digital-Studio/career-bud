@@ -27,6 +27,10 @@ const APP_SHELL_ASSETS = [
   "/cv-import.js",
   "/pwa.css",
   "/pwa.js",
+  "/intro-guide.css",
+  "/intro-guide.js",
+  "/media/careerbud-intro-poster.png",
+  "/media/careerbud-intro.vtt",
   "/vendor/cv-import/jszip.min.js",
   "/vendor/cv-import/pdf.min.mjs",
   "/vendor/cv-import/pdf.worker.min.mjs"
@@ -61,6 +65,7 @@ self.addEventListener("activate", (event) => {
 
 function shouldBypassRequest(request, url) {
   if (request.method !== "GET") return true;
+  if (request.headers.has("range")) return true;
   if (url.protocol !== "http:" && url.protocol !== "https:") return true;
   if (url.origin !== self.location.origin) return true;
   if (url.hostname.endsWith("supabase.co")) return true;
@@ -78,7 +83,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok && response.type === "basic") {
+          if (response.status === 200 && response.type === "basic") {
             const copy = response.clone();
             event.waitUntil(
               caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy))
@@ -110,7 +115,7 @@ self.addEventListener("fetch", (event) => {
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
-        if (response.ok && response.type === "basic") {
+        if (response.status === 200 && response.type === "basic") {
           const copy = response.clone();
           event.waitUntil(
             caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy))

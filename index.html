@@ -216,6 +216,7 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
 <link rel="stylesheet" href="./evidence-library.css">
 <link rel="stylesheet" href="./cv-workflow.css">
 <link rel="stylesheet" href="./pwa.css">
+<link rel="stylesheet" href="./intro-guide.css">
 <script src="./company-research.js"></script>
 </head>
 <body>
@@ -257,7 +258,7 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
             <button class="intake-submit" id="startDraftBtn" type="submit"><span id="startDraftLabel">Start application</span><span aria-hidden="true">↗</span></button>
           </div>
         </form>
-        <p class="landing-privacy">Your drafts are saved in this browser. <button type="button" id="cvImportOpenLanding" class="cv-import-link">Import an existing CV</button></p>
+        <p class="landing-privacy">Your drafts are saved in this browser. <button type="button" id="cvImportOpenLanding" class="cv-import-link">Import an existing CV</button> · <button type="button" id="introGuideOpenLanding" class="cv-import-link">Watch step-by-step intro</button></p>
       </section>
 
       <section class="sample-studio" id="sample-application" aria-labelledby="sample-title">
@@ -411,7 +412,10 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
       <li><strong>Practise and track.</strong> Rehearse one STAR response, then record submission, interview, offer and placement as they happen.</li>
       <li><strong>When you feel stuck.</strong> Write down the thought holding you back, check it against one example from your own work or training, then rehearse what you can support.</li>
     </ol>
-    <button type="button" id="enterWorkspaceTopBtn" class="hero-btn">Back to workspace</button>
+    <div class="inlineActions">
+      <button type="button" id="enterWorkspaceTopBtn" class="hero-btn">Back to workspace</button>
+      <button type="button" id="introGuideOpenOnboarding" class="mini-btn">Watch step-by-step video</button>
+    </div>
   </section>
 </div>
 
@@ -433,6 +437,7 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
     </div>
     <div class="workspace-help-links">
       <a href="#evidence-library" class="mini-btn workspace-library-link" data-open-library>Evidence library</a>
+      <button type="button" id="introGuideOpenWorkspace" class="mini-btn">Video intro</button>
       <button type="button" id="openOnboardingBtn" class="mini-btn">Guide</button>
     </div>
   </div>
@@ -917,10 +922,77 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
   </div>
 </dialog>
 
+<dialog id="introGuideDialog" class="intro-guide-dialog no-print" aria-labelledby="introGuideTitle">
+  <div class="intro-guide-header">
+    <h2 id="introGuideTitle">How CareerBud works</h2>
+    <button id="introGuideClose" type="button" class="intro-guide-close">Close</button>
+  </div>
+  <div class="intro-guide-body">
+    <p class="intro-guide-lead">Watch how to start a new CV, import an existing PDF/DOCX/TXT, update each workspace tab, and export your pack.</p>
+    <div class="intro-video-frame">
+      <video id="introGuideVideo" controls playsinline preload="none" poster="/media/careerbud-intro-poster.png">
+        <source src="/media/careerbud-intro.webm" type="video/webm">
+        <track kind="captions" src="/media/careerbud-intro.vtt" srclang="en" label="English" default>
+      </video>
+    </div>
+    <div class="intro-chapters" role="group" aria-label="Walkthrough chapters">
+      <button type="button" class="intro-chapter-btn active" data-intro-chapter="0" data-start="0" aria-pressed="true">
+        1. Create New CV<span>0:00 · Vacancy or General</span>
+      </button>
+      <button type="button" class="intro-chapter-btn" data-intro-chapter="1" data-start="6" aria-pressed="false">
+        2. Import CV<span>0:06 · PDF, DOCX, TXT</span>
+      </button>
+      <button type="button" class="intro-chapter-btn" data-intro-chapter="2" data-start="12" aria-pressed="false">
+        3. Update &amp; Tabs<span>0:12 · What goes where</span>
+      </button>
+      <button type="button" class="intro-chapter-btn" data-intro-chapter="3" data-start="23" aria-pressed="false">
+        4. Preview &amp; Export<span>0:23 · PDF &amp; Share Code</span>
+      </button>
+    </div>
+    <div id="introGuideCaption" class="intro-guide-caption" aria-live="polite">
+      <strong>1. Create a new CV</strong>
+      <span>Paste a job advert or link—or pick Build a general CV—then choose Learner or Professional.</span>
+    </div>
+    <h3 class="intro-map-heading">What goes where in the 5 workspace tabs</h3>
+    <div class="intro-map-grid">
+      <div class="intro-map-card">
+        <h4>1. Role / Details</h4>
+        <p>Application slots &amp; outcomes, target employer &amp; research note, pasted vacancy details, and your contact header.</p>
+        <button type="button" class="intro-map-jump" data-intro-jump-tab="target">Open Role tab</button>
+      </div>
+      <div class="intro-map-card">
+        <h4>2. Profile</h4>
+        <p>Target headline, 2-sentence profile summary, 3 verified proof highlights, and core skill chips.</p>
+        <button type="button" class="intro-map-jump" data-intro-jump-tab="positioning">Open Profile tab</button>
+      </div>
+      <div class="intro-map-card">
+        <h4>3. Evidence</h4>
+        <p>Roles or practicals, NQF/WIL/university qualifications, and optional portfolio or transcript QR link.</p>
+        <button type="button" class="intro-map-jump" data-intro-jump-tab="evidence">Open Evidence tab</button>
+      </div>
+      <div class="intro-map-card">
+        <h4>4. Letter</h4>
+        <p>Opening, value, employer-fit, and closing paragraphs, plus Minimal, Modern, or Academic layout preset.</p>
+        <button type="button" class="intro-map-jump" data-intro-jump-tab="cover">Open Letter tab</button>
+      </div>
+      <div class="intro-map-card">
+        <h4>5. Practice</h4>
+        <p>Email/LinkedIn outreach scripts, final readiness checklist, and the 90s STAR mock interview simulator.</p>
+        <button type="button" class="intro-map-jump" data-intro-jump-tab="help">Open Practice tab</button>
+      </div>
+    </div>
+    <div class="intro-guide-actions">
+      <button type="button" id="introGuideActionCreate" class="intro-guide-action-btn">Start a new CV</button>
+      <button type="button" id="introGuideActionImport" class="intro-guide-action-btn primary">Import an existing CV</button>
+    </div>
+  </div>
+</dialog>
+
 <script src="./workspace.js"></script>
 <script src="./cv-import.js"></script>
 <script src="./evidence-library.js"></script>
 <script src="./pwa.js" defer></script>
+<script src="./intro-guide.js" defer></script>
 <script>
 // ============================================================================
 // 1. DUAL-AUDIENCE REGISTRY (Learner: TVET / NATED / NC(V) / QCTO vs Professional)
