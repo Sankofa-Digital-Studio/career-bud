@@ -48,7 +48,7 @@ function startStaticServer() {
     const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
     if (urlPath === '/sw.js' && swVersionOverride) {
       const body = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8')
-        .replace('const CACHE_VERSION = "careerbud-v1";', `const CACHE_VERSION = "${swVersionOverride}";`);
+        .replace(/const CACHE_VERSION = "[^"]+";/, `const CACHE_VERSION = "${swVersionOverride}";`);
       res.writeHead(200, {
         'Content-Type': 'text/javascript; charset=utf-8',
         'Cache-Control': 'no-cache'
@@ -644,6 +644,10 @@ try {
     const moderated = document.getElementById('letter-subjects-moderated');
     const blank = list.children.length === 0 && form.elements.semester.value === '' && !register.open;
     register.open = true;
+    const exportBtn = document.getElementById('export-welkom-register');
+    const exportStatus = document.getElementById('export-welkom-status');
+    exportBtn.click();
+    const emptyExportMessage = exportStatus.textContent.includes('No saved rows');
     function fill(values) {
       for (const [name, value] of Object.entries(values)) {
         const field = form.elements.namedItem(name);
@@ -666,6 +670,8 @@ try {
       taught.textContent.includes('Semester 1') && taught.textContent.includes('Semester 2') &&
       moderated.textContent.includes('Semester 2') && !moderated.textContent.includes('Semester 1');
     const verified = !badge.classList.contains('hidden') && /81%.*80% minimum, Synthetic grading rule/.test(results.textContent);
+    exportBtn.click();
+    const exportedTwoRows = /Exported 2 saved rows to a local JSON file\./.test(exportStatus.textContent);
     fill({ subject: subject.toUpperCase(), semester: '2', role: 'facilitated' });
     form.requestSubmit();
     const rejectsDuplicate = list.children.length === 2 && form.elements.subject.validity.customError;
@@ -674,7 +680,7 @@ try {
     fill({ result: '79' });
     form.requestSubmit();
     const clearsOldDistinction = badge.classList.contains('hidden') && results.textContent.includes('79%');
-    return { blank, rejectsMissingSemester, aggregateHasNoDistinction, requiresGradingBody, twoSemesters, verified, rejectsDuplicate, clearsOldDistinction };
+    return { blank, emptyExportMessage, rejectsMissingSemester, aggregateHasNoDistinction, requiresGradingBody, twoSemesters, verified, exportedTwoRows, rejectsDuplicate, clearsOldDistinction };
   });
   for (const [check, passed] of Object.entries(subjectCheck)) assert.equal(passed, true, check);
   await page.reload({ waitUntil: 'domcontentloaded' });
@@ -798,7 +804,7 @@ try {
     assert.match(await pwa.title(), /Offline/i);
     assert.equal(await pwa.evaluate(() => document.documentElement.scrollWidth <= 320), true, 'offline.html must fit 320px viewport without overflow');
 
-    // 6. Restore network, serve careerbud-v2 SW, verify safe update banner + upgrade preserves data
+    // 6. Restore network, serve next SW version, verify safe update banner + upgrade preserves data
     await swClient.send('Network.emulateNetworkConditions', {
       offline: false,
       latency: 0,
@@ -809,7 +815,7 @@ try {
     await pwa.setOfflineMode(false);
     await pwa.goto(baseUrl + '/', { waitUntil: 'load' });
     await pwa.waitForFunction(() => Boolean(navigator.serviceWorker.controller), { timeout: 10000 });
-    swVersionOverride = 'careerbud-v2';
+    swVersionOverride = 'careerbud-v3';
     await pwa.evaluate(() => window.__CAREERBUD_PWA__.checkForUpdate());
     await pwa.waitForSelector('#pwaUpdateBanner:not([hidden])', { visible: true, timeout: 10000 });
     assert.equal(await pwa.evaluate(() => document.documentElement.scrollWidth <= 320), true, 'Update banner must fit 320px viewport without overflow');

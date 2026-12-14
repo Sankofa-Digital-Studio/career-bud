@@ -323,6 +323,10 @@
         <details id="subject-register" class="accordion-card subject-panel">
           <summary>Subject and semester records <span id="count-subject-records">0</span></summary>
           <div class="subject-panel-body">
+            <div class="flex flex-wrap items-center gap-3 mb-3 no-print">
+              <button type="button" id="export-welkom-register" class="rounded border border-slate-300 bg-white hover:bg-slate-50 px-3 py-2 text-sm font-semibold text-mtbs-navy">Export saved rows</button>
+              <p id="export-welkom-status" role="status" class="text-sm text-slate-600"></p>
+            </div>
             <p id="subject-register-empty">Add a subject for each semester you actually facilitated or moderated.</p>
             <ul id="subject-record-list" class="subject-record-list"></ul>
             <form id="subject-record-form">
@@ -1930,6 +1934,29 @@
       renderFullArtefactsTab();
     }
     initWelkomPortal();
+
+    document.getElementById("export-welkom-register").addEventListener("click", () => {
+      const status = document.getElementById("export-welkom-status");
+      try {
+        const rows = subjectRegister.read();
+        if (!Array.isArray(rows) || !rows.length) {
+          status.textContent = "No saved rows in this browser profile for this portal.";
+          return;
+        }
+        const payload = JSON.stringify(rows, null, 2);
+        const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
+        const download = document.createElement("a");
+        download.href = url;
+        download.download = "welkom-subject-register.json";
+        document.body.append(download);
+        download.click();
+        download.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        status.textContent = `Exported ${rows.length} ${rows.length === 1 ? "saved row" : "saved rows"} to a local JSON file.`;
+      } catch {
+        status.textContent = "The saved register could not be read in this browser.";
+      }
+    });
   </script>
 </body>
 </html>

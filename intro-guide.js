@@ -33,9 +33,12 @@
 
     const chapterBtns = Array.from(dialog.querySelectorAll("[data-intro-chapter]"));
     let lastTrigger = null;
+    let activeChapterIdx = -1;
 
     function setActiveChapter(index) {
       const safeIndex = Math.max(0, Math.min(CHAPTERS.length - 1, index));
+      if (safeIndex === activeChapterIdx) return;
+      activeChapterIdx = safeIndex;
       chapterBtns.forEach((btn, i) => {
         const active = i === safeIndex;
         btn.classList.toggle("active", active);

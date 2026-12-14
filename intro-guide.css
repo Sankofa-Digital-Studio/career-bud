@@ -42,7 +42,7 @@ html:has(.intro-guide-dialog[open]) {
 }
 
 .intro-guide-close {
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid #cbd5e1;
@@ -190,7 +190,7 @@ html:has(.intro-guide-dialog[open]) {
 
 .intro-map-jump {
   justify-self: start;
-  min-height: 38px;
+  min-height: 44px;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid #cbd5e1;
@@ -217,7 +217,7 @@ html:has(.intro-guide-dialog[open]) {
 }
 
 .intro-guide-action-btn {
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid #cbd5e1;
