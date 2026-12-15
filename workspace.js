@@ -30,8 +30,8 @@ function createDisclosure(card, title, fieldIds, stateLabel = "Has details") {
 function initWorkspaceUI() {
   const groupings = [
     ["crmSlotSelect", "Applications and outcomes", []],
-    ["firmName", "Employer and role", ["firmName", "targetRole", "firmEmail", "firmWebsite", "firmSiteNote"]],
-    ["jobDescInput", "Vacancy details", ["vacancyUrl", "jobDescInput"]],
+    ["firmName", "Employer and role", ["firmName", "targetRole", "firmEmail", "firmWebsite", "firmSiteNote"], true],
+    ["jobDescInput", "Vacancy details", ["vacancyUrl", "jobDescInput"], true],
     ["fullName", "Contact details", ["fullName", "location", "phone", "email", "linkedin", "institution", "languages", "driversLicence"]],
     ["headline", "Profile and capabilities", ["headline", "profileSummary", "proof1", "proof2", "proof3", "capabilities"]],
     ["role1Title", "Experience", ["yearsExp", "registrations", "role1Title", "role1Org", "role1Dates", "role1Bullets", "role2Title", "role2Org", "role2Dates", "role2Bullets"]],
@@ -42,14 +42,16 @@ function initWorkspaceUI() {
     ["helpMode", "Outreach and practice guide", []],
     ["openSimFromPanelBtn", "Mock interview", []]
   ];
-  groupings.forEach(([id, title, fields]) => {
+  groupings.forEach(([id, title, fields, vacancyOnly]) => {
     const card = document.getElementById(id).closest(".card, .crm-bar");
     const marker = document.createComment(title);
     card.replaceWith(marker);
     const heading = card.querySelector("h3");
     if (heading) heading.classList.add("workspace-replaced-heading");
     card.classList.remove("card");
-    marker.replaceWith(createDisclosure(card, title, fields));
+    const disclosure = createDisclosure(card, title, fields);
+    disclosure.toggleAttribute("data-vacancy-only", Boolean(vacancyOnly));
+    marker.replaceWith(disclosure);
   });
 
   const transfer = document.createElement("div");
@@ -89,6 +91,9 @@ function focusWorkspaceField(fieldId) {
 
 function syncWorkspaceDisclosures(state, baseline, slotKey) {
   workspaceDisclosures.forEach(group => {
+    if (group.disclosure.hasAttribute("data-vacancy-only")) {
+      group.disclosure.hidden = state.applicationMode === "general";
+    }
     const filled = group.fieldIds.some(id => {
       const value = String(state[id] ?? "").trim();
       return value && value !== String(baseline[id] ?? "").trim();

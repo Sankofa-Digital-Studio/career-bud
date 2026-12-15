@@ -323,6 +323,8 @@ try {
   await general.click('#startDraftBtn');
   assert.equal(await general.$eval('#applicationMode', el => el.value), 'general');
   assert.equal(await general.$eval('#mainApp .workspace-title', el => el.textContent), 'General CV');
+  assert.equal(await general.$eval('#jobDescInput', el => el.closest('details').hidden), true);
+  assert.equal(await general.$eval('#firmName', el => el.closest('details').hidden), true);
   assert.equal(await general.$eval('#printMode', el => el.value), 'cv');
   await general.click('#nextStepBtn');
   assert.equal(await general.$eval('#fullName', el => document.activeElement === el), true);
@@ -626,7 +628,7 @@ try {
   assert.equal(welkomCheck.extBtnHidden, true, 'Dead external artefact URL button must be hidden when ARTEFACTS_PUBLISHED = false');
   assert.equal(welkomCheck.urlText, 'Hosted copy available on request');
   assert.equal(welkomCheck.posSelectedOnLoad, 0, 'Welkom portal must not pre-select positive chips by default');
-  assert.equal(welkomCheck.neuSelectedOnLoad, 4, 'Welkom portal should start with 1 neutral baseline observation per section');
+  assert.equal(welkomCheck.neuSelectedOnLoad, 0, 'Welkom portal must not pre-select observation chips before MTBS review');
   assert.ok(!/without reservation/i.test(welkomCheck.defaultConductText), 'Welkom portal default conclusion must be neutral factual confirmation, not highest endorsement');
   assert.ok(/constructive development perspective/i.test(welkomCheck.deliveryWithNeg), 'Selecting a constructive/negative chip must populate the generated narrative');
   assert.ok(welkomCheck.robots.includes('noindex'), 'Welkom portal must have noindex meta tag');
@@ -919,8 +921,57 @@ try {
     await introContext.close();
   }
 
+  console.log('Checking Google Workspace bridge & offline vacancy-evidence mapper...');
+  const googleContext = await browser.createBrowserContext();
+  try {
+    const gPage = await googleContext.newPage();
+    const gErrors = [];
+    gPage.on('pageerror', err => gErrors.push(String(err)));
+    await gPage.goto(baseUrl + '/', { waitUntil: 'load' });
+    await gPage.click('.intake-modes label:nth-of-type(2)');
+    await gPage.click('#startDraftBtn');
+    await gPage.click('#nextStepBtn');
+    await gPage.type('#fullName', 'Sample Candidate');
+
+    const normalizedUrl = await gPage.evaluate(() =>
+      window.SankofaGoogleBridge.normalizeGoogleSheetsCsvUrl(
+        'https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz123456/edit#gid=42'
+      )
+    );
+    assert.equal(
+      normalizedUrl,
+      'https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz123456/export?format=csv&gid=42'
+    );
+
+    await gPage.click('#workspacePreviewBtn');
+    await gPage.waitForSelector('#exportGoogleDocBtn', { visible: true });
+    await gPage.click('#exportGoogleDocBtn');
+    await gPage.waitForFunction(
+      () => document.getElementById('documentExportStatus').textContent.includes('Downloaded an editable Word file'),
+      { timeout: 5000 }
+    );
+
+    await gPage.click('#workspaceEditBtn');
+    await gPage.click('#workspaceHomeBtn');
+    await gPage.click('.intake-modes label:nth-of-type(1)');
+    await gPage.type('#landingVacancy', 'Seeking TVET intern with Excel reconciliations and customer communication.');
+    await gPage.click('#startDraftBtn');
+    await gPage.evaluate(() => focusWorkspaceField('role1Bullets'));
+    await gPage.type('#role1Bullets', 'Built Excel reconciliations for weekly stock reports.');
+    await gPage.evaluate(() => focusWorkspaceField('jobDescInput'));
+    await gPage.click('#vacancyEvidenceCheckBtn');
+    const matchText = await gPage.$eval('#vacancyEvidenceOutput', el => el.textContent);
+    assert.match(matchText, /Offline match \(\$0\): \d+%/);
+    assert.match(matchText, /excel/i);
+    assert.deepEqual(gErrors, [], `Google bridge / coach errors detected: ${gErrors.join('; ')}`);
+    console.log('  ✓ Google Docs fallback export, Sheets URL normalization, and $0 vacancy-evidence mapper verified');
+  } finally {
+    await googleContext.close();
+  }
+
   console.log('ALL SMOKE TESTS PASSED WITH 0 CONSOLE ERRORS.');
 } finally {
   await browser.close();
+  server.closeAllConnections?.();
   server.close();
 }

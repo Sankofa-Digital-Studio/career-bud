@@ -29,6 +29,8 @@ const APP_SHELL_ASSETS = [
   "/pwa.js",
   "/intro-guide.css",
   "/intro-guide.js",
+  "/google-workspace-bridge.js",
+  "/career-ai-coach.js",
   "/media/careerbud-intro-poster.png",
   "/media/careerbud-intro.vtt",
   "/vendor/cv-import/jszip.min.js",

@@ -42,13 +42,14 @@
   .app :focus-visible, .landing-page :focus-visible, .onboarding-page :focus-visible { outline: 2px solid #36826c; outline-offset: 2px; }
   .landing-page :focus-visible, .onboarding-page :focus-visible { outline-color: var(--studio-gold); }
   .app .workspace-disclosure { border-radius: 10px; padding: 0; }
-  .workspace-disclosure > summary { display: flex; align-items: center; gap: 8px; padding: 10px 12px; min-height: 46px; cursor: pointer; color: var(--studio-dark); list-style: none; font-size: .9rem; font-weight: 650; }
-  .workspace-disclosure > summary::-webkit-details-marker { display: none; }
-  .workspace-disclosure > summary .disclosure-title { flex: 1; }
+  .workspace-disclosure > summary, .cv-import-followup > summary { display: flex; align-items: center; gap: 8px; padding: 10px 12px; min-height: 46px; cursor: pointer; color: var(--studio-dark); list-style: none; font-size: .9rem; font-weight: 650; }
+  :is(.workspace-disclosure, .cv-import-followup) > summary::-webkit-details-marker { display: none; }
+  .disclosure-title { flex: 1; }
   .disclosure-state { color: #356351; font-size: .72rem; font-weight: 600; }
   .disclosure-icon { display: grid; place-items: center; width: 24px; height: 24px; color: var(--studio); background: #edf2eb; border-radius: 50%; font-size: 1rem; }
   .disclosure-icon::before { content: '+'; }
-  .workspace-disclosure[open] > summary .disclosure-icon::before { content: '−'; }
+  details[open] > summary .disclosure-icon::before { content: '−'; }
+  .document-export-status { margin: 0; padding: 8px 12px; font-size: .85rem; color: var(--studio-dark); overflow-wrap: anywhere; }
   .app .workspace-disclosure[data-filled] { border-color: #95bdab; box-shadow: 0 0 0 2px #b0dac84f, 0 3px 14px #43856d20; }
   .disclosure-body { border-top: 1px solid var(--studio-line); padding: 12px; }
   .workspace-replaced-heading { display: none; }
@@ -78,6 +79,9 @@
   .outcome-summary { font-size: .8rem; color: var(--studio-muted); margin-bottom: 0; line-height: 1.45; }
   @media (max-width: 960px) { .app { grid-template-columns: minmax(0, 1fr); max-width: 760px; } }
   @media (max-width: 560px) {
+    .app .top .workspace-heading { flex-direction: column; gap: 8px; }
+    .workspace-help-links { display: flex; flex-wrap: wrap; gap: 5px; }
+    .workspace-help-links > :is(a, button) { min-height: 36px; display: inline-flex; align-items: center; }
     .landing-page { justify-content: flex-start; padding: 24px 16px; }
     .audience-cards, .app .grid.two { grid-template-columns: minmax(0, 1fr); }
     .audience-card { padding: 16px; gap: 9px; }

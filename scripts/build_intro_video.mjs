@@ -178,11 +178,11 @@ const SEGMENTS = [
     end: 6,
     chapter: 'Step 1 of 4 · Create New CV',
     title: 'Choose Vacancy or General CV, pick your pathway, and start',
-    detail: 'Paste a job link or advert—or build a general CV—then choose Learner or Professional.',
+    detail: 'Paste a job advert to tailor—or pick Build a general CV (hides vacancy-only cards)—then start.',
     badge: 'Landing Intake → Start application',
     bullets: [
       '1. Pick "I have a vacancy" or "Build a general CV"',
-      '2. Paste job link or advert text',
+      '2. General CV hides vacancy-only fields',
       '3. Choose Learner or Professional',
       '4. Click "Start application"'
     ]
@@ -207,14 +207,14 @@ const SEGMENTS = [
     start: 12,
     end: 14.4,
     chapter: 'Step 3 of 4 · Update CV · Tab 1: Role',
-    title: 'What goes in Role: applications, employer, vacancy & contact',
-    detail: 'Track application slots & status, target organisation, pasted advert, and your contact header.',
-    badge: 'Tab 1 (Role) → Employer & Contact',
+    title: 'What goes in Role: employer, Sheets sync & offline $0 gap check',
+    detail: 'Track slots, sync Google Sheets employers, paste the advert, and check evidence vs advert ($0).',
+    badge: 'Tab 1 (Role) → Employer & $0 Gap Check',
     bullets: [
-      '• Applications & outcome status',
-      '• Target employer & research note',
-      '• Vacancy link & advert requirements',
-      '• Name, phone, email & location'
+      '• Applications & outcome tracking',
+      '• Employer & Google Sheets sync',
+      '• Check evidence vs advert ($0 offline)',
+      '• Name, phone, email & contact header'
     ]
   },
   {
@@ -282,14 +282,14 @@ const SEGMENTS = [
     start: 23.0,
     end: 28.0,
     chapter: 'Step 4 of 4 · Preview, Save & Export',
-    title: 'Review CV, cover letter, and STAR cards, then print or export',
-    detail: 'Check the changed-fields badge, pick Print mode (Full Pack or CV Only), or export JSON.',
-    badge: 'Preview documents → Print & Share Code',
+    title: 'Preview CV, cover letter & STAR cards, then export PDF, Word or Docs',
+    detail: 'Check changed fields, Print/Save PDF, Download editable Word / Export to Google Docs, or back up.',
+    badge: 'Preview → PDF, Word & Google Docs',
     bullets: [
       '• Live changed-fields badge',
-      '• Swipe CV, Letter & STAR cards',
-      '• Print PDF (Full Pack or CV Only)',
-      '• Export JSON or Share Code backup'
+      '• Print / Save as PDF pack',
+      '• Download Word / Export Google Docs',
+      '• JSON & Share Code backups'
     ]
   }
 ];
@@ -317,7 +317,7 @@ async function captureFrames(browser, baseUrl) {
   // 1. Landing: Create New CV
   await page.goto(baseUrl + '/', { waitUntil: 'load' });
   await page.select('#landingPathway', 'learner');
-  await page.type('#landingVacancy', 'Maintenance Apprentice — Pump Checks & Workshop Safety');
+  await page.type('#landingVacancy', 'Maintenance Apprentice — Pump inspection, valve safety logbooks & preventive maintenance');
   await page.screenshot({ path: path.join(FRAMES_DIR, '01-create-new.png') });
 
   // 2. Import CV Dialog with parsed suggestions
@@ -342,10 +342,15 @@ async function captureFrames(browser, baseUrl) {
   await (await page.$('#cvImportFile')).uploadFile(sampleCvPath);
   await page.waitForFunction(() => document.querySelector('[data-cv-value="email"]')?.value === 'lerato@example.co.za', { timeout: 10000 });
   await page.screenshot({ path: path.join(FRAMES_DIR, '02-import-cv.png') });
+  await page.click('#cvImportClose');
 
-  // Confirm import to enter workspace with rich prefilled data
-  await page.click('#cvImportApply');
+  // Enter workspace in Vacancy mode, then import CV inside workspace so vacancy-only tools remain visible
+  await page.click('#startDraftBtn');
   await page.waitForFunction(() => getComputedStyle(document.getElementById('mainApp')).display !== 'none');
+  await page.click('#cvImportOpenWorkspace');
+  await (await page.$('#cvImportFile')).uploadFile(sampleCvPath);
+  await page.waitForFunction(() => document.querySelector('[data-cv-value="email"]')?.value === 'lerato@example.co.za', { timeout: 10000 });
+  await page.click('#cvImportApply');
   await page.evaluate(() => {
     const fill = (id, val) => {
       const el = document.getElementById(id);
@@ -360,11 +365,16 @@ async function captureFrames(browser, baseUrl) {
     fill('openPara', 'I am applying for the Maintenance Apprentice placement at Cedarline Engineering.');
   });
 
-  // 3. Tab 1: Role
+  // 3. Tab 1: Role + offline $0 evidence-vs-advert check
   await page.click('[data-tab="target"]');
   await page.evaluate(() => {
-    const details = document.querySelector('.sectionEditor[data-section="target"] details');
-    if (details) details.open = true;
+    const vacancyDetails = document.getElementById('jobDescInput')?.closest('details');
+    if (vacancyDetails) vacancyDetails.open = true;
+  });
+  await page.click('#vacancyEvidenceCheckBtn');
+  await page.waitForFunction(() => document.getElementById('vacancyEvidenceOutput')?.textContent.includes('Offline match ($0)'));
+  await page.evaluate(() => {
+    document.getElementById('vacancyEvidenceCheckBtn')?.scrollIntoView({ block: 'center' });
   });
   await page.screenshot({ path: path.join(FRAMES_DIR, '03-tab-role.png') });
 

@@ -60,27 +60,43 @@
       box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25), 0 6px 18px -2px rgba(59, 130, 246, 0.2);
     }
 
-    /* Print Styling so only the Official Reference Letter prints cleanly */
+    /* A4 document layout follows the general portal's table and signatory hierarchy. */
+    @page { size: A4 portrait; margin: 17mm 16mm 18mm; }
     @media print {
-      body * {
-        visibility: hidden;
-      }
-      #printable-letter-area, #printable-letter-area * {
-        visibility: visible;
+      body { display: block !important; min-height: 0 !important; background: white !important; }
+      body > :not(main), main > :not(#view-portal, #view-letter),
+      #view-portal > :not(#printable-letter-area), #view-letter > :not(#printable-letter-area),
+      .no-print { display: none !important; }
+      main, #view-portal, #view-letter, #printable-letter-area {
+        width: auto !important; max-width: none !important;
+        margin: 0 !important; padding: 0 !important;
       }
       #printable-letter-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        box-shadow: none !important;
-        border: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
+        color: black !important; box-shadow: none !important; border: 0 !important;
+        font: 11pt/1.4 Georgia, serif; overflow-wrap: anywhere;
       }
-      .no-print {
-        display: none !important;
+      #printable-letter-area h4 {
+        border-bottom: 0.5pt solid #536174; padding-bottom: 2mm; break-after: avoid;
       }
+      #default-letterhead-header, #letterhead-image-container, .letter-signoff {
+        break-inside: avoid;
+      }
+      #default-letterhead-header { display: flex; flex-direction: row; }
+      #letter-marks-table-container { overflow: visible !important; }
+      #letter-marks-table-container table { width: 100%; min-width: 0; table-layout: fixed; }
+      #letter-marks-table-container thead { display: table-header-group; }
+      #letter-marks-table-container tr { break-inside: avoid; }
+      #printable-letter-area p { orphans: 3; widows: 3; }
+      .letter-signoff { display: grid !important; grid-template-columns: 1fr 1fr; }
+      .letter-signature-line { min-height: 16mm; max-width: 100%; }
+      #printable-letter-area div:has(> :is(#letter-delivery-para, #letter-materials-para, #letter-edtech-para):empty) {
+        display: none;
+      }
+      #printable-letter-area .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 2.5mm;
+      }
+      #printable-letter-area .letter-signoff { padding-top: 4mm; }
+      #cottage-stamp-box > div { height: 24mm; width: 48mm; }
     }
   </style>
 </head>
@@ -320,6 +336,7 @@
           </div>
         </div>
 
+        <button type="button" onclick="switchMainTab('letter')" class="bg-mtbs-navy text-white rounded-lg px-4 py-2 text-sm font-semibold">View draft</button>
         <details id="subject-register" class="accordion-card subject-panel">
           <summary>Subject and semester records <span id="count-subject-records">0</span></summary>
           <div class="subject-panel-body">
@@ -508,7 +525,7 @@
             <div id="acc-delivery-neu-body" class="hidden px-4 pb-4 pt-2 border-t border-blue-200/60">
               <ul class="space-y-2" id="delivery-neu-chips">
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="neu" data-phrase="followed the prescribed DHET/MTBS semester pacing schedule and standard textbook curriculum across assigned classes" class="chip-btn neu selected w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'delivery')" data-tone="neu" data-phrase="followed the prescribed DHET/MTBS semester pacing schedule and standard textbook curriculum across assigned classes" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-minus mr-2"></i>Followed standard prescribed DHET and MTBS syllabus pacing
                   </button>
                 </li>
@@ -689,7 +706,7 @@
             <div id="acc-materials-neu-body" class="hidden px-4 pb-4 pt-2 border-t border-blue-200/60">
               <ul class="space-y-2" id="materials-neu-chips">
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="neu" data-phrase="supplemented standard prescribed textbooks with targeted topic summaries and past-paper practice sets" class="chip-btn neu selected w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'materials')" data-tone="neu" data-phrase="supplemented standard prescribed textbooks with targeted topic summaries and past-paper practice sets" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-minus mr-2"></i>Supplemented standard textbooks with targeted topic summaries
                   </button>
                 </li>
@@ -782,7 +799,7 @@
           </label>
           <ul class="space-y-2" id="edtech-value-options">
             <li>
-              <button type="button" onclick="selectEdtechValue(this, 'utilized standard institutional computing software and digital projectors as required for module delivery')" class="edtech-val-btn selected w-full text-left border-2 border-mtbs-navy bg-white p-3 rounded-xl text-xs sm:text-sm font-semibold text-mtbs-navy transition">
+              <button type="button" onclick="selectEdtechValue(this, 'utilized standard institutional computing software and digital projectors as required for module delivery')" class="edtech-val-btn w-full text-left border-2 border-mtbs-navy bg-white p-3 rounded-xl text-xs sm:text-sm font-semibold text-mtbs-navy transition">
                 <i class="fa-solid fa-minus text-blue-600 mr-2"></i>[Neutral] Standard Integration — Utilized baseline institutional software and projectors
               </button>
             </li>
@@ -851,7 +868,7 @@
             <div id="acc-edtech-neu-body" class="hidden px-4 pb-4 pt-2 border-t border-blue-200/60">
               <ul class="space-y-2" id="edtech-neu-chips">
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="neu" data-phrase="operated within campus computer lab hardware and internet bandwidth parameters while maintaining lesson continuity" class="chip-btn neu selected w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'edtech')" data-tone="neu" data-phrase="operated within campus computer lab hardware and internet bandwidth parameters while maintaining lesson continuity" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-minus mr-2"></i>Adapted digital lessons smoothly within campus lab hardware and connectivity limits
                   </button>
                 </li>
@@ -978,7 +995,7 @@
             <div id="acc-conduct-neu-body" class="hidden px-4 pb-4 pt-2 border-t border-blue-200/60">
               <ul class="space-y-2" id="conduct-neu-chips">
                 <li>
-                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="neu" data-phrase="adhered to standard institutional reporting lines and departmental meeting schedules" class="chip-btn neu selected w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                  <button type="button" onclick="toggleChip(this, 'conduct')" data-tone="neu" data-phrase="adhered to standard institutional reporting lines and departmental meeting schedules" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
                     <i class="fa-solid fa-minus mr-2"></i>Adhered to standard reporting lines and departmental meetings
                   </button>
                 </li>
@@ -1035,27 +1052,27 @@
           <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">Overall Recommendation for Future Teaching Opportunities (Unbiased 5-Level Scale):</p>
           <ul class="space-y-2" id="endorsement-options">
             <li>
-              <button type="button" onclick="selectEndorsement(this, 'Confirm completion of the stated 2026 lecturing and moderation allocation as a factual record of service.')" class="endorse-btn selected w-full border-2 border-mtbs-navy bg-blue-50/70 p-3 rounded-xl text-left transition">
+              <button type="button" onclick="selectEndorsement(this, 'Confirm completion of the stated 2026 lecturing and moderation allocation as a factual record of service.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition" aria-pressed="false">
                 <span class="text-xs sm:text-sm font-extrabold text-mtbs-navy"><i class="fa-solid fa-minus text-blue-600 mr-2"></i>[Neutral Default] Factual Service Confirmation — Confirm tenure and duties without specific endorsement</span>
               </button>
             </li>
             <li>
-              <button type="button" onclick="selectEndorsement(this, 'Recommend with noted constructive development areas and structured academic supervision as a facilitator/lecturer.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition">
+              <button type="button" onclick="selectEndorsement(this, 'Recommend with noted constructive development areas and structured academic supervision as a facilitator/lecturer.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition" aria-pressed="false">
                 <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-2"></i>[Constructive] Conditional Endorsement — Recommend with noted development areas &amp; supervision</span>
               </button>
             </li>
             <li>
-              <button type="button" onclick="selectEndorsement(this, 'Do not recommend for re-appointment or senior academic moderation at this stage due to the performance or administrative concerns noted above.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition">
+              <button type="button" onclick="selectEndorsement(this, 'Do not recommend for re-appointment or senior academic moderation at this stage due to the performance or administrative concerns noted above.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition" aria-pressed="false">
                 <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-circle-xmark text-rose-600 mr-2"></i>[Negative / Critical] Not Recommended — Do not recommend for re-appointment at this stage</span>
               </button>
             </li>
             <li>
-              <button type="button" onclick="selectEndorsement(this, 'Strongly recommend for future lecturing, facilitation, and subject moderation positions.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition">
+              <button type="button" onclick="selectEndorsement(this, 'Strongly recommend for future lecturing, facilitation, and subject moderation positions.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition" aria-pressed="false">
                 <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-thumbs-up text-mtbs-blue mr-2"></i>[Positive] Strong Endorsement — Strongly recommend for future teaching roles</span>
               </button>
             </li>
             <li>
-              <button type="button" onclick="selectEndorsement(this, 'Enthusiastically recommend without reservation for any lecturing, facilitation, or academic moderation role.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition">
+              <button type="button" onclick="selectEndorsement(this, 'Enthusiastically recommend without reservation for any lecturing, facilitation, or academic moderation role.')" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition" aria-pressed="false">
                 <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-award text-amber-500 mr-2"></i>[Positive] Highest Endorsement — Enthusiastically recommend without reservation</span>
               </button>
             </li>
@@ -1163,7 +1180,7 @@
       <div id="printable-letter-area" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10 space-y-6">
         <div class="flex items-center justify-between border-b border-slate-200 pb-3 no-print">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
-            <i class="fa-solid fa-file-signature text-mtbs-navy"></i> Live Printable Reference Letter Preview
+            <i class="fa-solid fa-file-signature text-mtbs-navy"></i> Live reference draft
           </span>
           <button onclick="window.print()" class="text-xs font-bold text-mtbs-navy hover:text-mtbs-blue bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition">
             <i class="fa-solid fa-print mr-1"></i> Print Now
@@ -1183,11 +1200,11 @@
             <div>
               <h2 class="text-xl font-extrabold text-mtbs-navy uppercase tracking-wide">Multitech Business School</h2>
               <p class="text-xs text-slate-600 font-medium">Welkom Campus • Free State, South Africa • DHET / TVET Accredited Institution</p>
-              <p class="text-[11px] text-slate-400 italic mt-0.5">(Upload official letterhead image in Screen 06 to replace this default header)</p>
+              <p class="no-print text-[11px] text-slate-400 italic mt-0.5">(Upload official letterhead image in Screen 06 to replace this default header)</p>
             </div>
           </div>
           <div class="text-xs text-slate-600 sm:text-right font-serif">
-            <div class="font-bold text-slate-800">OFFICIAL ACADEMIC REFERENCE</div>
+            <div class="font-bold text-slate-800">ACADEMIC REFERENCE DRAFT</div>
             <div id="letter-date">Date: 2026 Academic Year</div>
           </div>
         </div>
@@ -1238,6 +1255,7 @@
           <div>
             <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy mb-1">4. Professional Conduct &amp; Overall Endorsement</h4>
             <p id="letter-conduct-para" class="text-slate-800"></p>
+            <p id="letter-endorsement" class="mt-2"></p>
           </div>
 
           <p class="pt-2">
@@ -1246,9 +1264,9 @@
         </div>
 
         <!-- Signature & Official College / School Stamp Footer -->
-        <div class="pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
+        <div class="letter-signoff pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
           <div class="space-y-2">
-            <div class="h-14 border-b border-slate-400 w-64 flex items-end pb-1 text-xs text-slate-400 italic">
+            <div class="letter-signature-line h-14 border-b border-slate-400 w-64 flex items-end pb-1 text-xs text-slate-400 italic">
               (Authorized Physical Signature)
             </div>
             <div class="text-sm font-bold text-slate-900" id="letter-evaluator-name">[Evaluator Name &amp; Title]</div>
@@ -1294,7 +1312,7 @@
     <div id="view-letter" class="hidden space-y-6">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 no-print">
         <div>
-          <h2 class="text-lg font-extrabold text-mtbs-navy">Print-Ready Official Reference Letter</h2>
+          <h2 class="text-lg font-extrabold text-mtbs-navy">Reference draft for MTBS review</h2>
           <p class="text-xs sm:text-sm text-slate-600">Printing costs are 100% covered. Please apply the <strong>College / School Stamp</strong> and signature once printed.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1668,12 +1686,15 @@
     }
 
     function selectEndorsement(btn, text) {
-      document.querySelectorAll(".endorse-btn").forEach(b => {
-        b.className = "endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition";
+      selectedEndorsementText = selectedEndorsementText === text ? "" : text;
+      document.querySelectorAll(".endorse-btn").forEach(option => {
+        const selected = option === btn && Boolean(selectedEndorsementText);
+        option.classList.toggle("selected", selected);
+        option.setAttribute("aria-pressed", String(selected));
+        option.classList.toggle("bg-blue-50/70", selected);
+        option.classList.toggle("border-mtbs-navy", selected);
       });
-      btn.className = "endorse-btn selected w-full border-2 border-mtbs-navy bg-blue-50/70 p-3 rounded-xl text-left transition";
-      selectedEndorsementText = text;
-      regenerateNarrative("conduct");
+      updateLiveLetter();
     }
 
     // Section Preview Modal (Preview full text of that section + Confirm or Cancel before saving)
@@ -1833,6 +1854,7 @@
       document.getElementById("letter-materials-para").textContent = document.getElementById("text-materials").value;
       document.getElementById("letter-edtech-para").textContent = document.getElementById("text-edtech").value;
       document.getElementById("letter-conduct-para").textContent = document.getElementById("text-conduct").value;
+      document.getElementById("letter-endorsement").textContent = selectedEndorsementText || "Endorsement pending MTBS review.";
 
       const showStamp = document.getElementById("toggle-stamp-box").checked;
       document.getElementById("cottage-stamp-box").classList.toggle("hidden", !showStamp);

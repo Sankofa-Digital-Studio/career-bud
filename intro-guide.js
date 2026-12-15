@@ -5,7 +5,7 @@
     {
       start: 0,
       title: "1. Create a new CV",
-      detail: "Paste a job advert or link—or pick Build a general CV—then choose Learner or Professional."
+      detail: "Paste a job advert or link—or pick Build a general CV (which hides vacancy-only cards)—then choose Learner or Professional."
     },
     {
       start: 6,
@@ -15,12 +15,12 @@
     {
       start: 12,
       title: "3. Update CV & what goes where",
-      detail: "Edit across five tabs: Role (employer & contact), Profile (summary & skills), Evidence (work & qualifications), Letter, and Practice."
+      detail: "Check evidence vs the advert offline ($0) on Role, then edit across Profile, Evidence, Letter, and Practice."
     },
     {
       start: 23,
       title: "4. Preview, save & export",
-      detail: "Inspect the live CV, cover letter, and STAR cards, choose Print mode, or export a JSON/Share Code backup."
+      detail: "Inspect the live CV, cover letter, and STAR cards, Print/Save as PDF, Download editable Word / Export to Google Docs, or save a JSON/Share Code backup."
     }
   ];
 

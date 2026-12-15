@@ -12,7 +12,7 @@
   .app .sectionEditor textarea { width: 100%; }
   .app .sectionEditor :is(input, select, textarea) { scroll-margin-top: 70px; }
   .cv-import-followup { border: 1px solid var(--career-line); border-radius: .65rem; padding: .65rem .8rem; background: #f6f9f0; }
-  .cv-import-followup summary { cursor: pointer; color: var(--career-ink); font-weight: 700; }
+  .cv-import-followup > summary { padding: 0; min-height: 38px; }
   .cv-import-followup p { margin: .5rem 0; color: var(--career-muted); font-size: .84rem; line-height: 1.4; }
   .cv-import-link { border: 0; background: transparent; padding: .5rem .25rem; color: #20593b; text-decoration: underline; font-size: .84rem; font-weight: 700; }
   .cv-import-dialog { width: min(720px, calc(100% - 1.25rem)); max-height: 92dvh; padding: 0; overflow: auto; border: 1px solid var(--career-line); border-radius: 1rem; color: var(--career-ink); background: #fffefa; }

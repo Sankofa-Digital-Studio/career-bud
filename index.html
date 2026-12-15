@@ -258,7 +258,7 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
             <button class="intake-submit" id="startDraftBtn" type="submit"><span id="startDraftLabel">Start application</span><span aria-hidden="true">↗</span></button>
           </div>
         </form>
-        <p class="landing-privacy">Your drafts are saved in this browser. <button type="button" id="cvImportOpenLanding" class="cv-import-link">Import an existing CV</button> · <button type="button" id="introGuideOpenLanding" class="cv-import-link">Watch step-by-step intro</button></p>
+        <p class="landing-privacy">Your drafts are saved in this browser. <button type="button" id="cvImportOpenLanding" class="cv-import-link">Import an existing CV</button> · <button type="button" id="introGuideOpenLanding" class="cv-import-link">Watch intro</button></p>
       </section>
 
       <section class="sample-studio" id="sample-application" aria-labelledby="sample-title">
@@ -414,7 +414,7 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
     </ol>
     <div class="inlineActions">
       <button type="button" id="enterWorkspaceTopBtn" class="hero-btn">Back to workspace</button>
-      <button type="button" id="introGuideOpenOnboarding" class="mini-btn">Watch step-by-step video</button>
+      <button type="button" id="introGuideOpenOnboarding" class="mini-btn">Watch intro</button>
     </div>
   </section>
 </div>
@@ -430,14 +430,14 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
 </div>
 <aside class='panel'>
 <div class='top'>
-  <div class="label-row">
+  <div class="label-row workspace-heading">
     <div>
       <button type="button" class="workspace-home" id="workspaceHomeBtn">CareerBud</button>
       <h1 class="workspace-title" tabindex="-1">Application workspace</h1>
     </div>
     <div class="workspace-help-links">
       <a href="#evidence-library" class="mini-btn workspace-library-link" data-open-library>Evidence library</a>
-      <button type="button" id="introGuideOpenWorkspace" class="mini-btn">Video intro</button>
+      <button type="button" id="introGuideOpenWorkspace" class="mini-btn">Watch intro</button>
       <button type="button" id="openOnboardingBtn" class="mini-btn">Guide</button>
     </div>
   </div>
@@ -460,7 +460,7 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
   <button type="button" id="nextStepBtn" class="mini-btn">Open next step</button>
 </div>
 <details id="cvImportFollowup" class="cv-import-followup" hidden>
-  <summary>Complete the CV details that apply</summary>
+  <summary><span class="disclosure-title">Complete the CV details that apply</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
   <p id="cvImportFollowupText"></p>
   <div class="inlineActions" id="cvImportFollowupActions"></div>
 </details>
@@ -562,6 +562,10 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
       <div class='jd-pills' id='jdMissingPills'></div>
     </div>
   </div>
+  <div class="inlineActions" style="margin-top:8px">
+    <button type="button" id="vacancyEvidenceCheckBtn" class="mini-btn">Check evidence vs advert (offline $0)</button>
+  </div>
+  <div id="vacancyEvidenceOutput" class="smallnote" role="status" style="margin-top:6px"></div>
 </div>
 
 <div class='card'><h3>My details</h3><div class='grid two'>
@@ -720,7 +724,9 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
   <option value='all'>Export: All 3 Pages</option>
 </select>
 <button class='primary' id='printBtn' data-tooltip="Generate a clean PDF of selected pages">Print / Save as PDF</button>
+<button id='exportGoogleDocBtn' type='button'>Download editable Word file</button>
 </div></div>
+<p id="documentExportStatus" class="document-export-status" role="status" hidden></p>
 <div class="preview-controls preview-toolbar">
   <span id="previewSlideLabel" role="status" tabindex="-1">CV preview</span>
   <div class="inlineActions">
@@ -928,7 +934,7 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
     <button id="introGuideClose" type="button" class="intro-guide-close">Close</button>
   </div>
   <div class="intro-guide-body">
-    <p class="intro-guide-lead">Watch how to start a new CV, import an existing PDF/DOCX/TXT, update each workspace tab, and export your pack.</p>
+    <p class="intro-guide-lead">Watch how to create or import a CV, check evidence against a vacancy advert offline ($0), update the 5 workspace tabs, and export to PDF, Word, or Google Docs.</p>
     <div class="intro-video-frame">
       <video id="introGuideVideo" controls playsinline preload="none" poster="/media/careerbud-intro-poster.png">
         <source src="/media/careerbud-intro.webm" type="video/webm">
@@ -946,18 +952,18 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
         3. Update &amp; Tabs<span>0:12 · What goes where</span>
       </button>
       <button type="button" class="intro-chapter-btn" data-intro-chapter="3" data-start="23" aria-pressed="false">
-        4. Preview &amp; Export<span>0:23 · PDF &amp; Share Code</span>
+        4. Preview &amp; Export<span>0:23 · PDF, Word &amp; Docs</span>
       </button>
     </div>
     <div id="introGuideCaption" class="intro-guide-caption" aria-live="polite">
       <strong>1. Create a new CV</strong>
-      <span>Paste a job advert or link—or pick Build a general CV—then choose Learner or Professional.</span>
+      <span>Paste a job advert or link—or pick Build a general CV (which hides vacancy-only fields)—then choose Learner or Professional.</span>
     </div>
     <h3 class="intro-map-heading">What goes where in the 5 workspace tabs</h3>
     <div class="intro-map-grid">
       <div class="intro-map-card">
         <h4>1. Role / Details</h4>
-        <p>Application slots &amp; outcomes, target employer &amp; research note, pasted vacancy details, and your contact header.</p>
+        <p>Application slots &amp; outcomes and contact header. Vacancy mode adds target employer (with Google Sheets sync), pasted advert, and the offline $0 evidence-vs-advert gap checker; General CV hides vacancy-only fields.</p>
         <button type="button" class="intro-map-jump" data-intro-jump-tab="target">Open Role tab</button>
       </div>
       <div class="intro-map-card">
@@ -977,7 +983,7 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
       </div>
       <div class="intro-map-card">
         <h4>5. Practice</h4>
-        <p>Email/LinkedIn outreach scripts, final readiness checklist, and the 90s STAR mock interview simulator.</p>
+        <p>Email/LinkedIn outreach scripts, final readiness checklist, and the 90s STAR mock interview simulator (offline rubric + optional AI voice coach).</p>
         <button type="button" class="intro-map-jump" data-intro-jump-tab="help">Open Practice tab</button>
       </div>
     </div>
@@ -993,6 +999,8 @@ ul{margin:8px 0 0 18px;padding:0} li{margin-bottom:6px;color:var(--paperText)}
 <script src="./evidence-library.js"></script>
 <script src="./pwa.js" defer></script>
 <script src="./intro-guide.js" defer></script>
+<script src="./google-workspace-bridge.js" defer></script>
+<script src="./career-ai-coach.js" defer></script>
 <script>
 // ============================================================================
 // 1. DUAL-AUDIENCE REGISTRY (Learner: TVET / NATED / NC(V) / QCTO vs Professional)
@@ -3567,7 +3575,10 @@ async function importCompanySource(source, load, sheetUrl) {
 }
 
 els.syncSheetsBtn.addEventListener("click", () => {
-  const input = els.sheetsCsvUrlInput.value.trim();
+  const rawInput = els.sheetsCsvUrlInput.value.trim();
+  const input = (window.SankofaGoogleBridge && window.SankofaGoogleBridge.normalizeGoogleSheetsCsvUrl)
+    ? window.SankofaGoogleBridge.normalizeGoogleSheetsCsvUrl(rawInput)
+    : rawInput;
   els.syncSheetsBtn.textContent = "Syncing…";
   void importCompanySource("sheet", async () => {
     let url;

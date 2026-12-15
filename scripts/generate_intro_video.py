@@ -41,17 +41,19 @@ KEYFRAMES = [
 NARRATION_TRANSCRIPT = (
     "Welcome to CareerBud. <short pause> "
     "Step one, create a new CV from the home screen: paste a vacancy link or advert, "
-    "or choose Build a general CV, then pick the Learner or Professional pathway. <short pause> "
+    "or choose Build a general CV to hide vacancy-only cards, then pick Learner or Professional. <short pause> "
     "Step two, import an existing PDF, Word, or text CV privately in your browser, "
     "tick only the suggested fields you want to copy, and confirm. <short pause> "
     "Step three, update your CV across five clear tabs: "
-    "Role holds your application slot, target employer, advert, and contact details; "
+    "Role holds your application slot, target employer with Google Sheets sync, pasted advert, "
+    "our zero-cost offline evidence-vs-advert gap checker, and contact details; "
     "Profile holds your headline, summary, three proof highlights, and skills; "
     "Evidence holds work experience, NQF or WIL qualifications, and an optional portfolio link; "
     "Letter holds your cover letter and document style; "
     "and Practice gives you outreach scripts and the ninety-second interview simulator. <short pause> "
     "Step four, open Preview documents to inspect your CV, cover letter, and interview cards, "
-    "then print to PDF or save a Share Code."
+    "then Print or Save as PDF, download an editable Word file or export directly to Google Docs, "
+    "or save a Share Code."
 )
 
 
@@ -145,7 +147,8 @@ def build_turn_specs(uris: dict[str, tuple[str, str]], resolution: str) -> list[
                     "text": (
                         "Extend this video smoothly into the CareerBud workspace shown in the first "
                         "reference image, guiding viewers through updating fields across the five tabs: "
-                        "Role for employer, vacancy, and contact details; Profile for headline and skills; "
+                        "Role for employer with Google Sheets sync, pasted vacancy, the offline zero-cost "
+                        "evidence-vs-advert gap checker, and contact details; Profile for headline and skills; "
                         "then transitioning to the second reference image showing Evidence for experience, "
                         "NQF or WIL qualifications, and portfolio QR, followed by Letter and Practice. "
                         "Keep UI clean and readable, gentle tech background music, no dialogue."
@@ -172,7 +175,8 @@ def build_turn_specs(uris: dict[str, tuple[str, str]], resolution: str) -> list[
                     "text": (
                         "Extend this video smoothly to the final preview screen shown in the reference "
                         "image. Highlight the Preview documents view displaying the formatted CV, cover "
-                        "letter, and STAR interview cards, along with Print mode and Share Code export. "
+                        "letter, and STAR interview cards, along with Print to PDF, Download editable Word "
+                        "or Export to Google Docs, and Share Code backup. "
                         "End cleanly on a calm full-screen view. Soft concluding chime, no dialogue."
                     ),
                 },
